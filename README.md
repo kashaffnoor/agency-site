@@ -51,3 +51,11 @@ Repo → Settings → Pages → Source: `main` branch, `/ (root)` → Save.
 - Replace sample projects, pricing and blog posts with real ones
 - Connect the contact form (Formspree or EmailJS) and newsletter (Mailchimp)
 - Add logo and real social links
+
+## Editorial homepage (`/editorial`)
+
+A second homepage concept: five full-screen slides with giant serif headlines and floating 3D objects.
+
+- Open `editorial/index.html`
+- Edit `CONFIG` (name, email) at the top of its script
+- To use real 3D renders instead of the drawn objects, add transparent PNGs to `editorial/assets/` and list them in the `IMAGES` array
