@@ -8,8 +8,8 @@ const pts=[];{let lat=-58;for(const row of LAND.split('|')){const[nS,hx]=row.spl
   for(let i=0;i<n;i++)if(bits[i]==='1'){const lon=-180+(i+.5)*360/n;pts.push(vec(lat,lon))}}
  lat+=1.8}}
 function vec(la,lo){la*=D2R;lo*=D2R;return[Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)]}
-const C={isb:['Islamabad',33.7,73.1],dxb:['Dubai',25.2,55.3],lon:['London',51.5,-.1],nyc:['New York',40.7,-74],tor:['Toronto',43.65,-79.4],tyo:['Tokyo',35.7,139.7],syd:['Sydney',-33.9,151.2],sin:['Singapore',1.35,103.8]};
-const ROUTE=['isb','dxb','lon','nyc','tor','tyo','syd','sin','isb'];
+const C={isb:['Islamabad',33.7,73.1],dxb:['Dubai',25.2,55.3],ber:['Berlin',52.5,13.4],ams:['Amsterdam',52.37,4.9],lon:['London',51.5,-.1],nyc:['New York',40.7,-74],sfo:['San Francisco',37.77,-122.4],chi:['Chicago',41.9,-87.6]};
+const ROUTE=['isb','dxb','ber','ams','lon','nyc','chi','sfo','lon','dxb','isb'];
 for(const k in C)C[k].v=vec(C[k][1],C[k][2]);
 const cv=document.getElementById('globe');if(!cv)return;const g=cv.getContext('2d'),sec=cv.parentElement,ht=sec.querySelector('.htext'),routeEl=document.getElementById('route');
 let W,H,R,cx0,cy0,dpr;

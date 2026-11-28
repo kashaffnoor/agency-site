@@ -1,63 +1,51 @@
-# Agency Website
+# Raabta website
 
-Website for our marketing, branding, e-commerce and AI solutions agency.
+AI-first digital agency site. Plain HTML, CSS and JavaScript, no framework.
 
-Plain HTML, CSS and JavaScript. No build step needed.
+## Pages
 
-## Files
+| Page | File | Purpose |
+|------|------|---------|
+| Home | `index.html` | First impression + conversions (globe hero) |
+| About | `about.html` | Story, mission, vision, values |
+| Services | `services.html` | Automate / Grow / Build + managed services |
+| Industries | `industries.html` | Recruitment (featured), healthcare, professional services, e-commerce, real estate, SaaS |
+| Work | `work.html` | Labelled demos + case study format |
+| Pricing | `pricing.html` | Engagement models, custom proposals (no fixed prices) |
+| Team | `team.html` | Founders |
+| Insights | `insights.html` | Blog categories, first articles, newsletter |
+| Contact | `contact.html` | Project inquiry form |
 
-- `index.html`: main website structure
-- `style.css`: all styles (palette at the top)
-- `script.js`: content (services, pricing, blog) and interactions
-- `globe.js`: animated globe in the hero
+`landing.html` is an extra animated slide-style landing page (not linked from the menu).
 
-## Change the agency name and contact details
+## Editing content
 
-Open `script.js` and edit the `CONFIG` block at the top:
+All page content lives in **`build.py`**. Edit it, then regenerate the pages:
 
-```js
-const CONFIG = {
-  brand: 'Raabta',
-  email: 'hello@yourdomain.com',
-  phone: '+92 300 0000000',
-  location: 'Islamabad, Pakistan · Worldwide'
-};
+```bash
+python3 build.py
 ```
 
-## Brand palette
+Placeholders to replace before launch (top of `build.py`): `EMAIL`, `LINKEDIN`, `INSTAGRAM`, and the second co-founder's profile in the TEAM section.
 
-| Color    | Hex       | Use                               |
-|----------|-----------|-----------------------------------|
-| Black    | `#0D0D0D` | Main background                   |
-| Burgundy | `#6D001A` | Buttons, strips, highlighted card |
-| Crimson  | `#D4213D` | Small accents on dark sections    |
-| White    | `#FFFFFF` | Light sections, text              |
+## Other files
+
+- `style.css`: all styles (palette at the top: black, burgundy `#6D001A`, crimson `#D4213D`, white)
+- `script.js`: menu, tickers, forms, work filters, scroll reveal
+- `globe.js`: hero globe. Cities in `C`, travel order in `ROUTE`
+- `vercel.json`: clean URLs on Vercel (`/about` instead of `/about.html`)
 
 ## Run locally
-
-Open `index.html` in a browser, or:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then visit http://localhost:8000
+Open http://localhost:8000
 
-## Deploy (GitHub Pages)
+## Before launch
 
-Repo → Settings → Pages → Source: `main` branch, `/ (root)` → Save.
-
-## Still to do
-
-- Replace sample projects, pricing and blog posts with real ones
-- Connect the contact form (Formspree or EmailJS) and newsletter (Mailchimp)
-- Add logo and real social links
-
-## Pages
-
-- `index.html`: main website. Globe hero (the Raabta dot travels between cities and connects them), then services, work, process, pricing, team, reviews, blog and contact. Uses `style.css`, `script.js` and `globe.js`.
-- `landing.html`: animated 5-slide landing page (preloader, network background, custom cursor, demo chat). Self-contained.
-
-### Change the globe cities
-
-Open `globe.js`: cities are in `C` (name, latitude, longitude) and the travel order is `ROUTE`.
+- Connect the contact form (Formspree or a CRM) and newsletter (Mailchimp)
+- Replace placeholder email and social links
+- Add the second co-founder's real bio
+- Add real case studies with verified results only
