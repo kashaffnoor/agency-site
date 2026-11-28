@@ -6,9 +6,10 @@ Plain HTML, CSS and JavaScript. No build step needed.
 
 ## Files
 
-- `agency.html`: full website structure
+- `index.html`: main website structure
 - `style.css`: all styles (palette at the top)
 - `script.js`: content (services, pricing, blog) and interactions
+- `globe.js`: animated globe in the hero
 
 ## Change the agency name and contact details
 
@@ -54,7 +55,9 @@ Repo → Settings → Pages → Source: `main` branch, `/ (root)` → Save.
 
 ## Pages
 
-- `index.html`: animated landing page (5 full-screen slides, preloader, network background, custom cursor, demo chat). Self-contained, edit `CONFIG` at the top of its script.
-- `agency.html`: full website (services, work, process, pricing, team, reviews, blog, contact). Uses `style.css` and `script.js`.
+- `index.html`: main website. Globe hero (the Raabta dot travels between cities and connects them), then services, work, process, pricing, team, reviews, blog and contact. Uses `style.css`, `script.js` and `globe.js`.
+- `landing.html`: animated 5-slide landing page (preloader, network background, custom cursor, demo chat). Self-contained.
 
-To use real 3D renders on the landing page, add transparent PNGs to `assets/` and list them in the `IMAGES` array in `index.html`.
+### Change the globe cities
+
+Open `globe.js`: cities are in `C` (name, latitude, longitude) and the travel order is `ROUTE`.
