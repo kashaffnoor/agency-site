@@ -1,8 +1,9 @@
 // ===== EDIT YOUR AGENCY DETAILS HERE =====
 const CONFIG = {
-  brand: 'Brandname',          // agency name (shown in logo, footer)
-  email: 'hello@yourdomain.com',
-  phone: '+92 300 0000000',
+  brand: 'Raabta',             // agency name (shown in logo, footer, title)
+  tagline: 'Connecting brands with people',
+  email: 'hello@raabta.agency',
+  phone: '+92 300 1234567',
   location: 'Islamabad, Pakistan · Worldwide'
 };
 // =========================================
@@ -14,6 +15,7 @@ const CONFIG = {
   setAll('[data-email]', CONFIG.email);
   setAll('[data-phone]', CONFIG.phone);
   setAll('[data-location]', CONFIG.location);
+  setAll('[data-tagline]', CONFIG.tagline);
   document.getElementById('yr').textContent = new Date().getFullYear();
   document.title = CONFIG.brand + ' | Marketing, Branding & AI Agency';
 
@@ -75,6 +77,15 @@ const CONFIG = {
   // blog (sample titles)
   const B = [['AI', 'How AI chatbots turn website visitors into leads'], ['Marketing', 'Google vs Meta ads: where should a new brand start?'], ['E-commerce', 'Five fixes that make an online store sell more']];
   document.getElementById('posts').innerHTML = B.map(b => `<article class="po rv"><span class="tg">${b[0]}</span><h3>${b[1]}</h3><a href="#blog">Read more ↗</a></article>`).join('');
+
+  // team (dummy)
+  const person = (c) => `<svg viewBox="0 0 300 315" aria-hidden="true"><circle cx="150" cy="120" r="56" fill="${c}"/><path d="M50 315c0-70 45-120 100-120s100 50 100 120z" fill="${c}"/><circle cx="230" cy="60" r="70" fill="#d4213d" opacity=".12"/></svg>`;
+  const TM = [['Founder Name', 'Co-founder & CEO', 'Strategy & client growth'], ['Founder Name', 'Co-founder & CTO', 'AI agents & SaaS builds'], ['Team Member', 'Creative Lead', 'Branding & design'], ['Team Member', 'Performance Marketer', 'Google & Meta ads']];
+  document.getElementById('teamGrid').innerHTML = TM.map((t, i) => `<div class="mem rv"><div class="ph">${person(i % 2 ? '#3a3636' : '#6d001a')}<b>${t[1]}</b></div><div class="in"><h3>${t[0]}</h3><p>${t[2]}</p></div></div>`).join('');
+
+  // reviews (dummy)
+  const RV = [['They rebuilt our brand and ran our Meta ads. Our enquiries went up within the first month.', 'Client Name', 'Owner, Clothing Brand'], ['The WhatsApp chatbot now answers most customer questions for us, even at night.', 'Client Name', 'Manager, Healthcare Clinic'], ['Clear communication, fast delivery and a store that finally looks premium.', 'Client Name', 'Founder, Skincare Store']];
+  document.getElementById('revs').innerHTML = RV.map(r => `<article class="rev rv"><div class="q">“</div><div class="stars">★★★★★</div><p>${r[0]}</p><div class="who"><div class="av">${r[1][0]}</div><div><b>${r[1]}</b><span>${r[2]}</span></div></div></article>`).join('');
 
   document.getElementById('fs').innerHTML = '<option value="">Select a service</option>' + S.map(s => `<option>${s[1]}</option>`).join('') + '<option>Not sure yet</option>';
 

@@ -16,7 +16,7 @@ Open `script.js` and edit the `CONFIG` block at the top:
 
 ```js
 const CONFIG = {
-  brand: 'Brandname',
+  brand: 'Raabta',
   email: 'hello@yourdomain.com',
   phone: '+92 300 0000000',
   location: 'Islamabad, Pakistan · Worldwide'
