@@ -49,3 +49,7 @@ Open http://localhost:8000
 - Connect the contact form (Formspree or a CRM) and newsletter (Mailchimp)
 - Replace placeholder social links
 - Add real case studies with verified results only
+
+## Photos
+
+Homepage photos in `assets/photos/` are from Unsplash (free to use under the Unsplash License, no attribution required).

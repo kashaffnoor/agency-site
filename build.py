@@ -178,7 +178,8 @@ home += f'''<section class="ghero" id="home">
 
 <section class="band">
   <div class="wrap split">
-    <div class="rv"><div class="label">Introduction</div><h2>Your business has potential. Let's connect it to the right technology.</h2></div>
+    <div class="rv"><div class="label">Introduction</div><h2>Your business has potential. Let's connect it to the right technology.</h2>
+      <figure class="introimg"><div class="ph"><img src="assets/photos/team.jpg" alt="A team collaborating around a laptop" width="900" height="506" loading="lazy"></div><figcaption><b>Strategy · Creativity · Technology</b>One connected team around your goals.</figcaption></figure></div>
     <div class="rv prose">
       <p>Growth shouldn't mean more manual work, disconnected tools or complicated processes.</p>
       <p>At Raabta, we combine AI engineering, business automation, digital marketing and creative technology to help companies work smarter and compete confidently.</p>
@@ -191,9 +192,9 @@ home += f'''<section class="ghero" id="home">
   <div class="wrap">
     {section_head("Our core pillars", "Three ways we move your business forward.")}
     <div class="pillars">
-      <article class="pillar rv"><span class="pn">01</span><h3>Automate</h3><p class="ps">Intelligent business systems</p><p class="pb">Give your team more time to focus on what matters.</p><p>We build AI-powered agents, automated workflows and connected business systems that reduce repetitive tasks and improve operational efficiency.</p><a class="more" href="services.html#automate">Explore AI &amp; Automation →</a></article>
-      <article class="pillar rv"><span class="pn">02</span><h3>Grow</h3><p class="ps">Digital growth systems</p><p class="pb">Turn the right attention into real opportunities.</p><p>We combine digital marketing, lead generation, SEO, paid campaigns and conversion optimization to help businesses attract and convert customers.</p><a class="more" href="services.html#grow">Explore Digital Growth →</a></article>
-      <article class="pillar rv"><span class="pn">03</span><h3>Build</h3><p class="ps">Digital experiences &amp; technology</p><p class="pb">Build a stronger foundation for your next stage.</p><p>From high-performing websites to custom applications and distinctive brand identities, we create digital experiences that communicate value and support growth.</p><a class="more" href="services.html#build">Explore Development &amp; Branding →</a></article>
+      <article class="pillar rv"><div class="pimg"><img src="assets/photos/automate.jpg" alt="Robotic automation line" width="900" height="564" loading="lazy"></div><span class="pn">01</span><h3>Automate</h3><p class="ps">Intelligent business systems</p><p class="pb">Give your team more time to focus on what matters.</p><p>We build AI-powered agents, automated workflows and connected business systems that reduce repetitive tasks and improve operational efficiency.</p><a class="more" href="services.html#automate">Explore AI &amp; Automation →</a></article>
+      <article class="pillar rv"><div class="pimg"><img src="assets/photos/grow.jpg" alt="Analytics dashboard on a screen" width="900" height="600" loading="lazy"></div><span class="pn">02</span><h3>Grow</h3><p class="ps">Digital growth systems</p><p class="pb">Turn the right attention into real opportunities.</p><p>We combine digital marketing, lead generation, SEO, paid campaigns and conversion optimization to help businesses attract and convert customers.</p><a class="more" href="services.html#grow">Explore Digital Growth →</a></article>
+      <article class="pillar rv"><div class="pimg"><img src="assets/photos/build.jpg" alt="Developer writing code at a laptop" width="900" height="601" loading="lazy"></div><span class="pn">03</span><h3>Build</h3><p class="ps">Digital experiences &amp; technology</p><p class="pb">Build a stronger foundation for your next stage.</p><p>From high-performing websites to custom applications and distinctive brand identities, we create digital experiences that communicate value and support growth.</p><a class="more" href="services.html#build">Explore Development &amp; Branding →</a></article>
     </div>
   </div>
 </section>
@@ -221,9 +222,11 @@ home += f'''<section class="ghero" id="home">
       <p class="lead">Recruiters should spend their time with candidates and clients, not copying CVs into a CRM. We automate the repetitive parts of your hiring workflow and keep people in control of every decision.</p>
       <div class="row"><a class="btn" href="contact.html">Discuss your recruitment workflow <span class="arr">↗</span></a><a class="btn line" href="industries.html#recruitment">See the industry page</a></div>
     </div>
-    <div class="fcard rv">
+    <div class="recwrap rv"><div class="ph"><img src="assets/photos/recruit.jpg" alt="A recruiter interviewing a candidate" width="900" height="600" loading="lazy"></div>
+    <div class="fcard over">
       <h3>What we automate</h3>
       {items(["Automated candidate intake", "CV parsing and data extraction", "Candidate screening assistance", "CRM updates and workflow automation", "Interview scheduling", "Automated candidate communication", "Human-reviewed recruitment workflows"], "list")}
+    </div>
     </div>
   </div>
 </section>
@@ -261,11 +264,16 @@ home += f'''<section class="ghero" id="home">
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap split">
-    <div class="rv"><div class="label">Global reach</div><h2>Different markets. One connected approach.</h2></div>
-    <div class="rv prose"><p>We collaborate remotely with ambitious businesses across the United States, United Kingdom, United Arab Emirates and Europe.</p><p>Wherever your business operates, we bring together the right strategy, technology and execution.</p>
-      <div class="chips"><span>USA</span><span>UK</span><span>UAE</span><span>Europe</span><span>Worldwide</span></div></div>
+<section class="band cities">
+  <div class="wrap">
+    <div class="head"><div><div class="label">Global reach</div><h2>Different markets. One connected approach.</h2></div>
+      <p class="side">We collaborate remotely with ambitious businesses across the United States, United Kingdom, United Arab Emirates and Europe. Wherever your business operates, we bring together the right strategy, technology and execution.</p></div>
+    <div class="citygrid">
+      <figure class="city rv c1"><img src="assets/photos/nyc.jpg" alt="New York skyline at night" width="700" height="346" loading="lazy"><figcaption><b>United States</b>New York · San Francisco · Chicago</figcaption></figure>
+      <figure class="city rv"><img src="assets/photos/london.jpg" alt="London skyline at night" width="700" height="467" loading="lazy"><figcaption><b>United Kingdom &amp; Europe</b>London · Berlin · Amsterdam</figcaption></figure>
+      <figure class="city rv"><img src="assets/photos/dubai.jpg" alt="Dubai skyline at night" width="700" height="467" loading="lazy"><figcaption><b>United Arab Emirates</b>Dubai · Abu Dhabi</figcaption></figure>
+      <div class="city hq rv"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="11" cy="20" r="7" fill="#6d001a" stroke="#d4213d" stroke-width="2"/><circle cx="29" cy="20" r="7" fill="#fff"/><path d="M18 20h4" stroke="#d4213d" stroke-width="3" stroke-linecap="round"/></svg><b>Headquarters</b><p>Islamabad, Pakistan</p><span>Calls scheduled in your time zone</span></div>
+    </div>
   </div>
 </section>
 '''
