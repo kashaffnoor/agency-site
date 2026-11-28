@@ -3,165 +3,349 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raabta | Marketing, Branding &amp; AI Agency</title>
-<meta name="description" content="Full-service digital agency: marketing, branding, e-commerce, AI agents, chatbots and SaaS tools.">
+<title>Raabta | Connecting brands with people</title>
+<meta name="description" content="Raabta is a digital agency for marketing, branding, e-commerce, AI agents, chatbots and SaaS tools.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cinematic, premium, a little playful: an agency that connects brands with people
+   IDEA: a dark lookbook where every page is one promise, held together by a living network of connections
+   PICTURE: glossy burgundy 3D objects floating in front of giant serif type, ribbons in the air, a node network behind
+   COLOUR and TYPE: near-black #0A0909, burgundy #6D001A, crimson #D4213D, paper white #F2EFED; Bodoni Moda + Urbanist
+   LAYOUT: preloader, five full-screen slides, fixed chrome: logo, menu, counter, dots, chat, custom cursor */
+:root{--bg:#0a0909;--ink:#f2efed;--mute:#9a9ca1;--bur:#6d001a;--crim:#d4213d;--glow:rgba(212,33,61,.30)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{font:16px/1.6 Urbanist,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--crim);outline-offset:3px}
+@media(pointer:fine){body.cursor-on,body.cursor-on a,body.cursor-on button{cursor:none}}
+
+/* network canvas */
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* preloader */
+.pre{position:fixed;inset:0;z-index:100;background:#070606;display:grid;place-items:center;transition:transform 1s cubic-bezier(.8,0,.2,1)}
+.pre.done{transform:translateY(-100%)}
+.pre .box{display:grid;justify-items:center;gap:22px}
+.pre svg{width:150px;height:60px}
+.pre .ln{stroke-dasharray:60;stroke-dashoffset:60;animation:ln .9s .3s ease forwards}
+.pre .d1,.pre .d2{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pop .5s cubic-bezier(.3,1.6,.5,1) forwards}
+.pre .d2{animation-delay:.15s}
+@keyframes ln{to{stroke-dashoffset:0}}@keyframes pop{to{transform:scale(1)}}
+.pre .word{font-family:"Bodoni Moda",serif;font-size:42px;letter-spacing:.02em;display:flex;overflow:hidden}
+.pre .word span{display:inline-block;transform:translateY(110%);animation:up .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{transform:none}}
+.pre .pct{font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--mute)}
+
+/* deck */
+#deck{position:relative;z-index:1;height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth;overscroll-behavior:contain}
+.slide{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;padding:84px max(4vw,18px) 72px}
+.slide::before{content:"";position:absolute;left:50%;top:58%;width:min(70vw,90vh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);opacity:0;transition:opacity 1.4s;pointer-events:none}
+.slide.on::before{opacity:1}
+.slide.bur{background:radial-gradient(ellipse at 50% 60%,#8a0a24,#4a0011 70%);--glow:rgba(255,255,255,.12);--mute:#f1d6db}
+
+.meta{justify-self:center;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);z-index:3;display:flex;gap:10px;align-items:center}
+.meta i{display:inline-block;width:0;height:1px;background:var(--crim);transition:width 1s .3s}
+.slide.on .meta i{width:40px}
+.stage{position:relative;display:grid;place-items:center}
+.head{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;text-transform:uppercase;font-size:min(12.5vw,19vh);line-height:.86;letter-spacing:-.035em;text-align:center;margin:0;position:relative;z-index:1}
+.line{display:block;overflow:hidden;padding:.02em 0 .05em}
+.ch{display:inline-block;transform:translateY(110%) rotate(8deg);opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .6s;transition-delay:calc(var(--i)*28ms)}
+.slide.on .ch{transform:none;opacity:1}
+.ch.em{font-style:italic;color:var(--crim)}
+.slide.bur .ch.em{color:#fff;opacity:.55}
+.slide.bur.on .ch.em{opacity:.55}
+
+.obj{position:absolute;z-index:2;left:50%;top:63%;width:min(29vw,38vh);aspect-ratio:1;translate:-50% -50%;pointer-events:none;perspective:900px;
+  opacity:0;transform:scale(.6) translateY(40px);transition:transform 1.4s .25s cubic-bezier(.2,.8,.2,1),opacity 1s .25s}
+.slide.on .obj{opacity:1;transform:none}
+.tilt{width:100%;height:100%;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate(var(--mx,0px),var(--my,0px));transition:transform .5s ease-out;transform-style:preserve-3d}
+.tilt svg{width:100%;height:100%;display:block;animation:float 7s ease-in-out infinite;filter:drop-shadow(0 40px 50px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(212,33,61,.25))}
+@keyframes float{50%{transform:translateY(-16px) rotate(2deg)}}
+.shadow{position:absolute;z-index:1;left:50%;top:calc(63% + min(15vw,19vh));width:min(20vw,26vh);height:24px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);animation:sh 7s ease-in-out infinite}
+@keyframes sh{50%{transform:scaleX(.78);opacity:.6}}
+
+.bits{position:absolute;inset:0;z-index:3;pointer-events:none}
+.bit{position:absolute;transform:translate(var(--mx,0px),var(--my,0px));transition:transform .7s ease-out}
+.bit svg{display:block;animation:spin var(--d,9s) ease-in-out infinite alternate}
+@keyframes spin{from{transform:rotate(var(--r0,0deg)) translateY(0)}to{transform:rotate(var(--r1,40deg)) translateY(-20px)}}
+
+.foot{display:flex;justify-content:space-between;align-items:end;gap:24px;z-index:3;opacity:0;transform:translateY(20px);transition:1s .5s}
+.slide.on .foot{opacity:1;transform:none}
+.desc{max-width:36ch;font-size:15px;color:var(--mute)}
+.desc b{display:block;color:var(--ink);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.more{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;padding:8px 0;min-height:44px;white-space:nowrap;position:relative}
+.more::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1.5px;background:currentColor;transform-origin:right;transition:transform .4s}
+.more:hover{color:var(--crim)}.more:hover::after{transform:scaleX(0)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 30px;font:700 15px Urbanist,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:#fff;color:var(--bur);border:0;transition:background .3s,color .3s}
+.btn.o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+.btn:hover{background:var(--bg);color:#fff}
+
+/* fixed chrome */
+.ui{position:fixed;z-index:20}
+.logo{top:20px;left:max(4vw,18px);display:flex;align-items:center;gap:10px;font-family:"Bodoni Moda",serif;font-size:24px;font-weight:500}
+.logo svg{width:38px;height:38px}
+.burger{top:16px;right:max(4vw,18px);height:48px;padding:0 4px;background:none;border:0;color:var(--ink);display:flex;align-items:center;gap:12px;font:700 13px Urbanist,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.burger span{display:grid;gap:6px}.burger i{display:block;width:26px;height:2px;background:currentColor;transition:width .3s}
+.burger:hover i:last-child{width:16px}
+.count{bottom:26px;left:max(4vw,18px);font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--mute)}
+.count b{color:var(--ink)}
+.dots{position:fixed;z-index:20;right:max(4vw,18px);top:50%;translate:0 -50%;display:grid;gap:4px}
+.dots button{width:28px;height:28px;border:0;background:none;display:grid;place-items:center;padding:0}
+.dots button i{width:6px;height:6px;border-radius:50%;background:#5b5656;transition:.4s}
+.dots button.on i{background:var(--crim);height:22px;border-radius:4px}
+.chat{position:fixed;z-index:20;right:max(4vw,18px);bottom:20px;width:56px;height:56px;border-radius:50%;background:var(--crim);color:#fff;display:grid;place-items:center;border:0;box-shadow:0 0 0 0 rgba(212,33,61,.6);animation:pulse 2.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 18px rgba(212,33,61,0)}100%{box-shadow:0 0 0 0 rgba(212,33,61,0)}}
+.chat svg{width:24px;height:24px}
+.scrollhint{position:fixed;z-index:20;left:50%;bottom:22px;translate:-50% 0;font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--mute);display:grid;justify-items:center;gap:8px;transition:opacity .5s}
+.scrollhint i{width:1px;height:34px;background:linear-gradient(var(--crim),transparent);animation:drop 1.8s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.scrollhint.hide{opacity:0}
+
+/* cursor */
+.cur,.ring{position:fixed;z-index:200;left:0;top:0;pointer-events:none;border-radius:50%;translate:-50% -50%}
+.cur{width:8px;height:8px;background:var(--crim)}
+.ring{width:38px;height:38px;border:1.5px solid rgba(242,239,237,.5);transition:width .3s,height .3s,background .3s,border-color .3s}
+.ring.big{width:70px;height:70px;background:rgba(212,33,61,.15);border-color:var(--crim)}
+@media(pointer:coarse){.cur,.ring{display:none}}
+
+/* menu */
+.menu{position:fixed;inset:0;z-index:50;background:#070606;display:grid;grid-template-rows:auto 1fr auto;padding:22px max(4vw,18px) 30px;clip-path:circle(0% at calc(100% - 50px) 40px);transition:clip-path .9s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.menu.open{clip-path:circle(150% at calc(100% - 50px) 40px);visibility:visible}
+.mtop{display:flex;justify-content:space-between;align-items:center}
+.close{width:48px;height:48px;background:none;border:1px solid #333;color:#fff;font-size:20px;border-radius:50%}
+.close:hover{border-color:var(--crim);color:var(--crim)}
+.mlinks{align-self:center;display:grid;gap:2px}
+.mlinks a{font-family:"Bodoni Moda",serif;text-transform:uppercase;font-size:clamp(36px,7vw,86px);line-height:1.06;letter-spacing:-.02em;display:flex;align-items:baseline;gap:18px;transition:color .3s,transform .3s;transform:translateY(30px);opacity:0}
+.menu.open .mlinks a{transform:none;opacity:1;transition:color .3s,transform .7s calc(.3s + var(--i)*70ms),opacity .7s calc(.3s + var(--i)*70ms)}
+.mlinks a small{font:700 13px Urbanist,sans-serif;letter-spacing:.14em;color:#6f6a6a}
+.mlinks a:hover{color:var(--crim);transform:translateX(14px)}
+.mfoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--mute);font-size:15px}
+
+/* chat panel */
+.panel{position:fixed;z-index:30;right:max(4vw,18px);bottom:88px;width:min(350px,calc(100vw - 36px));background:#141212;border:1px solid #2a2626;box-shadow:0 30px 60px rgba(0,0,0,.5);opacity:0;transform:translateY(16px) scale(.97);transform-origin:bottom right;pointer-events:none;transition:.3s}
+.panel.open{opacity:1;transform:none;pointer-events:auto}
+.panel header{background:var(--bur);padding:16px 18px;font-weight:700;display:flex;gap:12px;align-items:center}
+.panel header small{display:block;font-weight:500;opacity:.8}
+.panel header svg{width:34px;height:34px;flex:none}
+.msgs{padding:16px 18px;display:grid;gap:8px;max-height:270px;overflow:auto}
+.m{background:#1f1c1c;padding:10px 12px;font-size:15px;max-width:86%;animation:mi .35s ease}
+.m.me{justify-self:end;background:var(--crim)}
+@keyframes mi{from{opacity:0;transform:translateY(8px)}}
+.typing{display:flex;gap:4px;padding:12px}.typing i{width:6px;height:6px;border-radius:50%;background:#888;animation:tp 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{50%{opacity:.2;transform:translateY(-3px)}}
+.opts{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 18px}
+.opts button{font:600 14px Urbanist,sans-serif;padding:8px 12px;min-height:40px;border:1px solid #2f2a2a;background:transparent;color:var(--ink)}
+.opts button:hover{border-color:var(--crim);color:var(--crim)}
+
+@media(max-width:700px){
+  .slide{padding:78px 18px 96px}
+  .head{font-size:min(12.5vw,13vh)}
+  .obj{width:min(48vw,28vh);top:64%}
+  .shadow{top:calc(64% + min(24vw,14vh));width:min(34vw,20vh)}
+  .foot{flex-direction:column;align-items:flex-start;gap:12px}
+  .desc{font-size:14px}.cta{justify-content:flex-start}
+  .count,.scrollhint{display:none}
+  .dots{top:auto;bottom:26px;left:18px;right:auto;translate:none;display:flex}
+  .dots button.on i{height:6px;width:22px}
+  .burger b{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  #deck{scroll-behavior:auto}
+  .tilt svg,.bit svg,.shadow,.chat,.scrollhint i{animation:none}
+  .ch,.obj,.foot{transition:none}
+}
+</style>
 </head>
 <body>
 
-<header>
-  <div class="top"><span>✦ Free brand &amp; marketing audit for new clients</span><span><span data-email></span> · <span data-phone></span></span></div>
-  <nav class="nav" aria-label="Main">
-    <a class="logo" href="#home"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="11" cy="20" r="7" fill="#6d001a" stroke="#d4213d" stroke-width="2"/><circle cx="29" cy="20" r="7" fill="#fff"/><path d="M18 20h4" stroke="#d4213d" stroke-width="3" stroke-linecap="round"/></svg><span data-brand></span></a>
-    <div class="links" id="links"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#team">Team</a><a href="#contact">Contact</a></div>
-    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
-    <a class="btn" href="#contact">Let's talk <span class="arr">↗</span></a>
-  </nav>
-</header>
-
-<section class="hero" id="home">
-  <div class="grid"></div>
-  <div class="wrap pad">
-    <div class="kick"><span data-brand></span> — <span data-tagline></span></div>
-    <h1 class="big"><span class="o">Digital</span><span class="g">Agency</span></h1>
-    <div class="hrow">
-      <div class="badge" aria-hidden="true">
-        <svg viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs><text fill="#eee" font-size="17" font-weight="600" letter-spacing="4.2" font-family="Urbanist"><textPath href="#c">MARKETING ✦ BRANDING ✦ AI SOLUTIONS ✦</textPath></text></svg>
-        <b>↗</b>
-      </div>
-      <p>We build brands people remember and systems that sell: marketing, branding, e-commerce, AI agents, chatbots and SaaS tools, all under one roof.</p>
-      <div class="hcta"><a class="btn" href="#contact">Get started <span class="arr">↗</span></a><a class="btn line" href="#services">Our services</a></div>
-    </div>
+<div class="pre" id="pre" aria-hidden="true">
+  <div class="box">
+    <svg viewBox="0 0 150 60"><path class="ln" d="M45 30 H105" stroke="#d4213d" stroke-width="4" stroke-linecap="round"/><circle class="d1" cx="30" cy="30" r="18" fill="#6d001a" stroke="#d4213d" stroke-width="3"/><circle class="d2" cx="120" cy="30" r="18" fill="#f2efed"/></svg>
+    <div class="word" id="preWord"></div>
+    <div class="pct" id="pct">0%</div>
   </div>
-  <div class="tick" aria-hidden="true"><div class="run" id="t1"></div></div>
-  <div class="tick alt" aria-hidden="true"><div class="run" id="t2"></div></div>
-</section>
+</div>
 
-<section class="band alt" id="about">
-  <div class="wrap ab">
-    <div class="art rv" aria-hidden="true">
-      <svg viewBox="0 0 500 500">
-        <defs><radialGradient id="rg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#D4213D" stop-opacity=".55"/><stop offset=".6" stop-color="#6D001A" stop-opacity=".12"/><stop offset="1" stop-color="#6D001A" stop-opacity="0"/></radialGradient></defs>
-        <rect width="500" height="500" fill="#0d0d0d"/>
-        <g stroke="#222"><path d="M0 100H500M0 200H500M0 300H500M0 400H500M100 0V500M200 0V500M300 0V500M400 0V500"/></g>
-        <circle cx="250" cy="250" r="220" fill="url(#rg)"/>
-        <circle cx="250" cy="250" r="150" fill="none" stroke="#D4213D" stroke-width="1.5" stroke-dasharray="6 10"/>
-        <circle cx="250" cy="250" r="96" fill="#6D001A"/>
-        <path d="M206 284 L236 252 L258 268 L296 222" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M280 222 H296 V238" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-        <g font-family="Urbanist" font-weight="700" font-size="17">
-          <rect x="44" y="70" width="128" height="44" fill="#161414" stroke="#333"/><text x="60" y="98" fill="#eee">✦ Branding</text>
-          <rect x="318" y="120" width="140" height="44" fill="#fff"/><text x="334" y="148" fill="#6D001A">✦ AI Agents</text>
-          <rect x="34" y="372" width="150" height="44" fill="#fff"/><text x="50" y="400" fill="#6D001A">✦ Paid Ads</text>
-          <rect x="300" y="396" width="160" height="44" fill="#161414" stroke="#333"/><text x="316" y="424" fill="#eee">✦ E-commerce</text>
-        </g>
-      </svg>
-    </div>
-    <div class="rv">
-      <div class="label">About us</div>
-      <h2>Redefining how brands grow in a digital world</h2>
-      <p class="lead">Most agencies stop at posts and ads. We combine creative marketing with real AI engineering, so the attention we bring you turns into leads, sales and saved time.</p>
-      <div class="feat">
-        <div><strong>360°</strong><span>Brand, marketing, store and tech in one team</span></div>
-        <div><strong>24/7</strong><span>AI chatbots that answer your customers any time</span></div>
-        <div><strong>3+ yrs</strong><span>Hands-on Google &amp; Meta ads experience</span></div>
-        <div><strong>Global</strong><span>Working with clients in Pakistan and abroad</span></div>
-      </div>
-      <a class="btn" href="#contact" style="margin-top:34px">Discover more <span class="arr">↗</span></a>
-    </div>
-  </div>
-</section>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="cur" id="cur"></div><div class="ring" id="ring"></div>
 
-<section class="band svcband" id="services">
-  <div class="wrap">
-    <div class="head"><div><div class="label">Our services</div><h2>What we offer to grow your business</h2></div><a class="btn line" href="#contact">Get a free quote <span class="arr">↗</span></a></div>
-    <div class="svcs" id="svcs"></div>
-  </div>
-</section>
+<a class="ui logo" href="#s1" aria-label="Raabta home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="11" cy="20" r="7" fill="#6d001a" stroke="#d4213d" stroke-width="2"/><circle cx="29" cy="20" r="7" fill="#f2efed"/><path d="M18 20h4" stroke="#d4213d" stroke-width="3" stroke-linecap="round"/></svg><span data-brand></span></a>
+<button class="ui burger" id="burger" aria-label="Open menu" aria-expanded="false"><b>Menu</b><span><i></i><i></i></span></button>
+<div class="ui count" id="count" aria-live="polite"><b>01</b> / 05</div>
+<nav class="dots" id="dots" aria-label="Slides"></nav>
+<div class="scrollhint" id="hint" aria-hidden="true">SCROLL<i></i></div>
+<button class="chat" id="chatBtn" aria-label="Open chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg></button>
 
-<section class="band alt" id="work">
-  <div class="wrap">
-    <div class="head"><div><div class="label">Our work</div><h2>Projects that reflect what we do</h2></div><p class="side">A look at the kind of work we deliver, from brand identity to AI automation.</p></div>
-    <div class="works" id="works"></div>
-    <p class="note">Sample project cards, replace with your real portfolio.</p>
-  </div>
-</section>
+<div class="panel" id="panel" role="dialog" aria-label="Chat with Raabta">
+  <header><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="11" cy="20" r="7" fill="#0a0909"/><circle cx="29" cy="20" r="7" fill="#f2efed"/><path d="M18 20h4" stroke="#f2efed" stroke-width="3" stroke-linecap="round"/></svg><div>Raabta assistant<small>Online · replies in seconds</small></div></header>
+  <div class="msgs" id="msgs"><div class="m">Assalam o alaikum! 👋 How can we help your brand today?</div></div>
+  <div class="opts" id="opts"></div>
+</div>
 
-<section class="band" id="process">
-  <div class="wrap">
-    <div class="head"><div><div class="label">Working process</div><h2>Shaping your growth step by step</h2></div></div>
-    <div class="steps" id="steps"></div>
-  </div>
-</section>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="mtop"><span class="logo" style="position:static"><span data-brand></span></span><button class="close" id="close" aria-label="Close menu">✕</button></div>
+  <div class="mlinks" id="mlinks"></div>
+  <div class="mfoot"><span data-email></span><span>Marketing · Branding · E-commerce · AI</span></div>
+</div>
 
-<section class="band alt" id="pricing">
-  <div class="wrap">
-    <div class="head"><div><div class="label">Pricing</div><h2>Select a plan that fits your goals</h2></div><p class="side">Simple monthly plans. Every plan is tailored after a free discovery call.</p></div>
-    <div class="plans" id="plans"></div>
-    <p class="note">Sample plans and prices, replace with your own.</p>
-  </div>
-</section>
+<main id="deck"></main>
 
-<section class="band alt" id="team">
-  <div class="wrap">
-    <div class="head"><div><div class="label">Our team</div><h2>The people behind <span data-brand></span></h2></div><p class="side">A small senior team of marketers, designers and AI engineers.</p></div>
-    <div class="team" id="teamGrid"></div>
-  </div>
-</section>
+<script>
+{
+// ===== EDIT DETAILS HERE =====
+const CONFIG={brand:'Raabta',email:'hello@raabta.agency',site:'agency.html'};
+// Optional: transparent PNG renders to replace the drawn objects, one per slide
+const IMAGES=[null,null,null,null,null];
+// =============================
 
-<section class="band" id="reviews">
-  <div class="wrap">
-    <div class="head"><div><div class="label">Testimonials</div><h2>What our clients say</h2></div></div>
-    <div class="revs" id="revs"></div>
-    <p class="note">Sample reviews, replace with real client reviews before launch.</p>
-  </div>
-</section>
+const S=[
+ {id:'s1',sec:'Section 01 — Raabta',l1:'Connection is',l2:'*everything.*',obj:'link',
+  t:'Marketing & branding',d:'Raabta means connection. We connect your brand with the people who should know it, and turn that attention into customers.',more:'Our services'},
+ {id:'s2',sec:'Section 02 — The strategy',l1:'Precision',l2:'beats *noise.*',obj:'torus',
+  t:'Google & Meta ads · SEO',d:'Every campaign starts with your audience, your numbers and a clear plan. No guesswork, no wasted budget.',more:'How we work'},
+ {id:'s3',sec:'Section 03 — The intelligence',l1:'AI that',l2:'never *sleeps.*',obj:'cube',
+  t:'AI agents · Chatbots · SaaS',d:'Chatbots and AI agents trained on your business that answer, qualify and follow up around the clock.',more:'AI solutions'},
+ {id:'s4',sec:'Section 04 — The growth',l1:'Built to',l2:'*scale.*',obj:'pills',
+  t:'E-commerce & web',d:'Online stores and websites designed to convert, plus the marketing that keeps orders coming in.',more:'Get in touch'},
+ {id:'s5',sec:'Section 05 — The next step',l1:"Let's get",l2:'*connected.*',obj:'ring',bur:1,
+  t:'Free consultation',d:'Tell us where you want your brand to be. We reply within one business day with ideas and a plan.',cta:1}
+];
 
-<section class="band alt" id="blog">
-  <div class="wrap">
-    <div class="head"><div><div class="label">News &amp; blog</div><h2>Latest insights and articles</h2></div><a class="btn line" href="#blog">View all <span class="arr">↗</span></a></div>
-    <div class="posts" id="posts"></div>
-  </div>
-</section>
+// ---- glossy SVG objects ----
+const blur='<filter id="bl"><feGaussianBlur stdDeviation="6"/></filter>';
+const G=(id,a,b,c)=>`<radialGradient id="${id}" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
+const spec=(x,y,rx,ry,o=.6)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity="${o}" filter="url(#bl)"/>`;
+const OBJ={
+ link:()=>`<svg viewBox="0 0 400 400"><defs>${blur}${G('r1','#ff8597','#b0102e','#2e000a')}${G('w1','#ffffff','#d9d2d3','#6f6466')}<linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9aa8"/><stop offset=".5" stop-color="#d4213d"/><stop offset="1" stop-color="#4a0011"/></linearGradient></defs>
+  <g transform="rotate(-14 200 200)"><rect x="120" y="182" width="160" height="36" rx="18" fill="url(#bar)"/>${spec(200,190,50,6,.5)}
+  <circle cx="110" cy="200" r="88" fill="url(#r1)"/>${spec(80,160,30,18)}
+  <circle cx="292" cy="200" r="82" fill="url(#w1)"/>${spec(266,162,28,16,.8)}</g></svg>`,
+ torus:()=>`<svg viewBox="0 0 400 400"><defs>${G('a','#ff8a9b','#a80f2c','#2a0008')}${blur}<radialGradient id="h" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></radialGradient><mask id="mk"><rect width="400" height="400" fill="#fff"/><ellipse cx="200" cy="200" rx="62" ry="52" fill="#000"/></mask></defs>
+  <g mask="url(#mk)" transform="rotate(-20 200 200)"><ellipse cx="200" cy="200" rx="160" ry="135" fill="url(#a)"/><ellipse cx="200" cy="200" rx="160" ry="135" fill="url(#h)"/></g>
+  <ellipse cx="196" cy="206" rx="70" ry="58" fill="none" stroke="#2a0009" stroke-width="10" opacity=".5" transform="rotate(-20 200 200)"/>${spec(120,120,40,20)}</svg>`,
+ cube:()=>`<svg viewBox="0 0 400 400"><defs>${blur}<linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8193"/><stop offset="1" stop-color="#c41a38"/></linearGradient><linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a0d2a"/><stop offset="1" stop-color="#3a000d"/></linearGradient><linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a0019"/><stop offset="1" stop-color="#1e0006"/></linearGradient></defs>
+  <path d="M200 60 L330 135 L200 210 L70 135Z" fill="url(#t)" stroke="#ff9aa8" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M70 135 L200 210 L200 350 L70 275Z" fill="url(#l)"/><path d="M330 135 L200 210 L200 350 L330 275Z" fill="url(#r)"/>
+  <g fill="#fff"><circle cx="160" cy="250" r="13"><animate attributeName="r" values="13;13;2;13;13" dur="4s" repeatCount="indefinite"/></circle><circle cx="240" cy="250" r="13"><animate attributeName="r" values="13;13;2;13;13" dur="4s" repeatCount="indefinite"/></circle></g>
+  <path d="M200 60 L200 30" stroke="#d4213d" stroke-width="6" stroke-linecap="round"/><circle cx="200" cy="24" r="10" fill="#ff7d8f"><animate attributeName="opacity" values="1;.3;1" dur="1.6s" repeatCount="indefinite"/></circle>${spec(185,110,46,16)}</svg>`,
+ pills:()=>`<svg viewBox="0 0 400 400"><defs>${blur}<linearGradient id="p" x1="0" x2="1"><stop offset="0" stop-color="#3a000d"/><stop offset=".35" stop-color="#c41a38"/><stop offset=".55" stop-color="#ff8a9b"/><stop offset="1" stop-color="#5e0016"/></linearGradient><linearGradient id="pw" x1="0" x2="1"><stop offset="0" stop-color="#6f6466"/><stop offset=".45" stop-color="#e9e3e4"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#7a6f71"/></linearGradient></defs>
+  <rect x="58" y="230" width="72" height="140" rx="36" fill="url(#pw)"/><rect x="164" y="150" width="72" height="220" rx="36" fill="url(#p)"/><rect x="270" y="60" width="72" height="310" rx="36" fill="url(#p)"/>
+  ${spec(186,180,10,30)}${spec(292,92,10,30)}<path d="M70 200 Q180 150 330 30" fill="none" stroke="#f2efed" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/><path d="M318 26 L336 28 L330 46" fill="none" stroke="#f2efed" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ ring:()=>`<svg viewBox="0 0 400 400"><defs>${blur}<linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#d9cfd1"/><stop offset="1" stop-color="#8f8285"/></linearGradient></defs>
+  <g transform="rotate(-24 200 200)"><circle cx="200" cy="200" r="150" fill="none" stroke="url(#w)" stroke-width="54"/><circle cx="200" cy="200" r="150" fill="none" stroke="#fff" stroke-width="6" opacity=".7" stroke-dasharray="120 820"><animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="8s" repeatCount="indefinite"/></circle></g>
+  <circle cx="200" cy="200" r="54" fill="#0a0909"/><path d="M180 200 h40 M206 186 l14 14 -14 14" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+};
 
-<section class="band bur" id="contact">
-  <div class="wrap cta">
-    <div class="rv">
-      <div class="label">Contact us</div>
-      <h2 class="t">Let's talk <span>work together</span></h2>
-      <div class="info">
-        <div><b>✉</b><span data-email></span></div>
-        <div><b>☎</b><span data-phone></span></div>
-        <div><b>⌖</b><span data-location></span></div>
-      </div>
-    </div>
-    <form id="form" class="rv" novalidate>
-      <h3>Schedule a free consultation</h3>
-      <div class="r2"><input id="fn" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name"><input id="fe" name="email" type="email" placeholder="Email address" aria-label="Email address" autocomplete="email"></div>
-      <select id="fs" name="service" aria-label="Service"></select>
-      <textarea id="fm" name="msg" placeholder="Tell us about your project" aria-label="Project details"></textarea>
-      <button class="btn" type="submit">Send message <span class="arr">↗</span></button>
-      <div class="ok" id="ok" role="status"></div>
-    </form>
-  </div>
-</section>
+// ---- ribbons and chips ----
+const RIB=c=>`<svg width="64" height="64" viewBox="0 0 64 64"><path d="M6 40 C14 10 30 54 38 24 S56 30 58 12" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/></svg>`;
+const CHIP=c=>`<svg width="22" height="22" viewBox="0 0 22 22"><path d="M3 6 L15 2 L19 14 L7 19Z" fill="${c}"/></svg>`;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const bits=bur=>{let h='';const cols=bur?['#fff','#0a0909','#ff8a9b']:['#d4213d','#6d001a','#f2efed'];
+ for(let i=0;i<14;i++){const x=rnd(4,92),y=rnd(12,80);if(x>34&&x<66&&y>36&&y<74){i--;continue}
+  const z=rnd(.3,1.6);
+  h+=`<div class="bit" data-z="${z.toFixed(2)}" style="left:${x}%;top:${y}%;scale:${rnd(.5,1.2).toFixed(2)};--d:${rnd(6,12).toFixed(1)}s;--r0:${rnd(-40,40)|0}deg;--r1:${rnd(-80,80)|0}deg;opacity:${(.5+z/4).toFixed(2)}">${i%2?RIB(cols[i%3]):CHIP(cols[i%3])}</div>`}
+ return h};
 
-<footer>
-  <div class="wrap">
-    <div class="fc">
-      <div><a class="logo" href="#home"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="11" cy="20" r="7" fill="#6d001a" stroke="#d4213d" stroke-width="2"/><circle cx="29" cy="20" r="7" fill="#fff"/><path d="M18 20h4" stroke="#d4213d" stroke-width="3" stroke-linecap="round"/></svg><span data-brand></span></a><p class="fp">Marketing, branding, e-commerce and AI solutions for brands that want to grow.</p>
-        <div class="soc"><a href="https://www.linkedin.com" aria-label="LinkedIn">in</a><a href="https://www.instagram.com" aria-label="Instagram">ig</a><a href="https://www.facebook.com" aria-label="Facebook">f</a><a href="https://x.com" aria-label="X">x</a></div></div>
-      <div><h4>Company</h4><a href="#about">About us</a><a href="#work">Our work</a><a href="#pricing">Pricing</a><a href="#blog">Blog</a></div>
-      <div><h4>Services</h4><a href="#services">Digital marketing</a><a href="#services">Branding</a><a href="#services">E-commerce</a><a href="#services">AI solutions</a></div>
-      <div><h4>Newsletter</h4><p>Get growth tips and AI ideas in your inbox.</p><div class="nl"><input id="nle" type="email" placeholder="Your email" aria-label="Newsletter email"><button id="nlb" aria-label="Subscribe">↗</button></div><p id="nlm" class="nlm"></p></div>
-    </div>
-    <div class="copy"><span>© <span id="yr"></span> <span data-brand></span>. All rights reserved.</span><span>Made in Pakistan ✦ Working worldwide</span></div>
-  </div>
-</footer>
+// ---- headline split into animated characters; *word* = italic crimson ----
+let ci=0;
+const split=txt=>txt.split(/(\*[^*]+\*)/).filter(Boolean).map(seg=>{const em=seg.startsWith('*');const t=em?seg.slice(1,-1):seg;
+ return [...t].map(c=>c===' '?' ':`<span class="ch${em?' em':''}" style="--i:${ci++}">${c}</span>`).join('')}).join('');
 
-<script src="script.js"></script>
+const deck=document.getElementById('deck');
+deck.innerHTML=S.map((s,i)=>{ci=0;const tag=i?'h2':'h1';return `<section class="slide ${s.bur?'bur':''}" id="${s.id}" aria-label="${s.sec}">
+ <div class="meta"><i></i>${s.sec}<i></i></div>
+ <div class="stage"><${tag} class="head" aria-label="${(s.l1+' '+s.l2).replace(/\*/g,'')}"><span class="line" aria-hidden="true">${split(s.l1)}</span><span class="line" aria-hidden="true">${split(s.l2)}</span></${tag}>
+  <div class="shadow"></div><div class="obj"><div class="tilt">${IMAGES[i]?`<img src="${IMAGES[i]}" alt="" style="width:100%">`:OBJ[s.obj]()}</div></div><div class="bits">${bits(s.bur)}</div></div>
+ <div class="foot"><p class="desc"><b>${s.t}</b>${s.d}</p>
+  ${s.cta?`<div class="cta"><a class="btn mag" href="mailto:${CONFIG.email}">Book a free call ↗</a><a class="btn o mag" href="${CONFIG.site}">Full website</a></div>`:`<a class="more" href="#${S[i+1].id}">${s.more} ↓</a>`}</div>
+</section>`}).join('');
+
+document.querySelectorAll('[data-brand]').forEach(e=>e.textContent=CONFIG.brand);
+document.querySelectorAll('[data-email]').forEach(e=>e.textContent=CONFIG.email);
+
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fine=matchMedia('(pointer:fine)').matches;
+
+// ---- preloader ----
+const pre=document.getElementById('pre'),pct=document.getElementById('pct');
+document.getElementById('preWord').innerHTML=[...CONFIG.brand].map((c,i)=>`<span style="animation-delay:${.35+i*.06}s">${c}</span>`).join('');
+let p=0;const tick=setInterval(()=>{p=Math.min(100,p+Math.ceil(Math.random()*9));pct.textContent=p+'%';
+ if(p>=100){clearInterval(tick);setTimeout(()=>{pre.classList.add('done');start()},250)}},reduce?5:45);
+
+// ---- slides: dots, counter, observer ----
+const dots=document.getElementById('dots'),count=document.getElementById('count'),hint=document.getElementById('hint');
+const slides=[...document.querySelectorAll('.slide')];
+dots.innerHTML=S.map((s,i)=>`<button aria-label="Go to slide ${i+1}" data-i="${i}"><i></i></button>`).join('');
+const go=i=>slides[Math.max(0,Math.min(slides.length-1,i))].scrollIntoView({behavior:reduce?'auto':'smooth'});
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+let cur=0,started=false;
+const setActive=i=>{cur=i;if(!started)return;slides.forEach((s,j)=>s.classList.toggle('on',j===i));
+ [...dots.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+ count.innerHTML=`<b>${String(i+1).padStart(2,'0')}</b> / ${String(slides.length).padStart(2,'0')}`;hint.classList.toggle('hide',i>0)};
+const slideObs=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)setActive(slides.indexOf(x.target))}),{root:deck,threshold:.6});
+slides.forEach(s=>slideObs.observe(s));
+function start(){started=true;setActive(cur)}
+const menu=document.getElementById('menu'),panel=document.getElementById('panel');
+addEventListener('keydown',e=>{if(e.key==='Escape'){setMenu(false);panel.classList.remove('open');return}
+ if(menu.classList.contains('open'))return;
+ if(['ArrowDown','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}
+ if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}});
+
+// ---- pointer: tilt, parallax, cursor, magnetic buttons ----
+const curEl=document.getElementById('cur'),ring=document.getElementById('ring');
+let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+if(fine&&!reduce){document.body.classList.add('cursor-on');
+ (function loop(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;curEl.style.transform=`translate(${mx}px,${my}px)`;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop)})();
+ document.addEventListener('pointerover',e=>{if(e.target.closest('a,button'))ring.classList.add('big')});
+ document.addEventListener('pointerout',e=>{if(e.target.closest('a,button'))ring.classList.remove('big')});
+}else{curEl.remove();ring.remove()}
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(reduce)return;
+ const nx=mx/innerWidth-.5,ny=my/innerHeight-.5,s=slides[cur];if(!s)return;
+ const t=s.querySelector('.tilt');t.style.setProperty('--ry',(nx*28)+'deg');t.style.setProperty('--rx',(-ny*22)+'deg');t.style.setProperty('--mx',(nx*-20)+'px');t.style.setProperty('--my',(ny*-16)+'px');
+ s.querySelectorAll('.bit').forEach(b=>{const z=+b.dataset.z;b.style.setProperty('--mx',(nx*46*z)+'px');b.style.setProperty('--my',(ny*34*z)+'px')})});
+if(fine&&!reduce)document.querySelectorAll('.mag').forEach(b=>{
+ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+ b.addEventListener('pointerleave',()=>b.style.transform='')});
+
+// ---- network background (raabta = connection) ----
+const cv=document.getElementById('net'),cx=cv.getContext('2d');let W,H,N=[];
+const size=()=>{const dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ const n=Math.round(Math.min(70,W*H/22000));N=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:rnd(-.25,.25),vy:rnd(-.25,.25)}))};
+const draw=()=>{cx.clearRect(0,0,W,H);const L=Math.min(150,W/7);
+ for(const a of N){if(!reduce){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1}}
+ for(let i=0;i<N.length;i++){const a=N[i];
+  for(let j=i+1;j<N.length;j++){const b=N[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<L){cx.strokeStyle=`rgba(212,33,61,${(1-d/L)*.28})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+  const dm=Math.hypot(a.x-mx,a.y-my);if(fine&&dm<L*1.4){cx.strokeStyle=`rgba(242,239,237,${(1-dm/(L*1.4))*.35})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(mx,my);cx.stroke()}
+  cx.fillStyle='rgba(242,239,237,.35)';cx.beginPath();cx.arc(a.x,a.y,1.4,0,7);cx.fill()}
+ if(!reduce)requestAnimationFrame(draw)};
+size();addEventListener('resize',size);draw();
+
+// ---- menu ----
+const burger=document.getElementById('burger');
+const ML=[['#s1','Home'],['#s2','Strategy'],['#s3','AI solutions'],['#s4','Growth'],['#s5','Contact'],[CONFIG.site,'Full website']];
+document.getElementById('mlinks').innerHTML=ML.map((m,i)=>`<a href="${m[0]}" style="--i:${i}"><small>0${i+1}</small>${m[1]}</a>`).join('');
+function setMenu(o){menu.classList.toggle('open',o);menu.setAttribute('aria-hidden',!o);burger.setAttribute('aria-expanded',o);if(o)document.getElementById('close').focus()}
+burger.addEventListener('click',()=>setMenu(true));
+document.getElementById('close').addEventListener('click',()=>setMenu(false));
+menu.addEventListener('click',e=>{if(e.target.closest('.mlinks a'))setMenu(false)});
+
+// ---- demo chat ----
+const msgs=document.getElementById('msgs'),opts=document.getElementById('opts');
+const R={'Marketing & ads':'We run Google and Meta ads, social media and SEO. Want a free audit of your current marketing?',
+ 'Branding':'We design logos, brand identity and creatives. Share your brand name and we will send ideas.',
+ 'AI chatbot':'Like this one! We build website and WhatsApp chatbots trained on your own business content.',
+ 'Pricing':'Plans start from a monthly retainer. AI and custom builds are quoted after a free call.'};
+opts.innerHTML=Object.keys(R).map(k=>`<button>${k}</button>`).join('');
+const add=(t,me)=>{const d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=t;msgs.append(d);msgs.scrollTop=1e5};
+opts.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;add(b.textContent,1);
+ const ty=document.createElement('div');ty.className='m typing';ty.innerHTML='<i></i><i></i><i></i>';msgs.append(ty);msgs.scrollTop=1e5;
+ setTimeout(()=>{ty.remove();add(R[b.textContent])},900)});
+document.getElementById('chatBtn').addEventListener('click',()=>panel.classList.toggle('open'));
+}
+</script>
 </body>
 </html>

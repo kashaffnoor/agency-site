@@ -6,7 +6,7 @@ Plain HTML, CSS and JavaScript. No build step needed.
 
 ## Files
 
-- `index.html`: page structure
+- `agency.html`: full website structure
 - `style.css`: all styles (palette at the top)
 - `script.js`: content (services, pricing, blog) and interactions
 
@@ -52,10 +52,9 @@ Repo → Settings → Pages → Source: `main` branch, `/ (root)` → Save.
 - Connect the contact form (Formspree or EmailJS) and newsletter (Mailchimp)
 - Add logo and real social links
 
-## Editorial homepage (`/editorial`)
+## Pages
 
-A second homepage concept: five full-screen slides with giant serif headlines and floating 3D objects.
+- `index.html`: animated landing page (5 full-screen slides, preloader, network background, custom cursor, demo chat). Self-contained, edit `CONFIG` at the top of its script.
+- `agency.html`: full website (services, work, process, pricing, team, reviews, blog, contact). Uses `style.css` and `script.js`.
 
-- Open `editorial/index.html`
-- Edit `CONFIG` (name, email) at the top of its script
-- To use real 3D renders instead of the drawn objects, add transparent PNGs to `editorial/assets/` and list them in the `IMAGES` array
+To use real 3D renders on the landing page, add transparent PNGs to `assets/` and list them in the `IMAGES` array in `index.html`.
