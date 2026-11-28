@@ -26,7 +26,7 @@ All page content lives in **`build.py`**. Edit it, then regenerate the pages:
 python3 build.py
 ```
 
-Placeholders to replace before launch (top of `build.py`): `EMAIL`, `LINKEDIN`, `INSTAGRAM`.
+Placeholders to replace before launch (top of `build.py`): `LINKEDIN`, `INSTAGRAM`. FAQ answers are in the `FAQ` list.
 
 ## Other files
 
@@ -47,5 +47,5 @@ Open http://localhost:8000
 ## Before launch
 
 - Connect the contact form (Formspree or a CRM) and newsletter (Mailchimp)
-- Replace placeholder email and social links
+- Replace placeholder social links
 - Add real case studies with verified results only

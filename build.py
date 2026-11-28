@@ -8,7 +8,7 @@ Shared header and footer live in head(), header() and footer().
 from html import escape as e
 
 SITE = "Raabta"
-EMAIL = "hello@raabta.agency"          # placeholder, replace with the official email
+EMAIL = "info@raabtadigital.com"
 LINKEDIN = "https://www.linkedin.com"   # placeholder, replace with company LinkedIn
 INSTAGRAM = "https://www.instagram.com"  # placeholder, replace with company Instagram
 
@@ -131,6 +131,28 @@ def icon(k):
     return f'<div class="ic"><svg viewBox="0 0 24 24">{ICON[k]}</svg></div>'
 
 
+
+FAQ = [
+    ("What does Raabta do?",
+     "Raabta is an AI-first digital agency. We help businesses automate operations with AI agents and workflow automation, grow with digital marketing and lead generation, and build websites, software and brands."),
+    ("Do you work with businesses outside Pakistan?",
+     "Yes. We are based in Islamabad and work remotely with businesses in the United States, United Kingdom, United Arab Emirates and Europe. We schedule calls in your time zone."),
+    ("What kind of work can AI automation handle?",
+     "Repetitive, rule-based work is the best place to start: handling inquiries, qualifying leads, extracting data from documents and CVs, updating your CRM, scheduling and sending follow-ups."),
+    ("Will automation replace my team?",
+     "No. We design automation to remove repetitive tasks so your team can focus on judgment, relationships and decisions. Important steps stay human-reviewed."),
+    ("Do you work with recruitment and staffing agencies?",
+     "Yes, recruitment is our featured focus. We automate candidate intake, CV parsing, screening support, CRM updates, interview scheduling and candidate communication."),
+    ("How much does a project cost?",
+     "We don't sell fixed packages. After a discovery call we send a custom proposal based on complexity, integrations, timeline and ongoing support. Engagements can be project-based, a monthly retainer, or implementation plus monthly management."),
+    ("How long does a project take?",
+     "It depends on scope and integrations. Your proposal includes a clear timeline and milestones before any work starts."),
+    ("How do you handle our data?",
+     "We design every solution around your data-protection requirements and applicable regulations, and use only the access each workflow needs."),
+    ("How do we get started?",
+     "Book a free discovery call. We review your requirements, discuss your goals with you, and then share a suitable approach, scope and proposal."),
+]
+
 pages = {}
 
 # ---------------------------------------------------------------- HOME
@@ -247,10 +269,34 @@ home += f'''<section class="ghero" id="home">
   </div>
 </section>
 '''
+home += f'''<section class="band alt">
+  <div class="wrap">
+    {section_head("Meet the founders", "The people behind the connection.", "Two equal co-founders with complementary strengths and one shared vision.")}
+    <div class="minif">
+      <a class="mf rv" href="team.html"><img src="assets/kashaf-noor.jpg" alt="Kashaf Noor" width="600" height="600" loading="lazy"><div><h3>Kashaf Noor</h3><p>Co-Founder · Business Strategy, AI &amp; Technology</p></div><span class="go">↗</span></a>
+      <a class="mf rv" href="team.html"><img src="assets/minahil-noor.jpg" alt="Minahil Noor" width="600" height="759" loading="lazy"><div><h3>Minahil Noor</h3><p>Co-Founder · Brand &amp; Growth</p></div><span class="go">↗</span></a>
+    </div>
+  </div>
+</section>
+<section class="band" id="faq">
+  <div class="wrap split">
+    <div class="rv"><div class="label">FAQ</div><h2>Questions businesses ask us.</h2><p class="lead" style="margin-top:16px">Can't find your answer? Write to <a class="ul" href="mailto:{EMAIL}">{EMAIL}</a>.</p></div>
+    <div class="faq">{"".join(f'<details class="rv"{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>' for i, (q, a) in enumerate(FAQ))}</div>
+  </div>
+</section>
+'''
 home += cta_band("Your next chapter starts with a conversation.",
                  "Whether you're looking to automate your operations, improve customer acquisition or build something entirely new, let's explore what's possible.",
                  ("contact.html", "Let's talk about your project"), ("services.html", "Explore our services"))
-home += footer('<script src="globe.js"></script>\n')
+import json
+ld = [{"@context": "https://schema.org", "@type": "Organization", "name": SITE, "email": EMAIL, "slogan": "Connection is everything.",
+       "description": "AI-first digital agency for automation, digital growth, web development and branding.",
+       "address": {"@type": "PostalAddress", "addressLocality": "Islamabad", "addressCountry": "PK"},
+       "areaServed": ["US", "GB", "AE", "EU"],
+       "founder": [{"@type": "Person", "name": "Kashaf Noor"}, {"@type": "Person", "name": "Minahil Noor"}]},
+      {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+          {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}]
+home += footer('<script src="globe.js"></script>\n<script type="application/ld+json">' + json.dumps(ld) + '</script>\n')
 pages["index.html"] = home
 
 # ---------------------------------------------------------------- ABOUT
