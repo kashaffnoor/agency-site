@@ -26,13 +26,14 @@ All page content lives in **`build.py`**. Edit it, then regenerate the pages:
 python3 build.py
 ```
 
-Placeholders to replace before launch (top of `build.py`): `EMAIL`, `LINKEDIN`, `INSTAGRAM`, and the second co-founder's profile in the TEAM section.
+Placeholders to replace before launch (top of `build.py`): `EMAIL`, `LINKEDIN`, `INSTAGRAM`.
 
 ## Other files
 
 - `style.css`: all styles (palette at the top: black, burgundy `#6D001A`, crimson `#D4213D`, white)
 - `script.js`: menu, tickers, forms, work filters, scroll reveal
 - `globe.js`: hero globe. Cities in `C`, travel order in `ROUTE`
+- `assets/`: logo (wordmark, tagline version, R icon, favicon) and founder photos
 - `vercel.json`: clean URLs on Vercel (`/about` instead of `/about.html`)
 
 ## Run locally
@@ -47,5 +48,4 @@ Open http://localhost:8000
 
 - Connect the contact form (Formspree or a CRM) and newsletter (Mailchimp)
 - Replace placeholder email and social links
-- Add the second co-founder's real bio
 - Add real case studies with verified results only

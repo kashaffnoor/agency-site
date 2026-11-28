@@ -399,3 +399,15 @@ legend{font-size:14px;font-weight:700;color:#0d0d0d;padding:0 6px}
 .info2 a:hover{color:var(--crimson)}
 @media(max-width:900px){.split,.feature,.div,.contact2{grid-template-columns:1fr}}
 @media(max-width:700px){.trust{display:none}.gh{font-size:min(10vw,7vh)}.pillar h3{font-size:34px}.dn{font-size:64px}.prose{font-size:17px}.plead{font-size:17px}}
+
+/* logo images + founder photos */
+.logo img{height:28px;width:auto;display:block}
+.flogo img{height:auto;width:min(240px,100%)}
+@media(max-width:700px){.logo img{height:22px}}
+.fph{overflow:hidden}
+.fph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .8s}
+.fd:hover .fph img{transform:scale(1.04)}
+.fph span{z-index:1}
+.focus b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.focus .chips span{font-size:13px;padding:6px 12px}
+@media(min-width:1000px){.founders{grid-template-columns:1fr}.fd{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}.fph{min-height:420px}}

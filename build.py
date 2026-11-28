@@ -31,7 +31,9 @@ def head(title, desc):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='11' cy='20' r='8' fill='%236d001a'/%3E%3Ccircle cx='29' cy='20' r='8' fill='%23d4213d'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:image" content="assets/raabta-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -48,7 +50,7 @@ def header(active):
 <header>
   <div class="top"><span>✦ Free discovery consultation</span><span>Based in Pakistan · Working with USA, UK, UAE &amp; Europe</span></div>
   <nav class="nav" aria-label="Main">
-    <a class="logo" href="index.html" aria-label="{SITE} home">{MARK}<span>{SITE}</span></a>
+    <a class="logo" href="index.html" aria-label="{SITE} home"><img src="assets/raabta-wordmark.png" alt="{SITE}" width="899" height="122"></a>
     <div class="links" id="links">{links}<a class="mcta" href="contact.html">Contact</a></div>
     <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
     <a class="btn" href="contact.html">Book a discovery call <span class="arr">↗</span></a>
@@ -63,7 +65,7 @@ def footer(scripts=""):
 <footer>
   <div class="wrap">
     <div class="fc">
-      <div><a class="logo" href="index.html">{MARK}<span>{SITE}</span></a>
+      <div><a class="logo flogo" href="index.html"><img src="assets/raabta-logo-tagline.png" alt="{SITE}: Connect. Automate. Grow." width="899" height="191" loading="lazy"></a>
         <p class="fp">We connect businesses to what's next through AI, technology and digital growth.</p>
         <p class="ftag">Connection is everything.</p></div>
       <div><h4>Company</h4><a href="about.html">About</a><a href="industries.html">Industries</a><a href="work.html">Our work</a><a href="team.html">Team</a><a href="insights.html">Insights</a></div>
@@ -522,17 +524,19 @@ person = ('<svg viewBox="0 0 300 315" aria-hidden="true"><circle cx="230" cy="70
 p += f'''<section class="band alt">
   <div class="wrap founders">
     <article class="fd rv">
-      <div class="fph">{person.format(c="#6d001a")}<span>Co-Founder</span></div>
-      <div class="fdb"><h3>Kashaf Noor</h3><p class="fspec">Business Strategy · AI &amp; Technology · Growth</p>
+      <div class="fph"><img src="assets/kashaf-noor.jpg" alt="Kashaf Noor, Co-Founder of Raabta" width="600" height="600" loading="lazy"><span>Co-Founder</span></div>
+      <div class="fdb"><h3>Kashaf Noor</h3><p class="fspec">Co-Founder · Business Strategy, AI &amp; Technology</p>
         <p>Kashaf brings experience across AI, robotics, intelligent systems, digital growth and business operations.</p>
         <p>Her focus is on business strategy, technology-led opportunities, partnerships and building solutions that connect innovation with real business needs.</p>
+        <div class="focus"><b>Focus areas</b><div class="chips"><span>Business Strategy</span><span>AI &amp; Automation</span><span>Partnerships</span><span>Growth</span></div></div>
         <a class="more" href="https://www.linkedin.com/in/kashaf-noor-/">LinkedIn →</a></div>
     </article>
     <article class="fd rv">
-      <div class="fph">{person.format(c="#3a3636")}<span>Co-Founder</span></div>
-      <div class="fdb"><h3>Co-Founder Name</h3><p class="fspec">Specialization to be added</p>
-        <p>A full introduction for our second co-founder, covering her background, strengths and responsibilities at Raabta, is coming soon.</p>
-        <p class="ph-note">Placeholder profile, to be replaced before launch.</p></div>
+      <div class="fph"><img src="assets/minahil-noor.jpg" alt="Minahil Noor, Co-Founder of Raabta" width="600" height="759" loading="lazy"><span>Co-Founder</span></div>
+      <div class="fdb"><h3>Minahil Noor</h3><p class="fspec">Co-Founder · Brand &amp; Growth</p>
+        <p>Minahil brings experience in social media management and content strategy, helping brands communicate clearly, build meaningful audience connections, and strengthen their digital presence.</p>
+        <div class="focus"><b>Focus areas</b><div class="chips"><span>Social Media Strategy</span><span>Content Strategy</span><span>Brand Communication</span><span>Digital Growth</span></div></div>
+        <a class="more" href="https://www.linkedin.com/in/minahilnoorr/">LinkedIn →</a></div>
     </article>
   </div>
 </section>
