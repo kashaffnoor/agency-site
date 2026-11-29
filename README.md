@@ -30,10 +30,11 @@ Placeholders to replace before launch (top of `build.py`): `LINKEDIN`, `INSTAGRA
 
 ## Other files
 
-- `style.css`: all styles (palette at the top: black, burgundy `#6D001A`, crimson `#D4213D`, white)
+- `style.css`: all styles. Brand palette: Deep Black `#09090B`, Soft Charcoal `#141316`, Deep Burgundy `#65001F`, Rich Crimson `#A30B3D` (large text/hover only), accent `#E8456F` (small text, AA contrast), display crimson `#D61E58`, Warm White `#F5F1F0`, Muted Grey `#A6A0A3`
+- Fonts: Sora (headings), Inter (text), Instrument Serif italic (accent phrases)
 - `script.js`: menu, tickers, forms, work filters, scroll reveal
 - `globe.js`: hero globe. Cities in `C`, travel order in `ROUTE`
-- `assets/`: logo (wordmark, tagline version, R icon, favicon) and founder photos
+- `assets/`: R logo mark, favicon, founder photos. `assets/brand/` has the full logo kit (white/dark lockups, marks, app icon, favicons)
 - `vercel.json`: clean URLs on Vercel (`/about` instead of `/about.html`)
 
 ## Run locally

@@ -15,9 +15,9 @@ INSTAGRAM = "https://www.instagram.com"  # placeholder, replace with company Ins
 NAV = [("services.html", "Services"), ("industries.html", "Industries"), ("work.html", "Work"),
        ("pricing.html", "Pricing"), ("about.html", "About"), ("team.html", "Team"), ("insights.html", "Insights")]
 
-MARK = ('<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="11" cy="20" r="7" fill="#6d001a" '
-        'stroke="#d4213d" stroke-width="2"/><circle cx="29" cy="20" r="7" fill="#fff"/><path d="M18 20h4" '
-        'stroke="#d4213d" stroke-width="3" stroke-linecap="round"/></svg>')
+MARK = ('<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="11" cy="20" r="7" fill="#65001f" '
+        'stroke="#e8456f" stroke-width="2"/><circle cx="29" cy="20" r="7" fill="#fff"/><path d="M18 20h4" '
+        'stroke="#e8456f" stroke-width="3" stroke-linecap="round"/></svg>')
 
 
 def head(title, desc):
@@ -33,10 +33,10 @@ def head(title, desc):
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta property="og:image" content="assets/raabta-icon.png">
+<meta property="og:image" content="assets/raabta-app-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -50,7 +50,7 @@ def header(active):
 <header>
   <div class="top"><span>✦ Free discovery consultation</span><span>Based in Pakistan · Working with USA, UK, UAE &amp; Europe</span></div>
   <nav class="nav" aria-label="Main">
-    <a class="logo" href="index.html" aria-label="{SITE} home"><img src="assets/raabta-wordmark.png" alt="{SITE}" width="899" height="122"></a>
+    <a class="logo" href="index.html" aria-label="{SITE} home"><img class="rmark" src="assets/raabta-r-burgundy.png" alt="" width="305" height="223"><span class="wm">RAABTA</span></a>
     <div class="links" id="links">{links}<a class="mcta" href="contact.html">Contact</a></div>
     <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
     <a class="btn" href="contact.html">Book a discovery call <span class="arr">↗</span></a>
@@ -65,7 +65,7 @@ def footer(scripts=""):
 <footer>
   <div class="wrap">
     <div class="fc">
-      <div><a class="logo flogo" href="index.html"><img src="assets/raabta-logo-tagline.png" alt="{SITE}: Connect. Automate. Grow." width="899" height="191" loading="lazy"></a>
+      <div><a class="logo flogo" href="index.html" aria-label="{SITE} home"><img class="rmark" src="assets/raabta-r-burgundy.png" alt="" width="305" height="223" loading="lazy"><span class="wm">RAABTA</span></a><span class="ftl">Connect. Automate. <i>Grow.</i></span>
         <p class="fp">We connect businesses to what's next through AI, technology and digital growth.</p>
         <p class="ftag">Connection is everything.</p></div>
       <div><h4>Company</h4><a href="about.html">About</a><a href="industries.html">Industries</a><a href="work.html">Our work</a><a href="team.html">Team</a><a href="insights.html">Insights</a></div>
@@ -86,7 +86,7 @@ def footer(scripts=""):
 def page_hero(label, title, intro, extra=""):
     paras = "".join(f"<p>{p}</p>" for p in intro)
     return f'''<section class="phero">
-  <svg class="constel" viewBox="0 0 400 300" aria-hidden="true"><g stroke="#d4213d" stroke-opacity=".35"><path d="M40 220L130 140L230 180L320 70L370 150M130 140L170 40L320 70M230 180L280 260"/></g><g fill="#f2efed"><circle cx="40" cy="220" r="3"/><circle cx="130" cy="140" r="4"/><circle cx="230" cy="180" r="3"/><circle cx="170" cy="40" r="3"/><circle cx="370" cy="150" r="3"/><circle cx="280" cy="260" r="3"/></g><circle cx="320" cy="70" r="9" fill="#6d001a" stroke="#d4213d" stroke-width="2"/></svg>
+  <svg class="constel" viewBox="0 0 400 300" aria-hidden="true"><g stroke="#e8456f" stroke-opacity=".35"><path d="M40 220L130 140L230 180L320 70L370 150M130 140L170 40L320 70M230 180L280 260"/></g><g fill="#f5f1f0"><circle cx="40" cy="220" r="3"/><circle cx="130" cy="140" r="4"/><circle cx="230" cy="180" r="3"/><circle cx="170" cy="40" r="3"/><circle cx="370" cy="150" r="3"/><circle cx="280" cy="260" r="3"/></g><circle cx="320" cy="70" r="9" fill="#65001f" stroke="#e8456f" stroke-width="2"/></svg>
   <div class="wrap">
     <div class="label">{label}</div>
     <h1 class="ph1">{title}</h1>
@@ -272,7 +272,7 @@ home += f'''<section class="ghero" id="home">
       <figure class="city rv c1"><img src="assets/photos/nyc.jpg" alt="New York skyline at night" width="700" height="346" loading="lazy"><figcaption><b>United States</b>New York · San Francisco · Chicago</figcaption></figure>
       <figure class="city rv"><img src="assets/photos/london.jpg" alt="London skyline at night" width="700" height="467" loading="lazy"><figcaption><b>United Kingdom &amp; Europe</b>London · Berlin · Amsterdam</figcaption></figure>
       <figure class="city rv"><img src="assets/photos/dubai.jpg" alt="Dubai skyline at night" width="700" height="467" loading="lazy"><figcaption><b>United Arab Emirates</b>Dubai · Abu Dhabi</figcaption></figure>
-      <div class="city hq rv"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="11" cy="20" r="7" fill="#6d001a" stroke="#d4213d" stroke-width="2"/><circle cx="29" cy="20" r="7" fill="#fff"/><path d="M18 20h4" stroke="#d4213d" stroke-width="3" stroke-linecap="round"/></svg><b>Headquarters</b><p>Islamabad, Pakistan</p><span>Calls scheduled in your time zone</span></div>
+      <div class="city hq rv"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="11" cy="20" r="7" fill="#65001f" stroke="#e8456f" stroke-width="2"/><circle cx="29" cy="20" r="7" fill="#fff"/><path d="M18 20h4" stroke="#e8456f" stroke-width="3" stroke-linecap="round"/></svg><b>Headquarters</b><p>Islamabad, Pakistan</p><span>Calls scheduled in your time zone</span></div>
     </div>
   </div>
 </section>
@@ -492,11 +492,11 @@ p += '<div class="filters" role="group" aria-label="Filter projects">' + "".join
     f'<button type="button" data-f="{k}"{on if k == "all" else ""}>{e(v)}</button>' for k, v in cats) + '</div>'
 p += '<div class="works2">'
 for k, cat, title, kind, d, tech in WORK:
-    art = ('<rect width="400" height="240" fill="#131111"/><g stroke="#d4213d" stroke-opacity=".5"><path d="M60 180L140 110L230 150L330 60"/></g>'
-           '<circle cx="60" cy="180" r="6" fill="#f2efed"/><circle cx="140" cy="110" r="8" fill="#6d001a" stroke="#d4213d" stroke-width="2"/>'
-           '<circle cx="230" cy="150" r="6" fill="#f2efed"/><circle cx="330" cy="60" r="10" fill="#d4213d"/>') if k == "ai" else \
-          ('<rect width="400" height="240" fill="#131111"/><circle cx="200" cy="300" r="190" fill="#1d0a0e" stroke="#d4213d" stroke-width="2"/>'
-           '<path d="M120 170Q200 60 290 150" fill="none" stroke="#ff8a9b" stroke-width="3"/><circle cx="120" cy="170" r="6" fill="#d4213d"/><circle cx="290" cy="150" r="6" fill="#fff"/>')
+    art = ('<rect width="400" height="240" fill="#141316"/><g stroke="#e8456f" stroke-opacity=".5"><path d="M60 180L140 110L230 150L330 60"/></g>'
+           '<circle cx="60" cy="180" r="6" fill="#f5f1f0"/><circle cx="140" cy="110" r="8" fill="#65001f" stroke="#e8456f" stroke-width="2"/>'
+           '<circle cx="230" cy="150" r="6" fill="#f5f1f0"/><circle cx="330" cy="60" r="10" fill="#e8456f"/>') if k == "ai" else \
+          ('<rect width="400" height="240" fill="#141316"/><circle cx="200" cy="300" r="190" fill="#1d0a0e" stroke="#e8456f" stroke-width="2"/>'
+           '<path d="M120 170Q200 60 290 150" fill="none" stroke="#f08aa4" stroke-width="3"/><circle cx="120" cy="170" r="6" fill="#e8456f"/><circle cx="290" cy="150" r="6" fill="#fff"/>')
     p += f'''<article class="cs rv" data-c="{k}">
   <div class="csart"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{art}</svg><span class="kind">{kind}</span></div>
   <div class="csb"><small>{cat}</small><h3>{e(title)}</h3><p>{d}</p><p class="tech">{tech}</p></div>
@@ -573,7 +573,7 @@ p += header("team.html")
 p += page_hero("Meet the founders", "Two perspectives. <em>One shared vision.</em>", [
     "Raabta was founded by two individuals who share a passion for building meaningful connections between business, creativity and technology.",
     "We believe great solutions emerge when complementary expertise comes together."])
-person = ('<svg viewBox="0 0 300 315" aria-hidden="true"><circle cx="230" cy="70" r="80" fill="#d4213d" opacity=".12"/>'
+person = ('<svg viewBox="0 0 300 315" aria-hidden="true"><circle cx="230" cy="70" r="80" fill="#e8456f" opacity=".12"/>'
           '<circle cx="150" cy="125" r="58" fill="{c}"/><path d="M45 315c0-72 47-122 105-122s105 50 105 122z" fill="{c}"/></svg>')
 p += f'''<section class="band alt">
   <div class="wrap founders">

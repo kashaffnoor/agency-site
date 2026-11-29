@@ -49,7 +49,7 @@ function frame(now){
  if(dx===null){drag*=.96}
  g.clearRect(0,0,W,H);
  // atmosphere glow
- let gr=g.createRadialGradient(cx0,cy0,R*.92,cx0,cy0,R*1.35);gr.addColorStop(0,'rgba(212,33,61,.45)');gr.addColorStop(.35,'rgba(109,0,26,.22)');gr.addColorStop(1,'rgba(109,0,26,0)');
+ let gr=g.createRadialGradient(cx0,cy0,R*.92,cx0,cy0,R*1.35);gr.addColorStop(0,'rgba(232,69,111,.45)');gr.addColorStop(.35,'rgba(101,0,31,.22)');gr.addColorStop(1,'rgba(101,0,31,0)');
  g.fillStyle=gr;g.beginPath();g.arc(cx0,cy0,R*1.35,0,7);g.fill();
  // sphere body
  gr=g.createRadialGradient(cx0,cy0-R*.55,R*.1,cx0,cy0,R);gr.addColorStop(0,'#2a0a10');gr.addColorStop(.6,'#120607');gr.addColorStop(1,'#070404');
@@ -59,21 +59,21 @@ function frame(now){
  for(const v of pts){const p=rot(v);if(p[2]<0)continue;const[x,y]=scr(p);if(y>H+4)continue;
   g.fillStyle=`rgba(242,239,237,${.12+p[2]*.7})`;g.fillRect(x-ds/2,y-ds/2,ds*1.1,ds*1.1)}
  // rim light
- gr=g.createLinearGradient(0,cy0-R,0,cy0+R*.2);gr.addColorStop(0,'rgba(255,170,180,.95)');gr.addColorStop(.25,'rgba(212,33,61,.8)');gr.addColorStop(1,'rgba(212,33,61,0)');
+ gr=g.createLinearGradient(0,cy0-R,0,cy0+R*.2);gr.addColorStop(0,'rgba(255,170,180,.95)');gr.addColorStop(.25,'rgba(232,69,111,.8)');gr.addColorStop(1,'rgba(232,69,111,0)');
  g.strokeStyle=gr;g.lineWidth=2.2;g.beginPath();g.arc(cx0,cy0,R,0,7);g.stroke();
- gr=g.createRadialGradient(cx0,cy0,R*.8,cx0,cy0,R);gr.addColorStop(0,'rgba(212,33,61,0)');gr.addColorStop(1,'rgba(212,33,61,.22)');g.fillStyle=gr;g.beginPath();g.arc(cx0,cy0,R,0,7);g.fill();
+ gr=g.createRadialGradient(cx0,cy0,R*.8,cx0,cy0,R);gr.addColorStop(0,'rgba(232,69,111,0)');gr.addColorStop(1,'rgba(232,69,111,.22)');g.fillStyle=gr;g.beginPath();g.arc(cx0,cy0,R,0,7);g.fill();
  // finished arcs
  g.lineCap='round';
- for(const i of done)strokeArc(arcPts(legs[i],1),'rgba(212,33,61,.55)',1.6);
+ for(const i of done)strokeArc(arcPts(legs[i],1),'rgba(232,69,111,.55)',1.6);
  // active arc + travelling dot
  if(phase==='fly'&&!reduce){const e=ease(tt),P=arcPts(L,e);strokeArc(P,'rgba(255,120,140,.95)',2.4);
-  const h=P[P.length-1];if(visible(h)){const[x,y]=scr(h);g.save();g.shadowColor='#d4213d';g.shadowBlur=24;g.fillStyle='#d4213d';g.beginPath();g.arc(x,y,6.5,0,7);g.fill();g.restore();
+  const h=P[P.length-1];if(visible(h)){const[x,y]=scr(h);g.save();g.shadowColor='#e8456f';g.shadowBlur=24;g.fillStyle='#e8456f';g.beginPath();g.arc(x,y,6.5,0,7);g.fill();g.restore();
    g.fillStyle='#fff';g.beginPath();g.arc(x,y,2.6,0,7);g.fill()}}
  // cities
  const seen=new Set([L.a,...done.map(i=>legs[i].b),...done.map(i=>legs[i].a)]);
  for(const c of seen){const p=rot(c.v);if(p[2]<0)continue;const[x,y]=scr(p);
-  g.fillStyle='#f2efed';g.beginPath();g.arc(x,y,3,0,7);g.fill();g.strokeStyle='rgba(212,33,61,.9)';g.lineWidth=1.5;g.beginPath();g.arc(x,y,6,0,7);g.stroke();
-  if(c===C.isb){const k=(now%2000)/2000;g.strokeStyle=`rgba(212,33,61,${1-k})`;g.beginPath();g.arc(x,y,6+k*22,0,7);g.stroke()}}
+  g.fillStyle='#f5f1f0';g.beginPath();g.arc(x,y,3,0,7);g.fill();g.strokeStyle='rgba(232,69,111,.9)';g.lineWidth=1.5;g.beginPath();g.arc(x,y,6,0,7);g.stroke();
+  if(c===C.isb){const k=(now%2000)/2000;g.strokeStyle=`rgba(232,69,111,${1-k})`;g.beginPath();g.arc(x,y,6+k*22,0,7);g.stroke()}}
  // arrival ripples + labels
  arrive=arrive.filter(a=>now-a.t<2400);
  for(const a of arrive){const p=rot(a.c.v);if(p[2]<0)continue;const[x,y]=scr(p),k=(now-a.t)/2400;
