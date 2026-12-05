@@ -718,3 +718,14 @@ h2 em{color:var(--crimson);font-style:italic}
 .copy{flex:none;background:none;border:1px solid #3a373c;color:#cfc9cb;padding:6px 12px;font:600 13px Inter,sans-serif;cursor:pointer}.copy:hover{border-color:var(--crimson);color:var(--crimson)}
 .ccbtns{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 6px}.ccbtns .btn{min-height:46px;padding:0 18px;font-size:15px}
 .ccnext{margin-top:26px}.ccnext .next{margin:0}
+
+/* ---------- v6: about page ---------- */
+.agrid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,80px);align-items:center;position:relative}
+.alogo{margin:0;padding:clamp(28px,4vw,52px);border:1px solid #3a1522;background:radial-gradient(circle at 30% 20%,rgba(232,69,111,.16),transparent 60%),#100b0d;text-align:center}
+.alogo img{width:100%;height:auto;max-width:440px}
+.alogo figcaption{margin-top:22px;color:var(--mute);font-size:15px}.alogo i{color:var(--crimson);font-family:'Instrument Serif',Georgia,serif;font-size:19px}
+@media(max-width:900px){.agrid{grid-template-columns:1fr}}
+.mvbox{max-width:900px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.mvt{font-family:Sora,system-ui,sans-serif;font-weight:500;font-size:clamp(26px,3.2vw,42px);line-height:1.25;letter-spacing:-.01em;color:#fff;margin:6px 0 0}
+.mvt em{color:var(--crimson);font-style:italic}
+.band.mv{padding-top:clamp(64px,8vw,110px);padding-bottom:clamp(64px,8vw,110px)}
