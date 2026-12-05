@@ -515,93 +515,134 @@ pages["index.html"] = home
 p = head("About Raabta – Our Vision, Mission & Founders",
          "Meet Raabta, an AI-first agency connecting business strategy, technology and digital growth, founded by Kashaf Noor and Minahil Noor.")
 p += header("about.html")
-p += f'''<section class="phero ahero">
+VALS = [("Connection", "Strong relationships create stronger outcomes.", '<circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4"/><path d="M11 12h2"/>'),
+        ("Innovation", "We keep exploring better ways to solve problems.", '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'),
+        ("Integrity", "Transparency and accountability guide our work.", '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'),
+        ("Execution", "Ideas matter, but implementation makes the difference.", '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'),
+        ("Growth", "We build long-term value, not short-term noise.", '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>')]
+p += f'''<section class="ahero2">
+  <div class="ahbg" aria-hidden="true"><img src="assets/photos/team.jpg" alt=""></div>
   <div class="wrap agrid">
     <div>
       <div class="label">About Raabta</div>
       <h1 class="ph1">Built on connection. <em>Driven by innovation.</em></h1>
       <div class="plead"><p>Raabta is an AI-first digital agency bringing together intelligent technology, creative thinking and business strategy.</p>
-        <p>We help businesses navigate digital transformation by connecting the right tools, people and processes. Our focus is simple: build solutions that solve real problems and create meaningful business value.</p></div>
+        <p>We help businesses move forward by connecting the right tools, people and processes, and building solutions that create real business value.</p></div>
+      <div class="row"><a class="btn" href="contact.html">Work with us <span class="arr">↗</span></a><a class="btn line" href="#founders">Meet the founders</a></div>
     </div>
     <figure class="alogo"><img src="assets/brand/raabta-logo-tagline-white.png" alt="Raabta logo: Connect. Automate. Grow." width="1063" height="287"><figcaption>Raabta means <i>connection</i>.</figcaption></figure>
   </div>
 </section>
-'''
-p += f'''<section class="band alt">
-  <div class="wrap split">
-    <div class="rv"><div class="label">Our story</div><h2>Why we created Raabta.</h2></div>
-    <div class="rv prose">
-      <p>The business world is changing. Customers expect better experiences, teams need more efficient processes, and technology is creating new opportunities every day.</p>
-      <p>But adopting technology isn't always straightforward. Businesses often work with disconnected agencies, tools and service providers, making growth unnecessarily complicated.</p>
-      <p>We created Raabta to bring these capabilities together under one connected approach.</p>
-      <p class="hl">Two founders, complementary expertise and one shared ambition: helping businesses move forward through intelligent technology.</p>
+
+<section class="band alt">
+  <div class="wrap story2">
+    <div class="collage rv">
+      <img class="c1" src="assets/photos/office.jpg" alt="A business team meeting around a table" loading="lazy">
+      <img class="c2" src="assets/photos/build.jpg" alt="A developer writing code" loading="lazy">
+      <span class="ctag">Strategy · Creativity · Technology</span>
+    </div>
+    <div class="rv">
+      <div class="label">Our story</div>
+      <h2>Why we created <em>Raabta.</em></h2>
+      <div class="prose">
+        <p>Customers expect better experiences, teams need more efficient processes, and technology creates new opportunities every day.</p>
+        <p>But adopting it isn't simple. Businesses juggle separate agencies, tools and freelancers, and growth gets complicated.</p>
+        <p class="hl">We created Raabta to bring these capabilities together under one connected approach: two founders, complementary expertise and one shared ambition.</p>
+      </div>
     </div>
   </div>
 </section>
-<section class="band mv">
+
+<section class="band blk">
+  <div class="wrap">
+    {chead("What we connect", "Business. Technology. <em>People.</em>", "Every project sits where these three meet. That's where real results happen.")}
+    <div class="conn rv" aria-hidden="true">
+      <svg viewBox="0 0 900 360">
+        <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#65001f"/><stop offset="1" stop-color="#e8456f"/></linearGradient></defs>
+        <g class="lines" stroke="url(#lg)" stroke-width="2" fill="none">
+          <path id="l1" d="M150 90 L450 180"/><path id="l2" d="M750 90 L450 180"/><path id="l3" d="M450 330 L450 180"/>
+          <path d="M150 90 L750 90" stroke-dasharray="4 8" stroke-opacity=".5"/><path d="M150 90 L450 330" stroke-dasharray="4 8" stroke-opacity=".5"/><path d="M750 90 L450 330" stroke-dasharray="4 8" stroke-opacity=".5"/>
+        </g>
+        <g fill="#fff"><circle r="4"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#l1"/></animateMotion></circle>
+          <circle r="4"><animateMotion dur="2.4s" begin=".8s" repeatCount="indefinite"><mpath href="#l2"/></animateMotion></circle>
+          <circle r="4"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite"><mpath href="#l3"/></animateMotion></circle></g>
+        <circle class="pulse" cx="450" cy="180" r="58" fill="none" stroke="#e8456f"/>
+        <circle cx="450" cy="180" r="52" fill="#141316" stroke="#e8456f" stroke-width="2"/>
+        <image href="assets/raabta-r-burgundy.png" x="414" y="154" width="72" height="53"/>
+        <g font-family="Sora, sans-serif" font-size="20" font-weight="600" fill="#fff" text-anchor="middle">
+          <circle cx="150" cy="90" r="12" fill="#65001f" stroke="#e8456f" stroke-width="2"/><text x="150" y="55">Business</text>
+          <circle cx="750" cy="90" r="12" fill="#65001f" stroke="#e8456f" stroke-width="2"/><text x="750" y="55">Technology</text>
+          <circle cx="450" cy="330" r="12" fill="#65001f" stroke="#e8456f" stroke-width="2"/><text x="560" y="337">People</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="mv2" style="--bg-img:url(assets/photos/nyc.jpg)">
   <div class="wrap mvbox rv">
+    <span class="mvicon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>
     <div class="label">Our mission</div>
     <p class="mvt">To make AI, automation and effective digital solutions <em>accessible, practical and valuable</em> for businesses worldwide.</p>
   </div>
 </section>
-<section class="band blk mv">
+<section class="mv2 v" style="--bg-img:url(assets/photos/tokyo.jpg)">
   <div class="wrap mvbox rv">
+    <span class="mvicon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
     <div class="label">Our vision</div>
     <p class="mvt">To become a trusted global technology and growth partner, helping businesses build more <em>intelligent, connected and sustainable</em> operations.</p>
   </div>
 </section>
-<section class="band alt">
+
+<section class="band alt" id="founders">
   <div class="wrap">
     {chead("Meet the founders", "Two perspectives. <em>One shared vision.</em>", "Equal co-founders with complementary strengths: technology and strategy, brand and growth.")}
-    <div class="founders">
-      <article class="fd rv">
-        <div class="fph"><img src="assets/kashaf-noor.jpg" alt="Kashaf Noor, Co-Founder of Raabta" width="600" height="600" loading="lazy"><span>Co-Founder</span></div>
-        <div class="fdb"><h3>Kashaf Noor</h3><p class="fspec">Co-Founder · Business Strategy, AI &amp; Technology</p>
-          <p>Kashaf brings experience across AI, robotics, intelligent systems, digital growth and business operations.</p>
-          <p>Her focus is on business strategy, technology-led opportunities, partnerships and building solutions that connect innovation with real business needs.</p>
-          <div class="focus"><b>Focus areas</b><div class="chips"><span>Business Strategy</span><span>AI &amp; Automation</span><span>Partnerships</span><span>Growth</span></div></div>
-          <a class="more" href="https://www.linkedin.com/in/kashaf-noor-/">LinkedIn →</a></div>
+    <div class="fcards">
+      <article class="fcard2 rv">
+        <div class="fcimg"><img src="assets/kashaf-cutout.webp" alt="Kashaf Noor, Co-Founder of Raabta" loading="lazy"><span class="fcnum">01</span></div>
+        <div class="fcb"><h3>Kashaf Noor</h3><p class="fspec">Co-Founder · Business Strategy, AI &amp; Technology</p>
+          <p>Kashaf brings experience across AI, robotics, intelligent systems, digital growth and business operations. Her focus is business strategy, partnerships and technology-led solutions that connect innovation with real business needs.</p>
+          <div class="chips"><span>Business Strategy</span><span>AI &amp; Automation</span><span>Partnerships</span><span>Growth</span></div>
+          <a class="more" href="https://www.linkedin.com/in/kashaf-noor-/" target="_blank" rel="noopener">Connect on LinkedIn →</a></div>
       </article>
-      <article class="fd rv">
-        <div class="fph"><img src="assets/minahil-noor.jpg" alt="Minahil Noor, Co-Founder of Raabta" width="600" height="759" loading="lazy"><span>Co-Founder</span></div>
-        <div class="fdb"><h3>Minahil Noor</h3><p class="fspec">Co-Founder · Brand &amp; Growth</p>
-          <p>Minahil brings experience in social media management and content strategy, helping brands communicate clearly, build meaningful audience connections, and strengthen their digital presence.</p>
-          <div class="focus"><b>Focus areas</b><div class="chips"><span>Social Media Strategy</span><span>Content Strategy</span><span>Brand Communication</span><span>Digital Growth</span></div></div>
-          <a class="more" href="https://www.linkedin.com/in/minahilnoorr/">LinkedIn →</a></div>
+      <article class="fcard2 rv">
+        <div class="fcimg"><img src="assets/minahil-cutout.webp" alt="Minahil Noor, Co-Founder of Raabta" loading="lazy"><span class="fcnum">02</span></div>
+        <div class="fcb"><h3>Minahil Noor</h3><p class="fspec">Co-Founder · Brand &amp; Growth</p>
+          <p>Minahil brings experience in social media management and content strategy, helping brands communicate clearly, build meaningful audience connections and strengthen their digital presence.</p>
+          <div class="chips"><span>Social Media Strategy</span><span>Content Strategy</span><span>Brand Communication</span><span>Digital Growth</span></div>
+          <a class="more" href="https://www.linkedin.com/in/minahilnoorr/" target="_blank" rel="noopener">Connect on LinkedIn →</a></div>
       </article>
     </div>
   </div>
 </section>
-'''
-p += f'''<section class="band">
-  <div class="wrap">
-    {section_head("Our approach", "How we work with every business.")}
-    <div class="grid4">
-      {"".join(f'<div class="card rv"><span class="cn">0{i+1}</span><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate([
-        ("Understand before building", "Every solution starts with understanding the problem."),
-        ("Technology with purpose", "We choose tools based on business value, not trends."),
-        ("People remain central", "Automation should empower people, not remove the human judgment that matters."),
-        ("Partnership beyond delivery", "Strong business relationships are built through transparency, communication and continuous improvement.")]))}
-    </div>
-  </div>
-</section>
-<section class="band alt">
-  <div class="wrap">
-    {section_head("Our values", "What guides our work.")}
-    <div class="values">
-      {"".join(f'<div class="val rv"><h3>{t}</h3><p>{d}</p></div>' for t, d in [
-        ("Connection", "Strong relationships create stronger outcomes."),
-        ("Innovation", "We continuously explore better ways to solve problems."),
-        ("Integrity", "Transparency and accountability guide our work."),
-        ("Execution", "Ideas matter, but implementation makes the difference."),
-        ("Growth", "We build long-term value, not short-term noise.")])}
-    </div>
-  </div>
-</section>
+
 <section class="band">
-  <div class="wrap quote rv">
-    <div class="label">What we believe</div>
-    <p class="big-q">Great businesses are built through great connections.</p>
+  <div class="wrap">
+    {chead("Our approach", "How we work with <em>every business.</em>")}
+    <div class="flow rv">
+      <div class="track" aria-hidden="true"><b></b><i></i></div>
+      <div class="steps">
+      {"".join(f'<div class="st" style="--i:{i}"><span class="node" aria-hidden="true"></span><em>0{i+1}</em><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate([
+        ("Understand before building", "Every solution starts with understanding the problem."),
+        ("Technology with purpose", "We choose tools for business value, not trends."),
+        ("People remain central", "Automation should empower people, not replace the judgment that matters."),
+        ("Partnership beyond delivery", "Transparency, communication and continuous improvement.")]))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band blk">
+  <div class="wrap">
+    {chead("Our values", "What guides <em>our work.</em>")}
+    <div class="vals2">{"".join(f'<div class="v2 rv"><span class="vic"><svg viewBox="0 0 24 24">{ic}</svg></span><h3>{t}</h3><p>{d}</p></div>' for t, d, ic in VALS)}</div>
+  </div>
+</section>
+
+<section class="belief" style="--bg-img:url(assets/photos/london.jpg)">
+  <div class="wrap rv">
+    <span class="qm" aria-hidden="true">“</span>
+    <p class="big-q">Great businesses are built through <em>great connections.</em></p>
     <p>Between ideas and execution. Between technology and people. Between businesses and their customers. That's what Raabta stands for.</p>
   </div>
 </section>
