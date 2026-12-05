@@ -9,8 +9,22 @@ from html import escape as e
 
 SITE = "Raabta"
 EMAIL = "info@raabtadigital.com"
-LINKEDIN = "https://www.linkedin.com"   # placeholder, replace with company LinkedIn
-INSTAGRAM = "https://www.instagram.com"  # placeholder, replace with company Instagram
+LINKEDIN = "https://www.linkedin.com/company/raabtadigitalco/"
+INSTAGRAM = "https://www.instagram.com/raabtadigital_/"
+FACEBOOK = "https://www.facebook.com/profile.php?id=61596852310862"
+X_URL = "https://x.com/RaabtaDigital"
+SOCIAL = [("LinkedIn", LINKEDIN, '<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.34-.02-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/>'),
+          ("Instagram", INSTAGRAM, '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3"/>'),
+          ("Facebook", FACEBOOK, '<path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.87.25-1.46 1.5-1.46h1.6V4.35A21 21 0 0 0 14.3 4.2c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/>'),
+          ("X", X_URL, '<path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78zm-1.08 16.17h1.7L7.4 4.73H5.58z"/>')]
+
+
+
+def social_icons(cls="soc"):
+    return f'<div class="{cls}">' + "".join(
+        f'<a href="{u}" target="_blank" rel="noopener" aria-label="Raabta on {n}" title="{n}"><svg viewBox="0 0 24 24" aria-hidden="true">{p}</svg></a>'
+        for n, u, p in SOCIAL) + '</div>'
+
 
 NAV = [("index.html", "Home"), ("services.html", "Services"), ("industries.html", "Industries"), ("about.html", "About")]
 
@@ -79,7 +93,7 @@ def footer(scripts=""):
         <p class="ftag">Connection is everything.</p></div>
       <div><h4>Company</h4><a href="about.html">About</a><a href="industries.html">Industries</a><a href="services.html">Services</a><a href="contact.html">Contact</a></div>
       <div><h4>Services</h4>{"".join(f'<a href="{s[0]}.html">{s[1]}</a>' for s in SVC[:6])}</div>
-      <div><h4>Connect</h4><a href="contact.html">Contact</a><a href="{LINKEDIN}">LinkedIn</a><a href="{INSTAGRAM}">Instagram</a>
+      <div><h4>Connect</h4><a href="contact.html">Contact</a><a href="mailto:{EMAIL}">{EMAIL}</a>{social_icons()}
         <h4 class="nlh">Stay connected</h4><p>Occasional ideas on AI, automation and business growth.</p>
         <div class="nl"><input type="email" placeholder="Your email" aria-label="Newsletter email"><button type="button" aria-label="Subscribe">↗</button></div><p class="nlm" role="status"></p></div>
     </div>
@@ -490,7 +504,7 @@ import json
 ld = [{"@context": "https://schema.org", "@type": "Organization", "name": SITE, "email": EMAIL, "slogan": "Connection is everything.",
        "description": "AI-first digital agency for automation, digital growth, web development and branding.",
        "address": {"@type": "PostalAddress", "addressLocality": "Islamabad", "addressCountry": "PK"},
-       "areaServed": ["US", "GB", "AE", "EU", "JP"],
+       "areaServed": ["US", "GB", "AE", "EU", "JP"], "sameAs": [LINKEDIN, INSTAGRAM, FACEBOOK, X_URL],
        "founder": [{"@type": "Person", "name": "Kashaf Noor"}, {"@type": "Person", "name": "Minahil Noor"}]},
       {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
           {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}]
@@ -759,7 +773,8 @@ p += f'''<section class="band alt">
         <li><span class="cci" aria-hidden="true">◎</span><div><small>Working with</small>USA, UK, UAE, Europe &amp; Japan</div></li>
         <li><span class="cci" aria-hidden="true">◷</span><div><small>Response time</small>Within one business day · calls in your time zone</div></li>
       </ul>
-      <div class="ccbtns"><a class="btn" href="mailto:{EMAIL}">Email us <span class="arr">↗</span></a><a class="btn line" href="{LINKEDIN}">LinkedIn</a><a class="btn line" href="{INSTAGRAM}">Instagram</a></div>
+      <div class="ccbtns"><a class="btn" href="mailto:{EMAIL}">Email us <span class="arr">↗</span></a></div>
+      <div class="ccsoc"><small>Follow Raabta</small>{social_icons("soc big")}</div>
       <div class="ccnext"><div class="label">What happens next?</div>
         <ol class="next">
           <li><b>01 — We review</b>We read your message and understand your needs.</li>
