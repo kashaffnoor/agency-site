@@ -625,3 +625,28 @@ h1,h2,h3,h4{font-family:var(--sora);font-weight:600;letter-spacing:-.02em}
 
 /* faq centered */
 .faq.narrow{max-width:860px;margin:0 auto}
+
+/* ===== v4: hero split, black sections, recruitment tiles, Japan ===== */
+@media(min-width:1000px){
+  .ghero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;align-items:center;min-height:calc(100svh - 106px);padding-top:40px}
+  .ghero>div:empty{display:none}
+  .htext{grid-column:1;justify-items:start;text-align:left;max-width:620px}
+  .gh{font-size:min(4.7vw,9.5vh);text-align:left}
+  .htext .sub{max-width:48ch;margin:0}
+  .hbtns{justify-content:flex-start}
+  .gfoot{grid-column:1/-1}
+}
+.blk{--bg:#050506;--card:#141316;border-top:1px solid #1d1b20;border-bottom:1px solid #1d1b20}
+.autolist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.autolist li{display:flex;align-items:center;gap:14px;padding:16px 18px;background:#141316;border:1px solid #2b292e;color:#f5f1f0;font-weight:500;font-size:16px;transition:border-color .3s,background .3s}
+.autolist li span{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#65001f;color:#fff;font-family:Sora,sans-serif;font-size:13px;font-weight:600}
+.autolist li:hover{border-color:#a30b3d;background:#1b1418}
+.autonote{margin:16px 0 4px;font-size:15px;color:var(--mute);border-left:2px solid #e8456f;padding-left:12px}
+@media(max-width:520px){.autolist{grid-template-columns:1fr}}
+.citygrid{grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:250px 250px}
+.city.hq{grid-column:auto;padding:24px 26px;align-content:center}
+.city.hq b{margin:0;width:100%}
+.city.hq span{margin:0}
+.city.hq p{font-size:24px;width:100%}
+@media(max-width:900px){.citygrid{grid-template-columns:1fr 1fr;grid-template-rows:auto}.city.c1{grid-column:span 2}.city.hq{aspect-ratio:auto}}
+@media(max-width:560px){.citygrid{grid-template-columns:1fr}.city.c1{grid-column:auto}}

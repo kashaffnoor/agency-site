@@ -48,7 +48,7 @@ def header(active):
     links = "".join(f'<a href="{h}"{cur if h == active else ""}>{t}</a>' for h, t in NAV)
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header>
-  <div class="top"><span>✦ Free discovery consultation</span><span>Based in Pakistan · Working with USA, UK, UAE &amp; Europe</span></div>
+  <div class="top"><span>✦ Free discovery consultation</span><span>Working with the USA, UK, UAE, Europe &amp; Japan</span></div>
   <nav class="nav" aria-label="Main">
     <a class="logo" href="index.html" aria-label="{SITE} home"><img class="rmark" src="assets/raabta-r-burgundy.png" alt="" width="305" height="223"><span class="wm">RAABTA</span></a>
     <div class="links" id="links">{links}<a class="mcta" href="contact.html">Contact</a></div>
@@ -74,7 +74,7 @@ def footer(scripts=""):
         <h4 class="nlh">Stay connected</h4><p>Practical insights on AI, automation and business growth.</p>
         <div class="nl"><input type="email" placeholder="Your email" aria-label="Newsletter email"><button type="button" aria-label="Subscribe">↗</button></div><p class="nlm" role="status"></p></div>
     </div>
-    <div class="copy"><span>© 2026 {SITE}. All rights reserved.</span><span>Based in Pakistan. Connecting businesses worldwide.</span></div>
+    <div class="copy"><span>© 2026 {SITE}. All rights reserved.</span><span>Connecting businesses worldwide.</span></div>
   </div>
 </footer>
 <script src="script.js"></script>
@@ -141,7 +141,7 @@ FAQ = [
     ("What does Raabta do?",
      "Raabta is an AI-first digital agency. We help businesses automate operations with AI agents and workflow automation, grow with digital marketing and lead generation, and build websites, software and brands."),
     ("Do you work with businesses outside Pakistan?",
-     "Yes. We are based in Islamabad and work remotely with businesses in the United States, United Kingdom, United Arab Emirates and Europe. We schedule calls in your time zone."),
+     "Yes. We are based in Islamabad and work remotely with businesses in the United States, United Kingdom, United Arab Emirates, Europe and Japan. We schedule calls in your time zone."),
     ("What kind of work can AI automation handle?",
      "Repetitive, rule-based work is the best place to start: handling inquiries, qualifying leads, extracting data from documents and CVs, updating your CRM, scheduling and sending follow-ups."),
     ("Will automation replace my team?",
@@ -166,7 +166,7 @@ home = head("Raabta – AI Automation & Digital Growth Agency",
             "AI automation, digital marketing and technology solutions helping businesses grow smarter.")
 home += header("index.html")
 home += f'''<section class="ghero" id="home">
-  <canvas class="globe" id="globe" role="img" aria-label="Animated globe: Raabta connecting Islamabad with the USA, UK, UAE and Europe"></canvas>
+  <canvas class="globe" id="globe" role="img" aria-label="Animated globe: Raabta connecting Islamabad with the USA, UK, UAE, Europe and Japan"></canvas>
   <div class="htext">
     <div class="kick">AI-powered growth. Human-centered thinking.</div>
     <h1 class="gh"><span>We connect businesses</span><em>to what's next.</em></h1>
@@ -174,7 +174,7 @@ home += f'''<section class="ghero" id="home">
     <div class="hbtns"><a class="btn" href="contact.html">Book a discovery call <span class="arr">↗</span></a><a class="btn line" href="services.html">Explore our solutions</a></div>
   </div>
   <div></div>
-  <div class="gfoot"><p class="live"><b>Now connecting</b><span id="route">Islamabad</span></p><p class="trust">Based in Pakistan.<br>Working with businesses worldwide.</p></div>
+  <div class="gfoot"><p class="live"><b>Now connecting</b><span id="route">Islamabad</span></p></div>
 </section>
 <section class="trusted" aria-label="Partners">
   <div class="wrap trow">
@@ -207,7 +207,7 @@ home += f'''<section class="ghero" id="home">
   </div>
 </section>
 
-<section class="band white">
+<section class="band blk">
   <div class="wrap">
     {chead("Our core pillars", "Three ways we move your business forward.")}
     <div class="pillars">
@@ -233,14 +233,15 @@ home += f'''<section class="ghero" id="home">
   </div>
 </section>
 
-<section class="band white">
+<section class="band blk">
   <div class="wrap rec2">
     <div class="rv">
       <div class="label">Featured offer · Recruitment &amp; staffing</div>
       <h2>Recruitment operations automation.</h2>
       <p class="lead">Recruiters should spend their time with candidates and clients, not copying CVs into a CRM. We automate the repetitive parts of your hiring workflow and keep people in control of every decision.</p>
       <h3 class="rech">What we automate</h3>
-      {items(["Automated candidate intake", "CV parsing and data extraction", "Candidate screening assistance", "CRM updates and workflow automation", "Interview scheduling", "Automated candidate communication", "Human-reviewed recruitment workflows"], "list checks2")}
+      <ol class="autolist">{"".join(f'<li><span>{i+1:02d}</span>{x}</li>' for i, x in enumerate(["Candidate intake", "CV parsing &amp; data extraction", "Screening assistance", "CRM updates &amp; workflows", "Interview scheduling", "Candidate communication"]))}</ol>
+      <p class="autonote">Every workflow stays human-reviewed: your recruiters approve the decisions that matter.</p>
       <div class="row"><a class="btn" href="contact.html">Discuss your recruitment workflow <span class="arr">↗</span></a><a class="btn line" href="industries.html#recruitment">See the industry page</a></div>
     </div>
     <figure class="recimg rv"><div class="ph"><img src="assets/photos/recruit.jpg" alt="A recruiter interviewing a candidate" width="900" height="600" loading="lazy"></div><figcaption><b>Human-reviewed</b>Your team approves every important step.</figcaption></figure>
@@ -285,11 +286,12 @@ home += f'''<section class="ghero" id="home">
 
 <section class="band cities">
   <div class="wrap">
-    {chead("Global reach", "Different markets. One connected approach.", "We collaborate remotely with ambitious businesses across the United States, United Kingdom, United Arab Emirates and Europe.")}
+    {chead("Global reach", "Different markets. One connected approach.", "We collaborate remotely with ambitious businesses across the United States, United Kingdom, United Arab Emirates, Europe and Japan.")}
     <div class="citygrid">
       <figure class="city rv c1"><img src="assets/photos/nyc.jpg" alt="New York skyline at night" width="700" height="346" loading="lazy"><figcaption><b>United States</b>New York · San Francisco · Chicago</figcaption></figure>
       <figure class="city rv"><img src="assets/photos/london.jpg" alt="London skyline at night" width="700" height="467" loading="lazy"><figcaption><b>United Kingdom &amp; Europe</b>London · Berlin · Amsterdam</figcaption></figure>
       <figure class="city rv"><img src="assets/photos/dubai.jpg" alt="Dubai skyline at night" width="700" height="467" loading="lazy"><figcaption><b>United Arab Emirates</b>Dubai · Abu Dhabi</figcaption></figure>
+      <figure class="city rv"><img src="assets/photos/tokyo.jpg" alt="Tokyo skyline at night" width="700" height="933" loading="lazy"><figcaption><b>Japan</b>Tokyo · Nagoya</figcaption></figure>
       <div class="city hq rv"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="11" cy="20" r="7" fill="#65001f" stroke="#e8456f" stroke-width="2"/><circle cx="29" cy="20" r="7" fill="#fff"/><path d="M18 20h4" stroke="#e8456f" stroke-width="3" stroke-linecap="round"/></svg><b>Headquarters</b><p>Islamabad, Pakistan</p><span>Calls scheduled in your time zone</span></div>
     </div>
   </div>
@@ -332,7 +334,7 @@ import json
 ld = [{"@context": "https://schema.org", "@type": "Organization", "name": SITE, "email": EMAIL, "slogan": "Connection is everything.",
        "description": "AI-first digital agency for automation, digital growth, web development and branding.",
        "address": {"@type": "PostalAddress", "addressLocality": "Islamabad", "addressCountry": "PK"},
-       "areaServed": ["US", "GB", "AE", "EU"],
+       "areaServed": ["US", "GB", "AE", "EU", "JP"],
        "founder": [{"@type": "Person", "name": "Kashaf Noor"}, {"@type": "Person", "name": "Minahil Noor"}]},
       {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
           {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}]
@@ -519,7 +521,7 @@ WORK = [
      "A demonstration workflow that reads incoming CVs, extracts candidate details, updates a recruitment CRM and drafts a reply for a recruiter to approve.",
      "CV parsing · LLM extraction · CRM integration · Human review"),
     ("web", "Software &amp; Web Development", "Raabta website & globe experience", "Internal project",
-     "Our own website: a fast static build with an animated globe that shows Raabta connecting Pakistan with clients in the USA, UK, UAE and Europe.",
+     "Our own website: a fast static build with an animated globe that shows Raabta connecting Pakistan with clients in the USA, UK, UAE, Europe and Japan.",
      "HTML · CSS · Canvas animation · Static hosting"),
     ("ai", "AI &amp; Intelligent Automation", "AI website assistant", "Internal demo",
      "A website assistant that answers questions from a company's own documents and hands qualified leads to the team.",
@@ -752,7 +754,7 @@ p += f'''<section class="band alt">
       <ul class="info2">
         <li><b>Email</b><span data-email>{EMAIL}</span></li>
         <li><b>Location</b>Islamabad, Pakistan</li>
-        <li><b>Working with</b>USA, UK, UAE and Europe</li>
+        <li><b>Working with</b>USA, UK, UAE, Europe and Japan</li>
         <li><b>Social</b><a href="{LINKEDIN}">LinkedIn</a> · <a href="{INSTAGRAM}">Instagram</a></li>
       </ul>
       <div class="fcard"><h3>Not sure what you need yet?</h3><p>That's perfectly fine. Start with a conversation, and we'll help you identify the right direction.</p></div>

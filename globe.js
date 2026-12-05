@@ -8,13 +8,13 @@ const pts=[];{let lat=-58;for(const row of LAND.split('|')){const[nS,hx]=row.spl
   for(let i=0;i<n;i++)if(bits[i]==='1'){const lon=-180+(i+.5)*360/n;pts.push(vec(lat,lon))}}
  lat+=1.8}}
 function vec(la,lo){la*=D2R;lo*=D2R;return[Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)]}
-const C={isb:['Islamabad',33.7,73.1],dxb:['Dubai',25.2,55.3],ber:['Berlin',52.5,13.4],ams:['Amsterdam',52.37,4.9],lon:['London',51.5,-.1],nyc:['New York',40.7,-74],sfo:['San Francisco',37.77,-122.4],chi:['Chicago',41.9,-87.6]};
-const ROUTE=['isb','dxb','ber','ams','lon','nyc','chi','sfo','lon','dxb','isb'];
+const C={isb:['Islamabad',33.7,73.1],dxb:['Dubai',25.2,55.3],ber:['Berlin',52.5,13.4],ams:['Amsterdam',52.37,4.9],lon:['London',51.5,-.1],nyc:['New York',40.7,-74],sfo:['San Francisco',37.77,-122.4],chi:['Chicago',41.9,-87.6],tyo:['Tokyo',35.7,139.7]};
+const ROUTE=['isb','dxb','ber','ams','lon','nyc','chi','sfo','tyo','isb'];
 for(const k in C)C[k].v=vec(C[k][1],C[k][2]);
 const cv=document.getElementById('globe');if(!cv)return;const g=cv.getContext('2d'),sec=cv.parentElement,ht=sec.querySelector('.htext'),routeEl=document.getElementById('route');
 let W,H,R,cx0,cy0,dpr;
 function fit(){dpr=Math.min(devicePixelRatio||1,2);W=sec.clientWidth;H=sec.clientHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);
- const top=ht.offsetTop+ht.offsetHeight+24,avail=H-top;R=Math.max(120,Math.min(W*.47,avail*1.15));cx0=W/2;cy0=top+R+8}
+ if(W>=1000){R=Math.min(W*.24,H*.4);cx0=W*.74;cy0=H*.5}else{const top=ht.offsetTop+ht.offsetHeight+24,avail=H-top;R=Math.max(120,Math.min(W*.47,avail*1.15));cx0=W/2;cy0=top+R+8}}
 let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(sec);
 fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
 const slerp=(a,b,t)=>{const d=Math.acos(Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2]));if(d<1e-6)return a;const s1=Math.sin((1-t)*d)/Math.sin(d),s2=Math.sin(t*d)/Math.sin(d);return[a[0]*s1+b[0]*s2,a[1]*s1+b[1]*s2,a[2]*s1+b[2]*s2]};
