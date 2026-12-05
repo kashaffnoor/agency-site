@@ -112,6 +112,11 @@ def cta_band(title, text, primary, secondary=None):
 '''
 
 
+def chead(label, title, sub=""):
+    sb = f'<p class="csub">{sub}</p>' if sub else ""
+    return f'<div class="chead"><div class="label">{label}</div><h2>{title}</h2>{sb}</div>'
+
+
 def section_head(label, title, side=""):
     s = f'<p class="side">{side}</p>' if side else ""
     return f'<div class="head"><div><div class="label">{label}</div><h2>{title}</h2></div>{s}</div>'
@@ -188,20 +193,23 @@ home += f'''<section class="ghero" id="home">
 </div>
 
 <section class="band">
-  <div class="wrap split">
-    <div class="rv"><div class="label">Introduction</div><h2>Your business has potential. Let's connect it to the right technology.</h2>
-      <figure class="introimg"><div class="ph"><img src="assets/photos/team.jpg" alt="A team collaborating around a laptop" width="900" height="506" loading="lazy"></div><figcaption><b>Strategy · Creativity · Technology</b>One connected team around your goals.</figcaption></figure></div>
-    <div class="rv prose">
-      <p>Growth shouldn't mean more manual work, disconnected tools or complicated processes.</p>
-      <p>At Raabta, we combine AI engineering, business automation, digital marketing and creative technology to help companies work smarter and compete confidently.</p>
-      <p class="hl">We don't just deliver individual services. We build connected solutions around your business goals.</p>
+  <div class="wrap intro2">
+    <div class="rv">
+      <div class="label">Introduction</div>
+      <h2>Your business has potential. Let's connect it to the right technology.</h2>
+      <div class="prose">
+        <p>Growth shouldn't mean more manual work, disconnected tools or complicated processes.</p>
+        <p>At Raabta, we combine AI engineering, business automation, digital marketing and creative technology to help companies work smarter and compete confidently.</p>
+        <p class="hl">We don't just deliver individual services. We build connected solutions around your business goals.</p>
+      </div>
     </div>
+    <figure class="introimg rv"><div class="ph"><img src="assets/photos/team.jpg" alt="A team collaborating around a laptop" width="900" height="506" loading="lazy"></div><figcaption><b>Strategy · Creativity · Technology</b>One connected team around your goals.</figcaption></figure>
   </div>
 </section>
 
-<section class="band alt">
+<section class="band white">
   <div class="wrap">
-    {section_head("Our core pillars", "Three ways we move your business forward.")}
+    {chead("Our core pillars", "Three ways we move your business forward.")}
     <div class="pillars">
       <article class="pillar rv"><div class="pimg"><img src="assets/photos/automate.jpg" alt="Robotic automation line" width="900" height="564" loading="lazy"></div><span class="pn">01</span><h3>Automate</h3><p class="ps">Intelligent business systems</p><p class="pb">Give your team more time to focus on what matters.</p><p>We build AI-powered agents, automated workflows and connected business systems that reduce repetitive tasks and improve operational efficiency.</p><a class="more" href="services.html#automate">Explore AI &amp; Automation →</a></article>
       <article class="pillar rv"><div class="pimg"><img src="assets/photos/grow.jpg" alt="Analytics dashboard on a screen" width="900" height="600" loading="lazy"></div><span class="pn">02</span><h3>Grow</h3><p class="ps">Digital growth systems</p><p class="pb">Turn the right attention into real opportunities.</p><p>We combine digital marketing, lead generation, SEO, paid campaigns and conversion optimization to help businesses attract and convert customers.</p><a class="more" href="services.html#grow">Explore Digital Growth →</a></article>
@@ -210,10 +218,10 @@ home += f'''<section class="ghero" id="home">
   </div>
 </section>
 
-<section class="band svcband">
+<section class="band">
   <div class="wrap">
-    {section_head("Featured solutions", "Technology that works around your business.", "")}
-    <div class="svcs">
+    {chead("Featured solutions", "Technology that works around your business.")}
+    <div class="svcs burtiles">
       {"".join(f'<article class="svc rv">{icon(k)}<h3>{t}</h3><p>{d}</p></article>' for k, t, d in [
         ("agent", "AI agents &amp; assistants", "Intelligent systems that support customer interactions, internal operations and business workflows."),
         ("flow", "Workflow automation", "Connect your applications, eliminate repetitive tasks and simplify everyday operations."),
@@ -225,26 +233,23 @@ home += f'''<section class="ghero" id="home">
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap feature">
+<section class="band white">
+  <div class="wrap rec2">
     <div class="rv">
       <div class="label">Featured offer · Recruitment &amp; staffing</div>
       <h2>Recruitment operations automation.</h2>
       <p class="lead">Recruiters should spend their time with candidates and clients, not copying CVs into a CRM. We automate the repetitive parts of your hiring workflow and keep people in control of every decision.</p>
+      <h3 class="rech">What we automate</h3>
+      {items(["Automated candidate intake", "CV parsing and data extraction", "Candidate screening assistance", "CRM updates and workflow automation", "Interview scheduling", "Automated candidate communication", "Human-reviewed recruitment workflows"], "list checks2")}
       <div class="row"><a class="btn" href="contact.html">Discuss your recruitment workflow <span class="arr">↗</span></a><a class="btn line" href="industries.html#recruitment">See the industry page</a></div>
     </div>
-    <div class="recwrap rv"><div class="ph"><img src="assets/photos/recruit.jpg" alt="A recruiter interviewing a candidate" width="900" height="600" loading="lazy"></div>
-    <div class="fcard over">
-      <h3>What we automate</h3>
-      {items(["Automated candidate intake", "CV parsing and data extraction", "Candidate screening assistance", "CRM updates and workflow automation", "Interview scheduling", "Automated candidate communication", "Human-reviewed recruitment workflows"], "list")}
-    </div>
-    </div>
+    <figure class="recimg rv"><div class="ph"><img src="assets/photos/recruit.jpg" alt="A recruiter interviewing a candidate" width="900" height="600" loading="lazy"></div><figcaption><b>Human-reviewed</b>Your team approves every important step.</figcaption></figure>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    {section_head("Why Raabta?", "Not another agency. A connected growth partner.")}
+    {chead("Why Raabta?", "Not another agency. A connected growth partner.")}
     <div class="grid4">
       {"".join(f'<div class="card rv"><span class="cn">0{i+1}</span><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate([
         ("Business first", "We begin with your business objectives, not a predetermined list of services."),
@@ -257,28 +262,30 @@ home += f'''<section class="ghero" id="home">
 
 <section class="band">
   <div class="wrap">
-    {section_head("How we work", "From business challenge to real-world solution.")}
-    <div class="steps">
-      {"".join(f'<div class="st rv"><em>0{i+1}</em><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate([
+    {chead("How we work", "From business challenge to real-world solution.")}
+    <div class="flow rv">
+      <div class="track" aria-hidden="true"><b></b><i></i></div>
+      <div class="steps">
+      {"".join(f'<div class="st" style="--i:{i}"><span class="node" aria-hidden="true"></span><em>0{i+1}</em><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate([
         ("Discover", "Understand your business, processes, customers and goals."),
         ("Strategize", "Identify opportunities and develop a solution roadmap."),
         ("Build &amp; implement", "Design, develop, integrate and launch the right solution."),
         ("Optimize &amp; grow", "Measure outcomes, improve performance and support your next stage.")]))}
+      </div>
     </div>
   </div>
 </section>
 
 <section class="band alt">
-  <div class="wrap split">
-    <div class="rv"><div class="label">Our work</div><h2>Real challenges. Thoughtful solutions.</h2></div>
-    <div class="rv prose"><p>Explore our projects across AI automation, software development, branding and digital growth.</p><p>Every project starts with a business challenge and a clear objective.</p><a class="btn" href="work.html">Explore our work <span class="arr">↗</span></a></div>
+  <div class="wrap center rv">
+    {chead("Our work", "Real challenges. Thoughtful solutions.", "Client projects for CREA in Japan, MedPhoenix RCM and CareAxis in the USA, and Arbotrix in Pakistan, across AI, development, SEO and growth.")}
+    <a class="btn" href="work.html">Explore our work <span class="arr">↗</span></a>
   </div>
 </section>
 
 <section class="band cities">
   <div class="wrap">
-    <div class="head"><div><div class="label">Global reach</div><h2>Different markets. One connected approach.</h2></div>
-      <p class="side">We collaborate remotely with ambitious businesses across the United States, United Kingdom, United Arab Emirates and Europe. Wherever your business operates, we bring together the right strategy, technology and execution.</p></div>
+    {chead("Global reach", "Different markets. One connected approach.", "We collaborate remotely with ambitious businesses across the United States, United Kingdom, United Arab Emirates and Europe.")}
     <div class="citygrid">
       <figure class="city rv c1"><img src="assets/photos/nyc.jpg" alt="New York skyline at night" width="700" height="346" loading="lazy"><figcaption><b>United States</b>New York · San Francisco · Chicago</figcaption></figure>
       <figure class="city rv"><img src="assets/photos/london.jpg" alt="London skyline at night" width="700" height="467" loading="lazy"><figcaption><b>United Kingdom &amp; Europe</b>London · Berlin · Amsterdam</figcaption></figure>
@@ -288,19 +295,33 @@ home += f'''<section class="ghero" id="home">
   </div>
 </section>
 '''
-home += f'''<section class="band alt">
+home += f'''<section class="band founders2">
   <div class="wrap">
-    {section_head("Meet the founders", "The people behind the connection.", "Two equal co-founders with complementary strengths and one shared vision.")}
-    <div class="minif">
-      <a class="mf rv" href="team.html"><img src="assets/kashaf-noor.jpg" alt="Kashaf Noor" width="600" height="600" loading="lazy"><div><h3>Kashaf Noor</h3><p>Co-Founder · Business Strategy, AI &amp; Technology</p></div><span class="go">↗</span></a>
-      <a class="mf rv" href="team.html"><img src="assets/minahil-noor.jpg" alt="Minahil Noor" width="600" height="759" loading="lazy"><div><h3>Minahil Noor</h3><p>Co-Founder · Brand &amp; Growth</p></div><span class="go">↗</span></a>
+    {chead("Meet the founders", "The people behind the connection.", "Two equal co-founders with complementary strengths and one shared vision.")}
+    <div class="fq rv">
+      <div class="fqimg"><img src="assets/kashaf-cutout.webp" alt="Kashaf Noor, Co-Founder of Raabta" width="800" height="733" loading="lazy"></div>
+      <div class="fqt">
+        <span class="qm" aria-hidden="true">“</span>
+        <blockquote>Marketing brings the right people to your door. Automation makes sure none of them are left waiting. When the two work together, growth stops being luck and becomes a system you can rely on.</blockquote>
+        <p class="fname">Kashaf Noor</p><p class="frole">Co-Founder · Marketing, Automation &amp; Growth</p>
+        <a class="more" href="team.html">Meet the team →</a>
+      </div>
+    </div>
+    <div class="fq flip rv">
+      <div class="fqimg"><img src="assets/minahil-cutout.webp" alt="Minahil Noor, Co-Founder of Raabta" width="847" height="1100" loading="lazy"></div>
+      <div class="fqt">
+        <span class="qm" aria-hidden="true">“</span>
+        <blockquote>A brand is the feeling people carry after they meet you. We shape that identity with care, then produce content that tells the same clear story everywhere your audience looks.</blockquote>
+        <p class="fname">Minahil Noor</p><p class="frole">Co-Founder · Branding, Identity &amp; Production</p>
+        <a class="more" href="team.html">Meet the team →</a>
+      </div>
     </div>
   </div>
 </section>
-<section class="band" id="faq">
-  <div class="wrap split">
-    <div class="rv"><div class="label">FAQ</div><h2>Questions businesses ask us.</h2><p class="lead" style="margin-top:16px">Can't find your answer? Write to <a class="ul" href="mailto:{EMAIL}">{EMAIL}</a>.</p></div>
-    <div class="faq">{"".join(f'<details class="rv"{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>' for i, (q, a) in enumerate(FAQ))}</div>
+<section class="band alt" id="faq">
+  <div class="wrap">
+    {chead("FAQ", "Questions businesses ask us.", f'Can\'t find your answer? Write to <a class="ul" href="mailto:{EMAIL}">{EMAIL}</a>.')}
+    <div class="faq narrow">{"".join(f'<details class="rv"{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>' for i, (q, a) in enumerate(FAQ))}</div>
   </div>
 </section>
 '''
