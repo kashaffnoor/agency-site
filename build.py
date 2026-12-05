@@ -12,8 +12,7 @@ EMAIL = "info@raabtadigital.com"
 LINKEDIN = "https://www.linkedin.com"   # placeholder, replace with company LinkedIn
 INSTAGRAM = "https://www.instagram.com"  # placeholder, replace with company Instagram
 
-NAV = [("services.html", "Services"), ("industries.html", "Industries"), ("work.html", "Work"),
-       ("pricing.html", "Pricing"), ("about.html", "About"), ("team.html", "Team"), ("insights.html", "Insights")]
+NAV = [("index.html", "Home"), ("services.html", "Services"), ("industries.html", "Industries"), ("about.html", "About")]
 
 MARK = ('<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="11" cy="20" r="7" fill="#65001f" '
         'stroke="#e8456f" stroke-width="2"/><circle cx="29" cy="20" r="7" fill="#fff"/><path d="M18 20h4" '
@@ -45,13 +44,23 @@ def head(title, desc):
 
 def header(active):
     cur = ' aria-current="page"'
-    links = "".join(f'<a href="{h}"{cur if h == active else ""}>{t}</a>' for h, t in NAV)
+    subs = {"services.html": [(s[0] + ".html", s[1]) for s in SVC], "industries.html": [("industry-" + i[0] + ".html", i[1]) for i in IND]}
+    links = ""
+    for h, t in NAV:
+        a = cur if h == active else ""
+        if h in subs:
+            sub = "".join(f'<a href="{sh}">{st}</a>' for sh, st in subs[h])
+            links += (f'<div class="dd"><a class="ddt" href="{h}"{a}>{t} <span class="car" aria-hidden="true">▾</span></a>'
+                      f'<div class="ddm"><a class="ddall" href="{h}">All {t.lower()} →</a>{sub}</div></div>')
+        else:
+            links += f'<a href="{h}"{a}>{t}</a>'
+    links += f'<a href="contact.html"{cur if active == "contact.html" else ""}>Contact</a>'
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="top"><span>✦ Free discovery consultation</span><span>Working with the USA, UK, UAE, Europe &amp; Japan</span></div>
   <nav class="nav" aria-label="Main">
     <a class="logo" href="index.html" aria-label="{SITE} home"><img class="rmark" src="assets/raabta-r-burgundy.png" alt="" width="305" height="223"><span class="wm">RAABTA</span></a>
-    <div class="links" id="links">{links}<a class="mcta" href="contact.html">Contact</a></div>
+    <div class="links" id="links">{links}</div>
     <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
     <a class="btn" href="contact.html">Book a discovery call <span class="arr">↗</span></a>
   </nav>
@@ -68,10 +77,10 @@ def footer(scripts=""):
       <div><a class="logo flogo" href="index.html" aria-label="{SITE} home"><img class="rmark" src="assets/raabta-r-burgundy.png" alt="" width="305" height="223" loading="lazy"><span class="wm">RAABTA</span></a><span class="ftl">Connect. Automate. <i>Grow.</i></span>
         <p class="fp">We connect businesses to what's next through AI, technology and digital growth.</p>
         <p class="ftag">Connection is everything.</p></div>
-      <div><h4>Company</h4><a href="about.html">About</a><a href="industries.html">Industries</a><a href="work.html">Our work</a><a href="team.html">Team</a><a href="insights.html">Insights</a></div>
-      <div><h4>Solutions</h4><a href="services.html#automate">AI &amp; Automation</a><a href="services.html#grow">Digital Growth</a><a href="services.html#build">Web Development</a><a href="services.html#build">Branding</a><a href="services.html#grow">E-commerce</a></div>
+      <div><h4>Company</h4><a href="about.html">About</a><a href="industries.html">Industries</a><a href="services.html">Services</a><a href="contact.html">Contact</a></div>
+      <div><h4>Services</h4>{"".join(f'<a href="{s[0]}.html">{s[1]}</a>' for s in SVC[:6])}</div>
       <div><h4>Connect</h4><a href="contact.html">Contact</a><a href="{LINKEDIN}">LinkedIn</a><a href="{INSTAGRAM}">Instagram</a>
-        <h4 class="nlh">Stay connected</h4><p>Practical insights on AI, automation and business growth.</p>
+        <h4 class="nlh">Stay connected</h4><p>Occasional ideas on AI, automation and business growth.</p>
         <div class="nl"><input type="email" placeholder="Your email" aria-label="Newsletter email"><button type="button" aria-label="Subscribe">↗</button></div><p class="nlm" role="status"></p></div>
     </div>
     <div class="copy"><span>© 2026 {SITE}. All rights reserved.</span><span>Connecting businesses worldwide.</span></div>
@@ -160,6 +169,162 @@ FAQ = [
 
 pages = {}
 
+# Each service gets its own page: (slug, short nav name, full title, photo, photo alt, headline, intro paragraphs,
+# what's included, benefits [(title, text)], who it's for, related industry slugs)
+SVC = [
+    ("ai-agents-chatbots", "AI Agents &amp; Chatbots", "AI Agents &amp; Chatbots", "ai", "A robot assistant working at a laptop",
+     "Assistants that answer, qualify and act, <em>around the clock.</em>",
+     ["We design and build AI agents and chatbots that work from your own knowledge: your website, documents, FAQs and policies. They answer customer questions, qualify leads, book meetings and hand conversations to your team when a person is needed.",
+      "Every assistant is built for your use case, connected to the tools you already use, and tested before it talks to a single customer."],
+     ["Website chatbots trained on your own content", "Lead qualification and meeting booking", "WhatsApp, email and web chat assistants",
+      "Internal knowledge assistants for your team (RAG)", "Customer support triage and hand-off to humans", "Multilingual assistants (English, Arabic, Japanese and more)",
+      "CRM, calendar and helpdesk integrations", "Monitoring, improvement and safe guardrails"],
+     [("Faster replies", "Visitors get an accurate answer in seconds, even outside office hours."),
+      ("Better leads", "The assistant asks the right questions and sends your team qualified, organised inquiries."),
+      ("Less repetitive work", "Common questions are handled automatically so your team can focus on real conversations.")],
+     "Service businesses, clinics, agencies, e-commerce stores and SaaS companies that receive the same questions every day.",
+     ["professional-services", "healthcare", "ecommerce-retail"]),
+    ("business-automation", "Workflow &amp; Business Automation", "Workflow &amp; Business Automation", "automate", "A robotic automation line",
+     "Connect your tools. <em>Remove the busywork.</em>",
+     ["Most teams lose hours every week copying data between emails, spreadsheets and systems. We map how work moves through your business, then automate the repetitive steps so information flows on its own.",
+      "We use proven platforms such as Make, Zapier, n8n and Google Apps Script, or custom code when a workflow needs it, and we document everything so your team stays in control."],
+     ["Process mapping and automation roadmap", "CRM automation and data sync", "Lead capture, routing and follow-ups",
+      "Document and invoice processing with AI", "Automated reports and dashboards", "Email and notification workflows",
+      "Third-party API integrations", "Ongoing monitoring and maintenance"],
+     [("Hours back every week", "Repetitive admin is handled automatically and consistently."),
+      ("Fewer errors", "Data moves between systems without manual copy and paste."),
+      ("Clear visibility", "Automated reporting shows what is happening across your business.")],
+     "Growing businesses whose teams spend too much time on manual admin, data entry and follow-ups.",
+     ["professional-services", "real-estate", "healthcare"]),
+    ("recruitment-automation", "Recruitment Automation", "Recruitment Operations Automation", "recruit", "A recruiter interviewing a candidate",
+     "Recruit faster, <em>with people in control.</em>",
+     ["Recruiters should spend their time with candidates and clients, not copying CVs into a CRM. We automate the repetitive parts of your hiring workflow, from the moment an application arrives to the interview invite.",
+      "Every workflow stays human-reviewed: AI prepares the work, and your recruiters approve the decisions that matter."],
+     ["Candidate intake from job boards, email and forms", "CV parsing and data extraction", "Screening assistance against job requirements",
+      "Recruitment CRM / ATS updates and workflows", "Interview scheduling", "Candidate communication and status updates",
+      "Recruiter dashboards and reporting", "Human review at every important step"],
+     [("Faster time-to-shortlist", "Candidates are organised and summarised as soon as they apply."),
+      ("Cleaner data", "Your CRM stays up to date without manual entry."),
+      ("Better candidate experience", "Applicants get timely updates instead of silence.")],
+     "Recruitment and staffing agencies, and in-house hiring teams handling a high volume of applications.",
+     ["recruitment"]),
+    ("seo-aeo-geo", "SEO, AEO &amp; GEO", "SEO, AEO &amp; GEO", "seo", "Analytics graphs on a laptop screen",
+     "Get found on Google <em>and in AI answers.</em>",
+     ["Search is changing. Buyers still use Google, but they also ask ChatGPT, Gemini and Perplexity. We optimise your website for classic search (SEO), answer engines (AEO) and generative AI search (GEO), so your business shows up wherever people look.",
+      "Our work starts with a technical audit and keyword research, then moves into on-page improvements, content and structured data, with transparent monthly reporting."],
+     ["Technical SEO audit and fixes", "Keyword research and content strategy", "On-page optimisation and internal linking",
+      "Structured data (schema) for rich results", "Location and service landing pages", "AI search (AEO / GEO) optimisation",
+      "Google Search Console and Analytics setup", "Monthly performance reporting"],
+     [("Qualified organic traffic", "Reach people already searching for what you offer."),
+      ("Visibility in AI search", "Help AI assistants understand and recommend your business."),
+      ("Compounding results", "Good content and a healthy site keep working month after month.")],
+     "B2B companies, service providers and medical billing, technology and manufacturing businesses that want steady inbound leads.",
+     ["healthcare", "saas-technology", "professional-services"]),
+    ("digital-marketing", "Digital Marketing &amp; Social Media", "Digital Marketing &amp; Social Media", "social", "A person using a laptop and a smartphone",
+     "Turn attention into <em>real opportunities.</em>",
+     ["We plan and run marketing that brings the right people to your business: social media, content, paid campaigns and outreach, all tied to clear goals and measured every month.",
+      "From a consistent social presence to Google and Meta ads and B2B lead generation, we build a growth system rather than one-off posts."],
+     ["Social media strategy and management", "Content planning and creation", "Google Ads and Meta (Facebook / Instagram) ads",
+      "LinkedIn content and B2B lead generation", "Email marketing and outreach sequences", "Landing pages and conversion optimisation",
+      "Campaign tracking and analytics", "Monthly strategy and reporting"],
+     [("Consistent presence", "A clear, regular voice across the channels your audience uses."),
+      ("Measurable campaigns", "Every campaign is tracked against agreed goals."),
+      ("A steadier pipeline", "Outreach and ads that keep new inquiries coming in.")],
+     "Brands and service businesses that want a consistent online presence and a reliable flow of leads.",
+     ["ecommerce-retail", "real-estate", "professional-services"]),
+    ("branding", "Branding &amp; Creative", "Branding &amp; Creative", "brand", "A designer working on a drawing tablet",
+     "A brand people <em>remember and trust.</em>",
+     ["Your brand is the feeling people carry after they meet you. We shape that identity with care, from strategy and naming to logo, colour and typography, then bring it to life across every touchpoint.",
+      "You receive a clear brand system and ready-to-use assets, so everything your team produces looks and sounds like you."],
+     ["Brand strategy and positioning", "Logo and visual identity", "Colour palette and typography",
+      "Brand guidelines", "Social media templates and creatives", "Pitch decks and company profiles",
+      "Packaging and print design", "Content production and visual storytelling"],
+     [("Instant recognition", "A consistent identity that stands out in a crowded market."),
+      ("More trust", "A professional look that matches the quality of your work."),
+      ("Faster content", "Templates and guidelines make every new piece quicker to produce.")],
+     "New businesses building their identity and established companies ready for a refresh.",
+     ["ecommerce-retail", "saas-technology", "real-estate"]),
+    ("web-development", "Web, App &amp; SaaS Development", "Web, App &amp; SaaS Development", "web", "A modern web design workspace with desktop and laptop",
+     "Websites and software <em>built to perform.</em>",
+     ["Your website should do more than look good. We build fast, secure and search-friendly websites, web applications and SaaS products that communicate your value and support your business goals.",
+      "From a business website to a custom dashboard or a full SaaS platform with AI built in, we handle design, development, deployment and ongoing support."],
+     ["Business websites and landing pages", "Website redesign and migration", "Custom web applications and dashboards",
+      "SaaS product development (MVP to scale)", "AI features and API integrations", "UI / UX design",
+      "Hosting, deployment and performance optimisation", "Maintenance and site management"],
+     [("Fast and reliable", "Modern builds that load quickly and rank better."),
+      ("Built around you", "Custom functionality instead of forcing your business into a template."),
+      ("Ready to grow", "Clean, documented code that can evolve with your business.")],
+     "Businesses that need a stronger website, and founders building a software or SaaS product.",
+     ["saas-technology", "professional-services", "healthcare"]),
+    ("ecommerce", "E-commerce", "E-commerce Development &amp; Growth", "ecom", "Cardboard shipping boxes ready for delivery",
+     "Online stores that <em>sell, ship and scale.</em>",
+     ["We build and grow online stores on Shopify, WooCommerce and custom platforms, with product pages, checkout and marketing designed to turn visitors into customers.",
+      "Behind the store, we automate the repetitive work: order updates, inventory sync, customer support and product content."],
+     ["Shopify and WooCommerce store development", "Store design and conversion optimisation", "Product listing and content workflows",
+      "Payment, shipping and marketplace integrations", "Inventory and order automation", "AI customer support for stores",
+      "E-commerce SEO and ads", "Email and retention campaigns"],
+     [("Higher conversion", "Clear product pages and a smooth checkout."),
+      ("Less manual work", "Orders, stock and updates handled automatically."),
+      ("Repeat customers", "Retention campaigns that bring buyers back.")],
+     "Retail brands and product businesses selling online, or moving from offline to online.",
+     ["ecommerce-retail"]),
+]
+
+IND = [
+    ("recruitment", "Recruitment &amp; Staffing", "hiring", "Two people in a job interview",
+     "Hire smarter. <em>Manage candidates more efficiently.</em>",
+     "Recruitment teams handle large volumes of CVs, emails and interviews. Much of that work is repetitive and slows down placements. This is our featured focus.",
+     ["CVs arrive through many channels and are entered by hand", "Shortlisting takes hours for every role", "Candidates wait days for updates",
+      "Recruiter CRMs fall out of date"],
+     ["Candidate intake automation", "CV parsing and data extraction", "Screening assistance", "Interview scheduling",
+      "Candidate communication workflows", "Recruitment CRM / ATS integrations"],
+     "", ["recruitment-automation", "ai-agents-chatbots", "business-automation"], True),
+    ("healthcare", "Healthcare &amp; Medical Practices", "health", "A doctor working on a laptop with a stethoscope",
+     "Simplify operations. <em>Improve administrative workflows.</em>",
+     "Clinics, practices and medical billing companies spend a large share of their time on administration, follow-ups and paperwork rather than patients and clients.",
+     ["Phone and email inquiries pile up", "Appointment reminders and follow-ups are manual", "Documents and forms need re-typing",
+      "Low online visibility for local and US-wide searches"],
+     ["Administrative workflow automation", "Appointment and patient communication", "Inquiry handling and lead management",
+      "Document processing", "Reporting and data workflows", "Websites, SEO and digital presence"],
+     "Solutions involving patient information are designed around applicable privacy and healthcare regulations.",
+     ["seo-aeo-geo", "business-automation", "web-development"], False),
+    ("professional-services", "Professional Services", "office", "A business team meeting around a table",
+     "Spend less time on <em>repetitive operations.</em>",
+     "Consultancies, legal, accounting and B2B service firms run on client communication, documents and knowledge. We help them work faster without losing the personal touch.",
+     ["Client onboarding takes too many emails", "Knowledge is spread across documents and inboxes", "Lead follow-up is inconsistent",
+      "Reports are prepared by hand"],
+     ["Client onboarding automation", "AI knowledge assistants", "Document workflows", "CRM automation", "Lead management",
+      "Email and communication workflows"],
+     "", ["ai-agents-chatbots", "business-automation", "seo-aeo-geo"], False),
+    ("ecommerce-retail", "E-commerce &amp; Retail", "retail", "A modern retail store interior",
+     "Build better <em>customer experiences.</em>",
+     "Retail and e-commerce brands compete on experience. We help them sell more online while automating orders, support and product content behind the scenes.",
+     ["Low conversion from store visitors", "Repetitive customer questions", "Product content takes too long to publish",
+      "Orders and inventory managed across separate tools"],
+     ["Shopify and store development", "Customer support automation", "Product content workflows", "E-commerce marketing",
+      "Inventory and order integrations", "Conversion optimisation"],
+     "", ["ecommerce", "digital-marketing", "ai-agents-chatbots"], False),
+    ("real-estate", "Real Estate", "realestate", "A modern house with a garden",
+     "Connect property businesses with <em>better digital systems.</em>",
+     "Agents and developers depend on fast responses and consistent follow-up. We help them capture, qualify and nurture leads automatically.",
+     ["Leads from portals and ads go cold", "Follow-ups depend on memory", "Listings updated manually on many sites",
+      "Weak online presence compared to competitors"],
+     ["Lead capture and qualification", "Automated follow-ups", "CRM integrations", "Website development", "Property listing workflows",
+      "Customer communication automation"],
+     "", ["business-automation", "digital-marketing", "web-development"], False),
+    ("saas-technology", "SaaS &amp; Technology", "saas", "A startup team working together on laptops",
+     "Build, launch and <em>scale smarter products.</em>",
+     "Technology companies need to ship quickly and grow efficiently. We support product development, AI integration and the go-to-market work around it.",
+     ["Limited engineering bandwidth", "Adding AI features without a dedicated team", "Product website doesn't convert",
+      "Slow, unpredictable customer acquisition"],
+     ["AI integration", "Custom software development", "Product websites", "Workflow automation", "Technical consulting",
+      "Digital acquisition strategies"],
+     "", ["web-development", "ai-agents-chatbots", "seo-aeo-geo"], False),
+]
+SVC_BY = {s[0]: s for s in SVC}
+IND_BY = {i[0]: i for i in IND}
+
+
 # ---------------------------------------------------------------- HOME
 home = page = ""
 home = head("Raabta – AI Automation & Digital Growth Agency",
@@ -211,9 +376,9 @@ home += f'''<section class="ghero" id="home">
   <div class="wrap">
     {chead("Our core pillars", "Three ways we move your business forward.")}
     <div class="pillars">
-      <article class="pillar rv"><div class="pimg"><img src="assets/photos/automate.jpg" alt="Robotic automation line" width="900" height="564" loading="lazy"></div><span class="pn">01</span><h3>Automate</h3><p class="ps">Intelligent business systems</p><p class="pb">Give your team more time to focus on what matters.</p><p>We build AI-powered agents, automated workflows and connected business systems that reduce repetitive tasks and improve operational efficiency.</p><a class="more" href="services.html#automate">Explore AI &amp; Automation →</a></article>
-      <article class="pillar rv"><div class="pimg"><img src="assets/photos/grow.jpg" alt="Analytics dashboard on a screen" width="900" height="600" loading="lazy"></div><span class="pn">02</span><h3>Grow</h3><p class="ps">Digital growth systems</p><p class="pb">Turn the right attention into real opportunities.</p><p>We combine digital marketing, lead generation, SEO, paid campaigns and conversion optimization to help businesses attract and convert customers.</p><a class="more" href="services.html#grow">Explore Digital Growth →</a></article>
-      <article class="pillar rv"><div class="pimg"><img src="assets/photos/build.jpg" alt="Developer writing code at a laptop" width="900" height="601" loading="lazy"></div><span class="pn">03</span><h3>Build</h3><p class="ps">Digital experiences &amp; technology</p><p class="pb">Build a stronger foundation for your next stage.</p><p>From high-performing websites to custom applications and distinctive brand identities, we create digital experiences that communicate value and support growth.</p><a class="more" href="services.html#build">Explore Development &amp; Branding →</a></article>
+      <article class="pillar rv"><div class="pimg"><img src="assets/photos/automate.jpg" alt="Robotic automation line" width="900" height="564" loading="lazy"></div><span class="pn">01</span><h3>Automate</h3><p class="ps">Intelligent business systems</p><p class="pb">Give your team more time to focus on what matters.</p><p>We build AI-powered agents, automated workflows and connected business systems that reduce repetitive tasks and improve operational efficiency.</p><a class="more" href="business-automation.html">Explore AI &amp; Automation →</a></article>
+      <article class="pillar rv"><div class="pimg"><img src="assets/photos/grow.jpg" alt="Analytics dashboard on a screen" width="900" height="600" loading="lazy"></div><span class="pn">02</span><h3>Grow</h3><p class="ps">Digital growth systems</p><p class="pb">Turn the right attention into real opportunities.</p><p>We combine digital marketing, lead generation, SEO, paid campaigns and conversion optimization to help businesses attract and convert customers.</p><a class="more" href="digital-marketing.html">Explore Digital Growth →</a></article>
+      <article class="pillar rv"><div class="pimg"><img src="assets/photos/build.jpg" alt="Developer writing code at a laptop" width="900" height="601" loading="lazy"></div><span class="pn">03</span><h3>Build</h3><p class="ps">Digital experiences &amp; technology</p><p class="pb">Build a stronger foundation for your next stage.</p><p>From high-performing websites to custom applications and distinctive brand identities, we create digital experiences that communicate value and support growth.</p><a class="more" href="web-development.html">Explore Development &amp; Branding →</a></article>
     </div>
   </div>
 </section>
@@ -242,7 +407,7 @@ home += f'''<section class="ghero" id="home">
       <h3 class="rech">What we automate</h3>
       <ol class="autolist">{"".join(f'<li><span>{i+1:02d}</span>{x}</li>' for i, x in enumerate(["Candidate intake", "CV parsing &amp; data extraction", "Screening assistance", "CRM updates &amp; workflows", "Interview scheduling", "Candidate communication"]))}</ol>
       <p class="autonote">Every workflow stays human-reviewed: your recruiters approve the decisions that matter.</p>
-      <div class="row"><a class="btn" href="contact.html">Discuss your recruitment workflow <span class="arr">↗</span></a><a class="btn line" href="industries.html#recruitment">See the industry page</a></div>
+      <div class="row"><a class="btn" href="contact.html">Discuss your recruitment workflow <span class="arr">↗</span></a><a class="btn line" href="recruitment-automation.html">See full details</a></div>
     </div>
     <figure class="recimg rv"><div class="ph"><img src="assets/photos/recruit.jpg" alt="A recruiter interviewing a candidate" width="900" height="600" loading="lazy"></div><figcaption><b>Human-reviewed</b>Your team approves every important step.</figcaption></figure>
   </div>
@@ -277,13 +442,6 @@ home += f'''<section class="ghero" id="home">
   </div>
 </section>
 
-<section class="band alt">
-  <div class="wrap center rv">
-    {chead("Our work", "Real challenges. Thoughtful solutions.", "Client projects for CREA in Japan, MedPhoenix RCM and CareAxis in the USA, and Arbotrix in Pakistan, across AI, development, SEO and growth.")}
-    <a class="btn" href="work.html">Explore our work <span class="arr">↗</span></a>
-  </div>
-</section>
-
 <section class="band cities">
   <div class="wrap">
     {chead("Global reach", "Different markets. One connected approach.", "We collaborate remotely with ambitious businesses across the United States, United Kingdom, United Arab Emirates, Europe and Japan.")}
@@ -306,7 +464,6 @@ home += f'''<section class="band founders2">
         <span class="qm" aria-hidden="true">“</span>
         <blockquote>Marketing brings the right people to your door. Automation makes sure none of them are left waiting. When the two work together, growth stops being luck and becomes a system you can rely on.</blockquote>
         <p class="fname">Kashaf Noor</p><p class="frole">Co-Founder · Marketing, Automation &amp; Growth</p>
-        <a class="more" href="team.html">Meet the team →</a>
       </div>
     </div>
     <div class="fq flip rv">
@@ -315,7 +472,6 @@ home += f'''<section class="band founders2">
         <span class="qm" aria-hidden="true">“</span>
         <blockquote>A brand is the feeling people carry after they meet you. We shape that identity with care, then produce content that tells the same clear story everywhere your audience looks.</blockquote>
         <p class="fname">Minahil Noor</p><p class="frole">Co-Founder · Branding, Identity &amp; Production</p>
-        <a class="more" href="team.html">Meet the team →</a>
       </div>
     </div>
   </div>
@@ -404,54 +560,52 @@ p += footer()
 pages["about.html"] = p
 
 # ---------------------------------------------------------------- SERVICES
-DIVS = [
-    ("automate", "01", "AI &amp; Intelligent Automation", "Make your business more intelligent.",
-     "Let intelligent systems handle the repetitive work.",
-     "We design and implement AI-powered solutions that help businesses reduce manual processes, improve response times and operate more efficiently.",
-     ["AI agents and assistants", "Customer service automation", "Lead qualification and routing", "CRM automation and integrations",
-      "Document processing", "Custom AI applications", "Business process automation", "AI consulting and implementation"],
-     "Automate your business"),
-    ("grow", "02", "Digital Growth &amp; Marketing", "Turn visibility into measurable growth.",
-     "Turn attention into business opportunities.",
-     "We help businesses attract the right audience, strengthen their online presence and build consistent customer acquisition systems.",
-     ["B2B lead generation", "SEO and content marketing", "Google and Meta advertising", "Social media management",
-      "Email marketing and outreach", "Conversion rate optimization", "E-commerce growth"],
-     "Grow your audience"),
-    ("build", "03", "Development, Branding &amp; Digital Experiences", "Build digital experiences that create trust.",
-     "Digital experiences that move people to act.",
-     "Your website should do more than look good. It should communicate your value, build trust and support your business objectives, backed by a brand people remember.",
-     ["Business websites and landing pages", "Custom software development", "Web applications and integrations",
-      "Shopify and e-commerce development", "UI/UX design", "Brand strategy and identity", "Graphic and creative design"],
-     "Build your digital presence"),
-]
-p = head("AI Automation, Marketing & Development Services",
-         "Explore AI agents, workflow automation, digital marketing, web development and branding.")
-p += header("services.html")
-p += page_hero("Services", "Solutions that connect <em>every part</em> of your business.", [
-    "From customer acquisition to internal operations, we help businesses connect their strategy, people and technology through practical digital solutions.",
-    "Our work is organised into three connected divisions: Automate, Grow and Build."],
-    '<div class="chips jump"><a href="#automate">01 Automate</a><a href="#grow">02 Grow</a><a href="#build">03 Build</a><a href="#managed">Managed services</a></div>')
-for i, (aid, n, t, pos, hl, desc, lst, cta) in enumerate(DIVS):
-    p += f'''<section class="band{' alt' if i % 2 == 0 else ''}" id="{aid}">
-  <div class="wrap div">
-    <div class="rv">
-      <span class="dn">{n}</span>
-      <div class="label">{t}</div>
-      <h2>{hl}</h2>
-      <p class="pos">{pos}</p>
-      <p class="lead">{desc}</p>
-      <a class="btn" href="contact.html">{cta} <span class="arr">↗</span></a>
+
+
+def svc_card(s):
+    slug, nm, _, img, alt = s[:5]
+    return (f'<a class="icard rv" href="{slug}.html"><div class="icimg"><img src="assets/photos/{img}.jpg" alt="{alt}" loading="lazy"></div>'
+            f'<div class="icb"><h3>{nm}</h3><p>{s[5].replace("<em>", "").replace("</em>", "")}</p><span class="more">Learn more →</span></div></a>')
+
+
+def ind_card(i):
+    slug, nm, img, alt, hl, intro = i[:6]
+    return (f'<a class="icard rv" href="industry-{slug}.html"><div class="icimg"><img src="assets/photos/{img}.jpg" alt="{alt}" loading="lazy">'
+            f'{"<span class=badge2>Featured focus</span>" if i[-1] else ""}</div>'
+            f'<div class="icb"><h3>{nm}</h3><p>{hl.replace("<em>", "").replace("</em>", "")}</p><span class="more">Explore →</span></div></a>')
+
+
+def detail_hero(label, title, img, alt, intro, crumb):
+    paras = "".join(f"<p>{x}</p>" for x in intro)
+    return f'''<section class="dhero">
+  <div class="wrap dgrid">
+    <div>
+      <p class="crumb"><a href="index.html">Home</a> / <a href="{crumb[0]}">{crumb[1]}</a></p>
+      <div class="label">{label}</div>
+      <h1 class="ph1">{title}</h1>
+      <div class="plead">{paras}</div>
+      <div class="row"><a class="btn" href="contact.html">Book a discovery call <span class="arr">↗</span></a></div>
     </div>
-    <div class="fcard rv"><h3>What we offer</h3>{items([x for x in lst], "list")}</div>
+    <figure class="dimg"><img src="assets/photos/{img}.jpg" alt="{alt}" width="1400" height="933"></figure>
   </div>
 </section>
 '''
+
+
+# services overview
+p = head("AI Automation, Marketing & Development Services | Raabta",
+         "AI agents and chatbots, business automation, recruitment automation, SEO, digital marketing, branding, web and SaaS development, and e-commerce.")
+p += header("services.html")
+p += page_hero("Services", "Solutions that connect <em>every part</em> of your business.", [
+    "From customer acquisition to internal operations, we help businesses connect their strategy, people and technology through practical digital solutions.",
+    "Choose a service to see exactly what's included."])
+p += f'<section class="band alt"><div class="wrap"><div class="icards">{"".join(svc_card(s) for s in SVC)}</div></div></section>\n'
 p += f'''<section class="band" id="managed">
   <div class="wrap feature">
-    <div class="rv"><div class="label">Managed services · across all three divisions</div><h2>Your technology partner beyond launch.</h2>
-      <p class="lead">Technology needs continuous improvement. We manage, monitor and optimize your automations, campaigns, websites and business systems so they keep delivering value every month.</p>
+    <div class="rv"><div class="label">Managed services · across every service</div><h2>Your technology partner beyond launch.</h2>
+      <p class="lead">Technology needs continuous improvement. We manage, monitor and optimise your automations, campaigns, websites and business systems so they keep delivering value every month.</p>
       <a class="btn" href="contact.html">Discuss a managed solution <span class="arr">↗</span></a></div>
-    <div class="fcard rv"><h3>Ongoing support includes</h3>{items(["AI system monitoring", "Workflow maintenance", "Technical support", "Campaign management", "Performance reporting", "Continuous optimization"])}</div>
+    <div class="fcard rv"><h3>Ongoing support includes</h3>{items(["AI system monitoring", "Workflow maintenance", "Technical support", "Campaign management", "Performance reporting", "Continuous optimisation"])}</div>
   </div>
 </section>
 '''
@@ -460,270 +614,121 @@ p += cta_band("Not sure where to start?", "Tell us about your business and we'll
 p += footer()
 pages["services.html"] = p
 
+STEPS = [("Discover", "We learn how your business works today and what you want to achieve."),
+         ("Plan", "We agree the scope, deliverables and timeline in a clear proposal."),
+         ("Build", "We design, build and test, with regular check-ins along the way."),
+         ("Launch &amp; improve", "We launch, measure results and keep improving.")]
+
+for s in SVC:
+    slug, nm, full, img, alt, hl, intro, incl, ben, who, rel = s
+    plain = full.replace("&amp;", "&")
+    p = head(f"{plain} | Raabta", f"{plain} by Raabta: " + intro[0].replace("<em>", "").replace("</em>", "")[:120])
+    p += header("services.html")
+    p += detail_hero(full, hl, img, alt, intro, ("services.html", "Services"))
+    p += f'''<section class="band alt">
+  <div class="wrap split">
+    <div class="rv"><div class="label">What's included</div><h2>Everything you need, <em>nothing you don't.</em></h2>
+      <p class="lead">Every engagement is scoped to your goals. These are the building blocks we combine for you.</p></div>
+    <ol class="autolist rv">{"".join(f'<li><span>{i+1:02d}</span>{x}</li>' for i, x in enumerate(incl))}</ol>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    {chead("The value", "What it changes for your business.")}
+    <div class="grid3">{"".join(f'<div class="card rv"><span class="cn">0{i+1}</span><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(ben))}</div>
+    <p class="whofor rv"><b>Who it's for:</b> {who}</p>
+  </div>
+</section>
+<section class="band blk">
+  <div class="wrap">
+    {chead("How it works", "From first call to <em>real results.</em>")}
+    <div class="grid4">{"".join(f'<div class="card rv"><span class="cn">0{i+1}</span><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(STEPS))}</div>
+  </div>
+</section>
+<section class="band alt">
+  <div class="wrap">
+    {chead("Industries", "Where this works best.")}
+    <div class="icards three">{"".join(ind_card(IND_BY[r]) for r in rel)}</div>
+  </div>
+</section>
+'''
+    p += cta_band(f"Let's talk about {nm.lower() if not nm.startswith(('AI', 'SEO')) else nm}.",
+                  "Book a free discovery call. We'll understand your goals and send a custom proposal, with no fixed packages and no pressure.",
+                  ("contact.html", "Book a discovery call"), ("services.html", "All services"))
+    p += footer()
+    pages[f"{slug}.html"] = p
+
 # ---------------------------------------------------------------- INDUSTRIES
-IND = [
-    ("recruitment", "Recruitment &amp; staffing", "Hire smarter. Manage candidates more efficiently.",
-     ["CV and document processing", "Candidate intake automation", "Recruitment workflow automation", "Interview scheduling",
-      "Candidate communication systems", "Recruitment CRM integrations"], "", True),
-    ("healthcare", "Healthcare &amp; medical practices", "Simplify operations. Improve administrative workflows.",
-     ["Administrative workflow automation", "Appointment communication", "Patient inquiry management", "Document processing",
-      "Reporting and data workflows", "Website and digital presence"],
-     "Solutions involving patient information are designed around applicable privacy and healthcare regulations.", False),
-    ("professional", "Professional services", "Spend less time on repetitive operations.",
-     ["Client onboarding automation", "AI-powered knowledge assistants", "Document workflows", "CRM automation", "Lead management",
-      "Email and communication workflows"], "", False),
-    ("ecommerce", "E-commerce &amp; retail", "Build better customer experiences.",
-     ["Shopify development", "Customer support automation", "Product content workflows", "E-commerce marketing",
-      "Inventory and order workflow integrations", "Conversion optimization"], "", False),
-    ("realestate", "Real estate", "Connect property businesses with better digital systems.",
-     ["Lead capture and qualification", "Automated follow-ups", "CRM integrations", "Website development", "Property listing workflows",
-      "Customer communication automation"], "", False),
-    ("saas", "SaaS &amp; technology", "Build, launch and scale smarter products.",
-     ["AI integration", "Custom software development", "Product websites", "Workflow automation", "Technical consulting",
-      "Digital acquisition strategies"], "", False),
-]
-p = head("AI Solutions for Different Industries | Raabta",
-         "Discover intelligent automation and digital growth solutions for modern businesses.")
+p = head("Industries We Serve | Raabta",
+         "AI automation and digital growth for recruitment, healthcare, professional services, e-commerce, real estate and SaaS.")
 p += header("industries.html")
 p += page_hero("Industries we serve", "Intelligent solutions for businesses that want to <em>move forward.</em>", [
-    "Every industry has different challenges. We help businesses identify opportunities where AI, automation and digital technology can make a meaningful difference."])
-p += '<section class="band alt"><div class="wrap inds">'
-for aid, t, tag, lst, note, feat in IND:
-    p += f'''<article class="ind rv{' feat' if feat else ''}" id="{aid}">
-  {'<span class="badge2">Featured focus</span>' if feat else ''}
-  <h3>{t}</h3><p class="itag">{tag}</p>{items(lst)}
-  {f'<p class="inote">{note}</p>' if note else ''}
-</article>'''
-p += '</div></section>\n'
+    "Every industry has different challenges. We help businesses identify where AI, automation and digital technology can make a meaningful difference.",
+    "Choose your industry to see the problems we solve and how."])
+p += f'<section class="band alt"><div class="wrap"><div class="icards">{"".join(ind_card(i) for i in IND)}</div></div></section>\n'
 p += cta_band("Your industry has unique opportunities. Let's identify yours.", "Share how your business runs today and we'll show you where automation and digital growth can help first.",
               ("contact.html", "Discuss your business"))
 p += footer()
 pages["industries.html"] = p
 
-# ---------------------------------------------------------------- WORK
-CLIENTS = [
-    ("crea", "ai web", "CREA Inc.", "AI & manufacturing DX · Nagoya, Japan", "https://tech-crea.com/",
-     ["Website development", "SEO / AEO / GEO", "AI & software development"],
-     "Technical SEO clean-up (crawl errors, canonicals, broken links, backlink disavow), on-page and structured-data work for CREA's AI product pages, and a shift toward non-branded B2B keywords. We also build software with the team, including the admin dashboard for their AI phone service and work on their Knowledge AI platform."),
-    ("medphoenix", "web mkt", "MedPhoenix RCM", "Medical billing & RCM · USA", "https://medphoenixrcm.com/",
-     ["Website development", "SEO / AEO / GEO", "Marketing & lead generation"],
-     "Rebuilt the website from WordPress into a fast, clean static site with the same design, then grew organic reach with state-by-state landing pages for US practices, AI-search optimization, organic LinkedIn content and an outbound email pipeline."),
-    ("careaxis", "web mkt", "CareAxis", "Medical billing, coding & credentialing · USA", "https://careaxisus.com/",
-     ["Website development", "SEO / AEO / GEO"],
-     "Rebuilt the site as a modern static website with automated deployment, and run an ongoing SEO, AEO and GEO programme focused on turning search visibility into qualified leads."),
-    ("arbotrix", "mkt", "Arbotrix", "Autonomous robotics · Islamabad, Pakistan", "https://www.arbotrix.com/",
-     ["SEO / AEO / GEO", "Site management"],
-     "SEO audit and ongoing search optimization for a robotics company selling service, inspection and agricultural robots across Pakistan, the GCC and Southeast Asia, so buyers find the right product pages from Google and AI search."),
-]
-
-WORK = [
-    ("ai", "AI &amp; Intelligent Automation", "Recruitment intake automation", "Concept demo",
-     "A demonstration workflow that reads incoming CVs, extracts candidate details, updates a recruitment CRM and drafts a reply for a recruiter to approve.",
-     "CV parsing · LLM extraction · CRM integration · Human review"),
-    ("web", "Software &amp; Web Development", "Raabta website & globe experience", "Internal project",
-     "Our own website: a fast static build with an animated globe that shows Raabta connecting Pakistan with clients in the USA, UK, UAE, Europe and Japan.",
-     "HTML · CSS · Canvas animation · Static hosting"),
-    ("ai", "AI &amp; Intelligent Automation", "AI website assistant", "Internal demo",
-     "A website assistant that answers questions from a company's own documents and hands qualified leads to the team.",
-     "RAG · Vector search · Lead capture"),
-]
-p = head("Our Work – AI & Digital Projects | Raabta",
-         "Explore our selected AI, automation, development and digital growth projects.")
-p += header("work.html")
-p += page_hero("Our work", "Turning ideas into <em>intelligent solutions.</em>", [
-    "We combine technology, creativity and business strategy to build solutions that address real-world challenges.",
-    "Here is the work we do for clients in Japan, the USA and Pakistan, followed by internal demos and concepts, clearly labelled."])
-cats = [("all", "All"), ("ai", "AI & Intelligent Automation"), ("web", "Software & Web Development"), ("mkt", "Digital Marketing"),
-        ("brand", "Branding & Creative"), ("ecom", "E-commerce")]
-p += '<section class="band alt"><div class="wrap">'
-on = ' class="on"'
-p += '<div class="filters" role="group" aria-label="Filter projects">' + "".join(
-    f'<button type="button" data-f="{k}"{on if k == "all" else ""}>{e(v)}</button>' for k, v in cats) + '</div>'
-p += '<div class="works2">'
-for logo, cats_, name, meta, url, svcs, desc in CLIENTS:
-    chips = "".join(f"<span>{e(x)}</span>" for x in svcs)
-    p += f'''<article class="cs client rv" data-c="{cats_}">
-  <div class="cslogo"><img src="assets/partners/{logo}.png" alt="{e(name)} logo" loading="lazy"><span class="kind">Client project</span></div>
-  <div class="csb"><small>{e(meta)}</small><h3>{e(name)}</h3><div class="svchips">{chips}</div><p>{e(desc)}</p><a class="more" href="{url}" target="_blank" rel="noopener">Visit {e(name)} ↗</a></div>
-</article>'''
-p += '<p class="demohead">Internal demos and concepts</p>'
-for k, cat, title, kind, d, tech in WORK:
-    art = ('<rect width="400" height="240" fill="#141316"/><g stroke="#e8456f" stroke-opacity=".5"><path d="M60 180L140 110L230 150L330 60"/></g>'
-           '<circle cx="60" cy="180" r="6" fill="#f5f1f0"/><circle cx="140" cy="110" r="8" fill="#65001f" stroke="#e8456f" stroke-width="2"/>'
-           '<circle cx="230" cy="150" r="6" fill="#f5f1f0"/><circle cx="330" cy="60" r="10" fill="#e8456f"/>') if k == "ai" else \
-          ('<rect width="400" height="240" fill="#141316"/><circle cx="200" cy="300" r="190" fill="#1d0a0e" stroke="#e8456f" stroke-width="2"/>'
-           '<path d="M120 170Q200 60 290 150" fill="none" stroke="#f08aa4" stroke-width="3"/><circle cx="120" cy="170" r="6" fill="#e8456f"/><circle cx="290" cy="150" r="6" fill="#fff"/>')
-    p += f'''<article class="cs rv" data-c="{k}">
-  <div class="csart"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{art}</svg><span class="kind">{kind}</span></div>
-  <div class="csb"><small>{cat}</small><h3>{e(title)}</h3><p>{d}</p><p class="tech">{tech}</p></div>
-</article>'''
-p += ''
-p += '</div><p class="none" hidden>No projects in this category yet.</p></div></section>'
-p += f'''<section class="band">
-  <div class="wrap split">
-    <div class="rv"><div class="label">How we present our work</div><h2>Not just what it looks like. Why it was built.</h2>
-      <p class="lead">The best portfolio explains why something was built, how it works and what value it creates.</p></div>
-    <div class="rv"><ol class="csfmt">
-      <li><b>Project overview</b>What was the project and who was it built for?</li>
-      <li><b>The challenge</b>What business or technical problem needed to be addressed?</li>
-      <li><b>Our solution</b>What did Raabta design, develop or implement?</li>
-      <li><b>Technology &amp; execution</b>What tools, technologies and processes were involved?</li>
-      <li><b>Results</b>What measurable improvements were achieved? Verified results only.</li>
-    </ol></div>
-  </div>
-</section>
-'''
-p += cta_band("Have a project in mind?", "Let's create something meaningful together.", ("contact.html", "Start your project"))
-p += footer()
-pages["work.html"] = p
-
-# ---------------------------------------------------------------- PRICING
-PLANS = [
-    ("Project-based engagement", "For businesses with a defined project.",
-     "Ideal for websites, branding, AI implementations, software development and specific automation workflows.",
-     ["Project discovery", "Defined scope and deliverables", "Development and implementation", "Testing and handover", "Agreed post-launch support"],
-     "One-time project fee", False),
-    ("Monthly growth partnership", "For businesses that need consistent execution.",
-     "Ideal for digital marketing, SEO, content, lead generation and ongoing optimization.",
-     ["Monthly strategy", "Agreed marketing deliverables", "Campaign management", "Performance tracking", "Regular reporting"],
-     "Monthly retainer", False),
-    ("AI &amp; automation partnership", "For businesses adopting intelligent operations.",
-     "Ideal for organizations looking to automate workflows and integrate AI into their operations.",
-     ["Process assessment", "Automation roadmap", "AI and workflow implementation", "Third-party integrations", "Testing and optimization",
-      "Optional ongoing monitoring and maintenance"],
-     "Implementation fee + monthly management", True),
-    ("Dedicated development partnership", "For businesses requiring continuous technical execution.",
-     "Ideal for custom software, web applications, AI development and ongoing engineering requirements.",
-     ["Technical planning", "Dedicated project execution", "Development and integrations", "Testing and quality assurance", "Continuous improvement"],
-     "Monthly or milestone-based", False),
-]
-p = head("AI Agency Pricing & Custom Solutions | Raabta",
-         "Explore flexible project-based, monthly and managed AI service engagements.")
-p += header("pricing.html")
-p += page_hero("Pricing &amp; engagement", "The right investment for <em>the right solution.</em>", [
-    "Every business is different. We build flexible engagement models based on your goals, technical requirements and expected outcomes."])
-p += '<section class="band alt"><div class="wrap"><div class="plans2">'
-for t, who, ideal, lst, eng, hot in PLANS:
-    p += f'''<div class="pl rv{' hot' if hot else ''}">{'<span class="tag">Most requested</span>' if hot else ''}
-  <h4>{t}</h4><p class="who">{who}</p><p>{ideal}</p>
-  {items(lst, "")}
-  <p class="eng"><span>Engagement</span>{eng}</p>
-  <a class="btn" href="contact.html">Request a proposal <span class="arr">↗</span></a></div>'''
-p += '</div></div></section>'
-p += f'''<section class="band">
-  <div class="wrap split">
-    <div class="rv"><div class="label">How we determine pricing</div><h2>No unnecessary packages. No hidden surprises.</h2></div>
-    <div class="rv"><p class="lead">Your proposal will depend on:</p>{items(["Project complexity", "Required integrations", "Delivery timeline", "Number of workflows or deliverables", "Ongoing maintenance requirements"])}</div>
-  </div>
-</section>
-'''
-p += cta_band("Tell us what you want to build.", "We'll recommend the right engagement model and send a clear proposal.",
-              ("contact.html", "Request a custom proposal"))
-p += footer()
-pages["pricing.html"] = p
-
-# ---------------------------------------------------------------- TEAM
-p = head("Meet the Founders of Raabta",
-         "Meet the people behind Raabta and discover our approach to business and technology.")
-p += header("team.html")
-p += page_hero("Meet the founders", "Two perspectives. <em>One shared vision.</em>", [
-    "Raabta was founded by two individuals who share a passion for building meaningful connections between business, creativity and technology.",
-    "We believe great solutions emerge when complementary expertise comes together."])
-person = ('<svg viewBox="0 0 300 315" aria-hidden="true"><circle cx="230" cy="70" r="80" fill="#e8456f" opacity=".12"/>'
-          '<circle cx="150" cy="125" r="58" fill="{c}"/><path d="M45 315c0-72 47-122 105-122s105 50 105 122z" fill="{c}"/></svg>')
-p += f'''<section class="band alt">
-  <div class="wrap founders">
-    <article class="fd rv">
-      <div class="fph"><img src="assets/kashaf-noor.jpg" alt="Kashaf Noor, Co-Founder of Raabta" width="600" height="600" loading="lazy"><span>Co-Founder</span></div>
-      <div class="fdb"><h3>Kashaf Noor</h3><p class="fspec">Co-Founder · Business Strategy, AI &amp; Technology</p>
-        <p>Kashaf brings experience across AI, robotics, intelligent systems, digital growth and business operations.</p>
-        <p>Her focus is on business strategy, technology-led opportunities, partnerships and building solutions that connect innovation with real business needs.</p>
-        <div class="focus"><b>Focus areas</b><div class="chips"><span>Business Strategy</span><span>AI &amp; Automation</span><span>Partnerships</span><span>Growth</span></div></div>
-        <a class="more" href="https://www.linkedin.com/in/kashaf-noor-/">LinkedIn →</a></div>
-    </article>
-    <article class="fd rv">
-      <div class="fph"><img src="assets/minahil-noor.jpg" alt="Minahil Noor, Co-Founder of Raabta" width="600" height="759" loading="lazy"><span>Co-Founder</span></div>
-      <div class="fdb"><h3>Minahil Noor</h3><p class="fspec">Co-Founder · Brand &amp; Growth</p>
-        <p>Minahil brings experience in social media management and content strategy, helping brands communicate clearly, build meaningful audience connections, and strengthen their digital presence.</p>
-        <div class="focus"><b>Focus areas</b><div class="chips"><span>Social Media Strategy</span><span>Content Strategy</span><span>Brand Communication</span><span>Digital Growth</span></div></div>
-        <a class="more" href="https://www.linkedin.com/in/minahilnoorr/">LinkedIn →</a></div>
-    </article>
-  </div>
-</section>
-<section class="band">
-  <div class="wrap split">
-    <div class="rv"><div class="label">Our shared approach</div><h2>Different strengths. Equal ownership. One direction.</h2></div>
-    <div class="rv prose"><p>We operate as equal co-founders, bringing complementary strengths to one shared vision.</p>
-      <p>Our work is guided by collaboration, accountability and a commitment to delivering meaningful value to our clients.</p>
-      <p class="lead" style="margin-top:20px">Together we bring expertise across:</p>
-      <div class="chips"><span>AI &amp; automation</span><span>Software &amp; web development</span><span>Digital marketing</span><span>Branding &amp; design</span><span>Business development</span></div></div>
-  </div>
-</section>
-'''
-p += cta_band("Let's connect and explore what we can build together.", "Start with a short discovery call. No pressure, just a conversation about your goals.",
-              ("contact.html", "Start a conversation"))
-p += footer()
-pages["team.html"] = p
-
-# ---------------------------------------------------------------- INSIGHTS
-p = head("AI, Automation & Business Growth Insights | Raabta",
-         "Practical insights on AI, automation, digital marketing and business transformation.")
-p += header("insights.html")
-p += page_hero("Raabta insights", "Think smarter. Build better. <em>Grow further.</em>", [
-    "Practical ideas and perspectives on artificial intelligence, business automation, digital transformation and sustainable growth.",
-    "We explore how emerging technologies can solve everyday business challenges and create new opportunities."])
-p += f'''<section class="band alt">
-  <div class="wrap">
-    {section_head("Content categories", "What we write about.")}
-    <div class="grid5">
-      {"".join(f'<div class="card rv"><h3>{t}</h3><p>{d}</p></div>' for t, d in [
-        ("AI &amp; Automation", "Practical applications of AI, intelligent agents and business automation."),
-        ("Business Growth", "Lead generation, customer acquisition, operations and digital strategy."),
-        ("Technology &amp; Development", "Software engineering, integrations, web development and emerging technologies."),
-        ("Digital Marketing", "SEO, paid advertising, content strategy and conversion optimization."),
-        ("Branding &amp; Creative", "Brand positioning, identity, communication and digital experiences.")])}
-    </div>
+for i in IND:
+    slug, nm, img, alt, hl, intro, pains, sols, note, rel, feat = i
+    plain = nm.replace("&amp;", "&")
+    p = head(f"AI & Digital Solutions for {plain} | Raabta", f"{plain}: " + intro[:140])
+    p += header("industries.html")
+    p += detail_hero(("Featured focus · " if feat else "Industry · ") + nm, hl, img, alt, [intro], ("industries.html", "Industries"))
+    p += f'''<section class="band alt">
+  <div class="wrap pains">
+    <div class="rv"><div class="label">Common challenges</div><h2>Sound familiar?</h2>
+      <ul class="xlist">{"".join(f"<li>{x}</li>" for x in pains)}</ul></div>
+    <div class="rv"><div class="label">How we help</div><h2>What we build for you.</h2>
+      <ol class="autolist one">{"".join(f'<li><span>{k+1:02d}</span>{x}</li>' for k, x in enumerate(sols))}</ol>
+      {f'<p class="autonote">{note}</p>' if note else ''}</div>
   </div>
 </section>
 <section class="band">
   <div class="wrap">
-    {section_head("Coming soon", "Our first articles.")}
-    <div class="posts">
-      {"".join(f'<article class="po rv"><span class="tg">{c}</span><h3>{t}</h3><span class="soon">Coming soon</span></article>' for c, t in [
-        ("AI & Automation", "The hidden cost of manual business processes: what growing companies should know"),
-        ("AI & Automation", "AI agents for business: practical applications beyond the hype"),
-        ("Business Growth", "How to build an automated lead generation system"),
-        ("Technology", "Why your business needs more than just a website"),
-        ("Digital Marketing", "From digital marketing to intelligent growth: what's changing?")])}
-    </div>
-  </div>
-</section>
-<section class="band bur ctab">
-  <div class="wrap rv">
-    <h2 class="ctat">Stay connected.</h2>
-    <p>Get practical insights, technology updates and ideas that help your business grow smarter.</p>
-    <div class="nl big"><input type="email" placeholder="Your email" aria-label="Email for Raabta Insights"><button type="button">Subscribe to Raabta Insights</button></div><p class="nlm" role="status"></p>
+    {chead("Related services", "The services behind it.")}
+    <div class="icards three">{"".join(svc_card(SVC_BY[r]) for r in rel)}</div>
   </div>
 </section>
 '''
-p += footer()
-pages["insights.html"] = p
+    p += cta_band(f"Let's find your first quick win.", "Tell us how your team works today. We'll suggest where automation and digital growth can help first.",
+                  ("contact.html", "Discuss your business"), ("industries.html", "All industries"))
+    p += footer()
+    pages[f"industry-{slug}.html"] = p
+
 
 # ---------------------------------------------------------------- CONTACT
 def opts(lst, ph):
     return f'<option value="">{ph}</option>' + "".join(f"<option>{e(x)}</option>" for x in lst)
 
 
-SERVICES = ["AI & Automation", "Digital Marketing & Lead Generation", "Web Development", "Branding & Creative", "E-commerce",
-            "Custom Software Development", "Ongoing Managed Services"]
+SERVICES = [s[1].replace("&amp;", "&") for s in SVC] + ["Ongoing managed services"]
 p = head("Contact Raabta – Start Your Project",
          "Connect with Raabta to discuss AI automation, marketing, development and digital growth.")
 p += header("contact.html")
-p += page_hero("Contact Raabta", "Every great connection <em>starts somewhere.</em>", [
+p += page_hero("Contact us", "Every great connection <em>starts somewhere.</em>", [
     "Have an idea, a business challenge or a project that needs the right technology? Let's talk.",
-    "Whether you want to implement AI, automate business processes, generate more leads or build a stronger digital presence, we would love to understand your goals."])
+    "Write to us directly or send the form, and we'll reply within one business day."])
 p += f'''<section class="band alt">
-  <div class="wrap contact2">
+  <div class="wrap contact3">
+    <aside class="ccard rv">
+      <div class="cctop"><img src="assets/raabta-r-burgundy.png" alt="" width="305" height="223"><div><b>RAABTA</b><span>Connect. Automate. <i>Grow.</i></span></div></div>
+      <ul class="ccl">
+        <li><span class="cci" aria-hidden="true">✉</span><div><small>Email</small><a href="mailto:{EMAIL}" data-email>{EMAIL}</a></div><button type="button" class="copy" data-copy="{EMAIL}">Copy</button></li>
+        <li><span class="cci" aria-hidden="true">⌖</span><div><small>Headquarters</small>Islamabad, Pakistan</div></li>
+        <li><span class="cci" aria-hidden="true">◎</span><div><small>Working with</small>USA, UK, UAE, Europe &amp; Japan</div></li>
+        <li><span class="cci" aria-hidden="true">◷</span><div><small>Response time</small>Within one business day · calls in your time zone</div></li>
+      </ul>
+      <div class="ccbtns"><a class="btn" href="mailto:{EMAIL}">Email us <span class="arr">↗</span></a><a class="btn line" href="{LINKEDIN}">LinkedIn</a><a class="btn line" href="{INSTAGRAM}">Instagram</a></div>
+      <div class="ccnext"><div class="label">What happens next?</div>
+        <ol class="next">
+          <li><b>01 — We review</b>We read your message and understand your needs.</li>
+          <li><b>02 — We connect</b>We arrange a free discovery call.</li>
+          <li><b>03 — We propose</b>You receive a clear scope and custom proposal.</li>
+        </ol></div>
+    </aside>
     <form id="inquiry" novalidate>
       <h3>Tell us about your project</h3>
       <div class="r2">
@@ -731,39 +736,21 @@ p += f'''<section class="band alt">
         <label>Work email *<input name="email" type="email" required autocomplete="email"></label>
         <label>Company name<input name="company" autocomplete="organization"></label>
         <label>Company website<input name="website" type="url" placeholder="https://"></label>
-        <label>Country<select name="country">{opts(["United States", "United Kingdom", "United Arab Emirates", "Europe", "Pakistan", "Other"], "Select country")}</select></label>
-        <label>Industry<select name="industry">{opts(["Recruitment & staffing", "Healthcare & medical practices", "Professional services", "E-commerce & retail", "Real estate", "SaaS & technology", "Other"], "Select industry")}</select></label>
+        <label>Country<select name="country">{opts(["United States", "United Kingdom", "United Arab Emirates", "Europe", "Japan", "Pakistan", "Other"], "Select country")}</select></label>
+        <label>Industry<select name="industry">{opts([i[1].replace("&amp;", "&") for i in IND] + ["Other"], "Select industry")}</select></label>
       </div>
       <fieldset><legend>Services required</legend><div class="checks">{"".join(f'<label><input type="checkbox" name="services" value="{e(x)}"><span>{e(x)}</span></label>' for x in SERVICES)}</div></fieldset>
-      <div class="r2">
-        <label>Estimated budget<select name="budget">{opts(["Under $1,500", "$1,500 – $3,000", "$3,000 – $7,500", "$7,500+", "Not sure yet"], "Select budget")}</select></label>
-        <label>Project timeline<select name="timeline">{opts(["As soon as possible", "Within 1 month", "1 – 3 months", "Just exploring"], "Select timeline")}</select></label>
-      </div>
+      <label>Project timeline<select name="timeline">{opts(["As soon as possible", "Within 1 month", "1 – 3 months", "Just exploring"], "Select timeline")}</select></label>
       <label>Tell us about your business or project *<textarea name="msg" required></textarea></label>
       <button class="btn" type="submit">Send my inquiry <span class="arr">↗</span></button>
       <div class="ok" id="ok" role="status"></div>
     </form>
-    <aside class="side2">
-      <div class="label">What happens next?</div>
-      <ol class="next">
-        <li><b>01 — We review</b>We review your requirements and understand your business needs.</li>
-        <li><b>02 — We connect</b>We arrange a discovery conversation to discuss your goals.</li>
-        <li><b>03 — We propose</b>We share a suitable approach, scope and commercial proposal.</li>
-      </ol>
-      <div class="label" style="margin-top:34px">Connect with us</div>
-      <ul class="info2">
-        <li><b>Email</b><span data-email>{EMAIL}</span></li>
-        <li><b>Location</b>Islamabad, Pakistan</li>
-        <li><b>Working with</b>USA, UK, UAE, Europe and Japan</li>
-        <li><b>Social</b><a href="{LINKEDIN}">LinkedIn</a> · <a href="{INSTAGRAM}">Instagram</a></li>
-      </ul>
-      <div class="fcard"><h3>Not sure what you need yet?</h3><p>That's perfectly fine. Start with a conversation, and we'll help you identify the right direction.</p></div>
-    </aside>
   </div>
 </section>
 '''
 p += footer()
 pages["contact.html"] = p
+
 
 if __name__ == "__main__":
     import pathlib

@@ -10,10 +10,8 @@ AI-first digital agency site. Plain HTML, CSS and JavaScript, no framework.
 | About | `about.html` | Story, mission, vision, values |
 | Services | `services.html` | Automate / Grow / Build + managed services |
 | Industries | `industries.html` | Recruitment (featured), healthcare, professional services, e-commerce, real estate, SaaS |
-| Work | `work.html` | Labelled demos + case study format |
-| Pricing | `pricing.html` | Engagement models, custom proposals (no fixed prices) |
-| Team | `team.html` | Founders |
-| Insights | `insights.html` | Blog categories, first articles, newsletter |
+| Service pages | `ai-agents-chatbots.html`, `business-automation.html`, `recruitment-automation.html`, `seo-aeo-geo.html`, `digital-marketing.html`, `branding.html`, `web-development.html`, `ecommerce.html` | One page per service (data in `SVC`) |
+| Industry pages | `industry-*.html` (6) | One page per industry (data in `IND`) |
 | Contact | `contact.html` | Project inquiry form |
 
 `landing.html` is an extra animated slide-style landing page (not linked from the menu).
@@ -54,3 +52,5 @@ Open http://localhost:8000
 ## Photos
 
 Homepage photos in `assets/photos/` are from Unsplash (free to use under the Unsplash License, no attribution required).
+
+To change the contact email everywhere, edit `EMAIL` at the top of `build.py` and run `python3 build.py`.

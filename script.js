@@ -12,14 +12,23 @@
   const m = document.getElementById('menu'), l = document.getElementById('links');
   if (m && l) {
     m.addEventListener('click', () => { const o = l.classList.toggle('open'); m.setAttribute('aria-expanded', o); });
-    l.addEventListener('click', e => { if (e.target.tagName === 'A') { l.classList.remove('open'); m.setAttribute('aria-expanded', 'false'); } });
+    l.addEventListener('click', e => {
+      const t = e.target.closest('.ddt');
+      if (t && matchMedia('(max-width:1100px)').matches) { e.preventDefault(); t.parentElement.classList.toggle('open'); return; }
+      if (e.target.closest('a')) { l.classList.remove('open'); m.setAttribute('aria-expanded', 'false'); }
+    });
     addEventListener('keydown', e => { if (e.key === 'Escape') { l.classList.remove('open'); m.setAttribute('aria-expanded', 'false'); } });
   }
+
+  // copy email button on the contact card
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
+    navigator.clipboard && navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1600); });
+  }));
 
   // newsletter (demo until connected to Mailchimp or similar)
   document.querySelectorAll('.nl').forEach(box => {
     const inp = box.querySelector('input'), btn = box.querySelector('button'), msg = box.parentElement.querySelector('.nlm');
-    const go = () => { if (msg) msg.textContent = validEmail(inp.value.trim()) ? 'Thank you for subscribing to Raabta Insights.' : 'Please enter a valid email address.'; };
+    const go = () => { if (msg) msg.textContent = validEmail(inp.value.trim()) ? 'Thank you for subscribing to Raabta.' : 'Please enter a valid email address.'; };
     btn.addEventListener('click', go);
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
   });
