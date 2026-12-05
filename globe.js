@@ -78,8 +78,8 @@ function frame(now){
  arrive=arrive.filter(a=>now-a.t<2400);
  for(const a of arrive){const p=rot(a.c.v);if(p[2]<0)continue;const[x,y]=scr(p),k=(now-a.t)/2400;
   g.strokeStyle=`rgba(255,255,255,${.8*(1-k)})`;g.lineWidth=1.5;g.beginPath();g.arc(x,y,6+k*34,0,7);g.stroke();
-  g.globalAlpha=Math.min(1,(1-k)*2);g.font='700 11px Urbanist, sans-serif';g.textAlign='center';g.fillStyle='#fff';g.fillText(a.c[0].toUpperCase(),x,y-16);g.globalAlpha=1}
- {const p=rot(C.isb.v);if(p[2]>0){const[x,y]=scr(p);g.font='700 10px Urbanist, sans-serif';g.textAlign='left';g.fillStyle='rgba(242,239,237,.85)';g.fillText('RAABTA HQ',x+12,y+4)}}
+  g.globalAlpha=Math.min(1,(1-k)*2);g.font='700 11px "Plus Jakarta Sans", sans-serif';g.textAlign='center';g.fillStyle='#fff';g.fillText(a.c[0].toUpperCase(),x,y-16);g.globalAlpha=1}
+ {const p=rot(C.isb.v);if(p[2]>0){const[x,y]=scr(p);g.font='700 10px "Plus Jakarta Sans", sans-serif';g.textAlign='left';g.fillStyle='rgba(242,239,237,.85)';g.fillText('RAABTA HQ',x+12,y+4)}}
  if(!reduce)requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 })();
