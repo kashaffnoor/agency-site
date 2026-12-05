@@ -478,6 +478,21 @@ p += footer()
 pages["industries.html"] = p
 
 # ---------------------------------------------------------------- WORK
+CLIENTS = [
+    ("crea", "ai web", "CREA Inc.", "AI & manufacturing DX · Nagoya, Japan", "https://tech-crea.com/",
+     ["Website development", "SEO / AEO / GEO", "AI & software development"],
+     "Technical SEO clean-up (crawl errors, canonicals, broken links, backlink disavow), on-page and structured-data work for CREA's AI product pages, and a shift toward non-branded B2B keywords. We also build software with the team, including the admin dashboard for their AI phone service and work on their Knowledge AI platform."),
+    ("medphoenix", "web mkt", "MedPhoenix RCM", "Medical billing & RCM · USA", "https://medphoenixrcm.com/",
+     ["Website development", "SEO / AEO / GEO", "Marketing & lead generation"],
+     "Rebuilt the website from WordPress into a fast, clean static site with the same design, then grew organic reach with state-by-state landing pages for US practices, AI-search optimization, organic LinkedIn content and an outbound email pipeline."),
+    ("careaxis", "web mkt", "CareAxis", "Medical billing, coding & credentialing · USA", "https://careaxisus.com/",
+     ["Website development", "SEO / AEO / GEO"],
+     "Rebuilt the site as a modern static website with automated deployment, and run an ongoing SEO, AEO and GEO programme focused on turning search visibility into qualified leads."),
+    ("arbotrix", "mkt", "Arbotrix", "Autonomous robotics · Islamabad, Pakistan", "https://www.arbotrix.com/",
+     ["SEO / AEO / GEO", "Site management"],
+     "SEO audit and ongoing search optimization for a robotics company selling service, inspection and agricultural robots across Pakistan, the GCC and Southeast Asia, so buyers find the right product pages from Google and AI search."),
+]
+
 WORK = [
     ("ai", "AI &amp; Intelligent Automation", "Recruitment intake automation", "Concept demo",
      "A demonstration workflow that reads incoming CVs, extracts candidate details, updates a recruitment CRM and drafts a reply for a recruiter to approve.",
@@ -494,7 +509,7 @@ p = head("Our Work – AI & Digital Projects | Raabta",
 p += header("work.html")
 p += page_hero("Our work", "Turning ideas into <em>intelligent solutions.</em>", [
     "We combine technology, creativity and business strategy to build solutions that address real-world challenges.",
-    "Our portfolio highlights selected projects, technical experiments and digital experiences. Demos and internal projects are labelled as such."])
+    "Here is the work we do for clients in Japan, the USA and Pakistan, followed by internal demos and concepts, clearly labelled."])
 cats = [("all", "All"), ("ai", "AI & Intelligent Automation"), ("web", "Software & Web Development"), ("mkt", "Digital Marketing"),
         ("brand", "Branding & Creative"), ("ecom", "E-commerce")]
 p += '<section class="band alt"><div class="wrap">'
@@ -502,6 +517,13 @@ on = ' class="on"'
 p += '<div class="filters" role="group" aria-label="Filter projects">' + "".join(
     f'<button type="button" data-f="{k}"{on if k == "all" else ""}>{e(v)}</button>' for k, v in cats) + '</div>'
 p += '<div class="works2">'
+for logo, cats_, name, meta, url, svcs, desc in CLIENTS:
+    chips = "".join(f"<span>{e(x)}</span>" for x in svcs)
+    p += f'''<article class="cs client rv" data-c="{cats_}">
+  <div class="cslogo"><img src="assets/partners/{logo}.png" alt="{e(name)} logo" loading="lazy"><span class="kind">Client project</span></div>
+  <div class="csb"><small>{e(meta)}</small><h3>{e(name)}</h3><div class="svchips">{chips}</div><p>{e(desc)}</p><a class="more" href="{url}" target="_blank" rel="noopener">Visit {e(name)} ↗</a></div>
+</article>'''
+p += '<p class="demohead">Internal demos and concepts</p>'
 for k, cat, title, kind, d, tech in WORK:
     art = ('<rect width="400" height="240" fill="#141316"/><g stroke="#e8456f" stroke-opacity=".5"><path d="M60 180L140 110L230 150L330 60"/></g>'
            '<circle cx="60" cy="180" r="6" fill="#f5f1f0"/><circle cx="140" cy="110" r="8" fill="#65001f" stroke="#e8456f" stroke-width="2"/>'
@@ -512,7 +534,7 @@ for k, cat, title, kind, d, tech in WORK:
   <div class="csart"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{art}</svg><span class="kind">{kind}</span></div>
   <div class="csb"><small>{cat}</small><h3>{e(title)}</h3><p>{d}</p><p class="tech">{tech}</p></div>
 </article>'''
-p += '<div class="cs empty"><div class="csb"><small>Coming soon</small><h3>Client case studies</h3><p>Verified client projects with real challenges and measured results will be published here as they are completed.</p></div></div>'
+p += ''
 p += '</div><p class="none" hidden>No projects in this category yet.</p></div></section>'
 p += f'''<section class="band">
   <div class="wrap split">

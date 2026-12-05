@@ -41,13 +41,14 @@
   // work filters
   const fl = document.querySelector('.filters');
   if (fl) {
-    const cards = [...document.querySelectorAll('.cs[data-c]')], none = document.querySelector('.none');
+    const cards = [...document.querySelectorAll('.cs[data-c]')], none = document.querySelector('.none'), dh = document.querySelector('.demohead');
     fl.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       fl.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
       let shown = 0;
-      cards.forEach(c => { const v = b.dataset.f === 'all' || c.dataset.c === b.dataset.f; c.hidden = !v; if (v) shown++; });
+      cards.forEach(c => { const v = b.dataset.f === 'all' || c.dataset.c.split(' ').includes(b.dataset.f); c.hidden = !v; if (v) shown++; });
       if (none) none.hidden = shown > 0;
+      if (dh) dh.hidden = !cards.some(c => !c.hidden && !c.classList.contains('client'));
     });
   }
 

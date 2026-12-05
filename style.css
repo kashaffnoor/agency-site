@@ -336,7 +336,7 @@ footer h4{font-size:20px;margin-bottom:18px}
 .filters button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #3a373c;background:transparent;color:#f5f1f0;cursor:pointer}
 .filters button:hover{border-color:var(--crimson)}
 .filters button.on{background:var(--burgundy);border-color:var(--burgundy)}
-.works2{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:24px}
+.works2{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
 .cs{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
 .cs[hidden]{display:none}
 .csart{position:relative;aspect-ratio:5/3;overflow:hidden}
@@ -515,3 +515,15 @@ h1,h2,h3,h4{font-family:var(--sora);font-weight:600;letter-spacing:-.02em}
 .tlogos a:hover{opacity:1;transform:translateY(-2px)}
 .tlogos img{width:auto;max-width:190px;display:block}
 @media(max-width:700px){.trow{flex-direction:column;text-align:center;gap:18px}.tlogos{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;width:100%;justify-items:center}.tlogos a{min-height:44px}.tlogos img{max-width:130px;height:auto;max-height:36px}}
+
+/* client case cards */
+.cs.client{border-color:#3a1424}
+.cslogo{position:relative;aspect-ratio:5/2.6;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 120%,rgba(101,0,31,.55),transparent 70%),#100f12;border-bottom:1px solid var(--line)}
+.cslogo img{max-width:62%;max-height:46%;width:auto;height:auto;opacity:.92}
+.cslogo .kind{background:var(--burgundy);color:#fff}
+.svchips{display:flex;flex-wrap:wrap;gap:6px}
+.svchips span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid #3a373c;color:#f5f1f0}
+.cs.client .more{margin-top:auto;padding-top:6px;font-weight:600;color:#f5f1f0;font-size:15px}
+.cs.client .more:hover{color:var(--crimson)}
+.demohead{grid-column:1/-1;margin:26px 0 0;padding-top:24px;border-top:1px solid var(--line);font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.demohead[hidden]{display:none}
