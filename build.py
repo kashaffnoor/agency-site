@@ -184,6 +184,29 @@ FAQ = [
 
 pages = {}
 
+from seo_data import SVC_SEO, IND_SEO, HUB_SEO
+import json as _json
+
+
+def faq_html(faqs):
+    return (f'<section class="band alt"><div class="wrap">{chead("FAQ", "Questions, <em>answered.</em>")}'
+            f'<div class="faq narrow">' + "".join(f'<details class="rv"{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>' for i, (q, a) in enumerate(faqs)) + '</div></div></section>\n')
+
+
+def ld_script(objs):
+    return '<script type="application/ld+json">' + _json.dumps(objs, ensure_ascii=False) + '</script>\n'
+
+
+def faq_ld(faqs):
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
+
+
+def crumbs_ld(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": "https://raabtadigital.com/" + u} for i, (n, u) in enumerate(items)]}
+
+
 # Each service gets its own page: (slug, short nav name, full title, photo, photo alt, headline, intro paragraphs,
 # what's included, benefits [(title, text)], who it's for, related industry slugs)
 SVC = [
@@ -675,8 +698,8 @@ def detail_hero(label, title, img, alt, intro, crumb):
   <div class="wrap dgrid">
     <div>
       <p class="crumb"><a href="index.html">Home</a> / <a href="{crumb[0]}">{crumb[1]}</a></p>
-      <div class="label">{label}</div>
-      <h1 class="ph1">{title}</h1>
+      <h1 class="label">{label}</h1>
+      <h2 class="ph1">{title}</h2>
       <div class="plead">{paras}</div>
       <div class="row"><a class="btn" href="contact.html">Book a discovery call <span class="arr">↗</span></a></div>
     </div>
@@ -716,7 +739,8 @@ STEPS = [("Discover", "We learn how your business works today and what you want 
 for s in SVC:
     slug, nm, full, img, alt, hl, intro, incl, ben, who, rel = s
     plain = full.replace("&amp;", "&")
-    p = head(f"{plain} | Raabta", f"{plain} by Raabta: " + intro[0].replace("<em>", "").replace("</em>", "")[:120])
+    sd = SVC_SEO[slug]
+    p = head(sd["title"], sd["desc"])
     p += header("services.html")
     p += detail_hero(full, hl, img, alt, intro, ("services.html", "Services"))
     p += f'''<section class="band alt">
@@ -739,7 +763,7 @@ for s in SVC:
     <div class="grid4">{"".join(f'<div class="card rv"><span class="cn">0{i+1}</span><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(STEPS))}</div>
   </div>
 </section>
-<section class="band alt">
+{faq_html(sd["faqs"])}<section class="band">
   <div class="wrap">
     {chead("Industries", "Where this works best.")}
     <div class="icards three">{"".join(ind_card(IND_BY[r]) for r in rel)}</div>
@@ -749,7 +773,11 @@ for s in SVC:
     p += cta_band(f"Let's talk about {nm.lower() if not nm.startswith(('AI', 'SEO')) else nm}.",
                   "Book a free discovery call. We'll understand your goals and send a custom proposal, with no fixed packages and no pressure.",
                   ("contact.html", "Book a discovery call"), ("services.html", "All services"))
-    p += footer()
+    svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": full.replace("&amp;", "&"), "serviceType": sd["service"],
+              "description": sd["desc"], "url": f"https://raabtadigital.com/{slug}",
+              "provider": {"@type": "Organization", "name": "Raabta", "url": "https://raabtadigital.com/"},
+              "areaServed": ["United States", "United Kingdom", "United Arab Emirates", "Europe", "Japan"]}
+    p += footer(ld_script([svc_ld, faq_ld(sd["faqs"]), crumbs_ld([("Home", ""), ("Services", "services"), (full.replace("&amp;", "&"), slug)])]))
     pages[f"{slug}.html"] = p
 
 # ---------------------------------------------------------------- INDUSTRIES
@@ -768,7 +796,8 @@ pages["industries.html"] = p
 for i in IND:
     slug, nm, img, alt, hl, intro, pains, sols, note, rel, feat = i
     plain = nm.replace("&amp;", "&")
-    p = head(f"AI & Digital Solutions for {plain} | Raabta", f"{plain}: " + intro[:140])
+    idd = IND_SEO[slug]
+    p = head(idd["title"], idd["desc"])
     p += header("industries.html")
     p += detail_hero(("Featured focus · " if feat else "Industry · ") + nm, hl, img, alt, [intro], ("industries.html", "Industries"))
     p += f'''<section class="band alt">
@@ -787,9 +816,10 @@ for i in IND:
   </div>
 </section>
 '''
+    p += faq_html(idd["faqs"])
     p += cta_band(f"Let's find your first quick win.", "Tell us how your team works today. We'll suggest where automation and digital growth can help first.",
                   ("contact.html", "Discuss your business"), ("industries.html", "All industries"))
-    p += footer()
+    p += footer(ld_script([faq_ld(idd["faqs"]), crumbs_ld([("Home", ""), ("Industries", "industries"), (plain, f"industry-{slug}")])]))
     pages[f"industry-{slug}.html"] = p
 
 
@@ -859,6 +889,17 @@ def write_seo_files():
         pri = "1.0" if not path else ("0.9" if path in ("services", "industries", "contact", "about") else "0.8")
         urls.append(f"  <url><loc>{DOMAIN}/{path}</loc><lastmod>{today}</lastmod><priority>{pri}</priority></url>")
     open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n")
+    llms = ["# Raabta", "",
+            "> Raabta (raabtadigital.com) is an AI-first digital agency headquartered in Islamabad, Pakistan, working with businesses in the USA, UK, UAE, Europe and Japan. It builds AI chatbots and AI agents, automates business and recruitment workflows, and runs SEO/AEO/GEO, digital marketing, branding, web/SaaS development and e-commerce projects. Founded by Kashaf Noor (business strategy, AI and technology) and Minahil Noor (brand and growth). Featured focus: recruitment and staffing automation. Pricing is by custom proposal after a free discovery call.",
+            "", "## Services"]
+    for sv in SVC:
+        llms.append(f"- [{sv[2].replace('&amp;', '&')}]({DOMAIN}/{sv[0]}): {SVC_SEO[sv[0]]['desc']}")
+    llms += ["", "## Industries"]
+    for ind in IND:
+        llms.append(f"- [{ind[1].replace('&amp;', '&')}]({DOMAIN}/industry-{ind[0]}): {IND_SEO[ind[0]]['desc']}")
+    llms += ["", "## Company", f"- [About Raabta and founders]({DOMAIN}/about)", f"- [Contact / book a discovery call]({DOMAIN}/contact): {EMAIL}",
+             f"- LinkedIn: {LINKEDIN}", f"- Instagram: {INSTAGRAM}", f"- Facebook: {FACEBOOK}", f"- X: {X_URL}", ""]
+    open("llms.txt", "w").write("\n".join(llms))
     open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nDisallow: /landing.html\n\nSitemap: {DOMAIN}/sitemap.xml\n")
 
 
@@ -867,6 +908,13 @@ if __name__ == "__main__":
     root = pathlib.Path(__file__).parent
     for name, html in pages.items():
         path = "" if name == "index.html" else name[:-5]
+        if name[:-5] in HUB_SEO:
+            import re as _re
+            t, d = (e(x) for x in HUB_SEO[name[:-5]])
+            html = _re.sub(r"<title>.*?</title>", f"<title>{t}</title>", html, count=1)
+            html = _re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{d}">', html, count=1)
+            html = _re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{t}">', html, count=1)
+            html = _re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{d}">', html, count=1)
         html = html.replace("</head>", f'<link rel="canonical" href="{DOMAIN}/{path}">\n<meta property="og:url" content="{DOMAIN}/{path}">\n</head>', 1)
         (root / name).write_text(html, encoding="utf-8")
         print("wrote", name)

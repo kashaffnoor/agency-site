@@ -1,0 +1,29 @@
+# Raabta
+
+> Raabta (raabtadigital.com) is an AI-first digital agency headquartered in Islamabad, Pakistan, working with businesses in the USA, UK, UAE, Europe and Japan. It builds AI chatbots and AI agents, automates business and recruitment workflows, and runs SEO/AEO/GEO, digital marketing, branding, web/SaaS development and e-commerce projects. Founded by Kashaf Noor (business strategy, AI and technology) and Minahil Noor (brand and growth). Featured focus: recruitment and staffing automation. Pricing is by custom proposal after a free discovery call.
+
+## Services
+- [AI Agents & Chatbots](https://raabtadigital.com/ai-agents-chatbots): Custom AI chatbots and AI agents for websites, WhatsApp and internal teams, trained on your data. Serving businesses in the USA, UK, UAE, Europe and Japan.
+- [Workflow & Business Automation](https://raabtadigital.com/business-automation): Raabta automates repetitive work with AI, n8n, Make, Zapier and custom code: CRM updates, invoices, reports and follow-ups. For teams in the USA, UK, UAE and Europe.
+- [Recruitment Operations Automation](https://raabtadigital.com/recruitment-automation): Automate candidate intake, CV parsing, screening, ATS/CRM updates and interview scheduling, with recruiters in control. For staffing agencies in the USA, UK, UAE and Europe.
+- [SEO, AEO & GEO](https://raabtadigital.com/seo-aeo-geo): Technical SEO, answer engine optimization (AEO) and generative engine optimization (GEO) so your business shows up on Google, ChatGPT, Gemini and Perplexity.
+- [Digital Marketing & Social Media](https://raabtadigital.com/digital-marketing): Social media management, content, Google and Meta ads, LinkedIn and cold email lead generation, tracked against clear goals. For businesses in the USA, UK, UAE and Europe.
+- [Branding & Creative](https://raabtadigital.com/branding): Brand strategy, logo and visual identity, brand guidelines, pitch decks and social templates for startups and growing businesses worldwide.
+- [Web, App & SaaS Development](https://raabtadigital.com/web-development): Fast, SEO-ready business websites, custom web apps, dashboards and SaaS MVPs with AI built in. Design, development, deployment and maintenance for clients worldwide.
+- [E-commerce Development & Growth](https://raabtadigital.com/ecommerce): Shopify and WooCommerce store development, conversion optimisation, e-commerce SEO and automation for orders, inventory and customer support.
+
+## Industries
+- [Recruitment & Staffing](https://raabtadigital.com/industry-recruitment): Recruitment automation, CV parsing, AI screening support, ATS integrations and websites for recruitment and staffing agencies in the USA, UK, UAE and Europe.
+- [Healthcare & Medical Practices](https://raabtadigital.com/industry-healthcare): Administrative automation, patient communication workflows, websites and SEO for clinics, medical practices and US medical billing companies.
+- [Professional Services](https://raabtadigital.com/industry-professional-services): Client onboarding automation, AI knowledge assistants, document workflows and CRM automation for law firms, accounting firms, consultancies and B2B service companies.
+- [E-commerce & Retail](https://raabtadigital.com/industry-ecommerce-retail): Shopify development, AI customer support, product content workflows, inventory automation and e-commerce marketing for retail brands.
+- [Real Estate](https://raabtadigital.com/industry-real-estate): Automated lead capture, qualification and follow-up, CRM integrations, property listing workflows and websites for real estate agents and developers.
+- [SaaS & Technology](https://raabtadigital.com/industry-saas-technology): MVP and SaaS development, AI feature integration, product websites, technical consulting and digital acquisition for SaaS and technology companies.
+
+## Company
+- [About Raabta and founders](https://raabtadigital.com/about)
+- [Contact / book a discovery call](https://raabtadigital.com/contact): info@raabtadigital.com
+- LinkedIn: https://www.linkedin.com/company/raabtadigitalco/
+- Instagram: https://www.instagram.com/raabtadigital_/
+- Facebook: https://www.facebook.com/profile.php?id=61596852310862
+- X: https://x.com/RaabtaDigital

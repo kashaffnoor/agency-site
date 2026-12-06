@@ -17,7 +17,7 @@ RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.+?)/?$ $1.html [L]
 
 # Keep source files private
-<FilesMatch "^(build\.py|README\.md|vercel\.json|landing\.html)$">
+<FilesMatch "^(build\.py|seo_data\.py|README\.md|vercel\.json|landing\.html)$">
   Require all denied
 </FilesMatch>
 RedirectMatch 404 /\.git
