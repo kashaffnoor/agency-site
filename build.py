@@ -38,6 +38,7 @@ def head(title, desc):
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="BWIHJ7EFzvKIu9U73eZ4lg" async></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
