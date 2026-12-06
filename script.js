@@ -33,6 +33,18 @@
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
   });
 
+  // GA4 events (gtag is defined in <head>)
+  const track = (name, params) => { try { if (window.gtag) gtag('event', name, params || {}); } catch (_) {} };
+  document.addEventListener('click', ev => {
+    const a = ev.target.closest('a');
+    if (!a) return;
+    const href = a.getAttribute('href') || '', label = (a.textContent || '').trim().slice(0, 60);
+    if (href.startsWith('mailto:')) track('email_click', {link_text: label, page: location.pathname});
+    else if (/(^|\/)contact(\.html)?(#|$)/.test(href)) track('cta_click', {link_text: label, page: location.pathname});
+    else if (/linkedin\.com|instagram\.com|facebook\.com|x\.com/.test(href)) track('social_click', {network: new URL(a.href).hostname.replace('www.', ''), page: location.pathname});
+  });
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => track('email_copy', {page: location.pathname})));
+
   // project inquiry form (demo until connected to Formspree or a CRM)
   const f = document.getElementById('inquiry');
   if (f) {
@@ -42,6 +54,8 @@
       const n = f.elements.name.value.trim(), em = f.elements.email.value.trim(), msg = f.elements.msg.value.trim();
       ok.style.display = 'block';
       if (!n || !validEmail(em) || !msg) { ok.textContent = 'Please add your name, a valid work email and a short note about your project.'; return; }
+      const svc = [...f.querySelectorAll('input[name=services]:checked')].map(x => x.value).join(', ');
+      track('generate_lead', {form: 'contact_inquiry', country: f.elements.country.value || '(none)', industry: f.elements.industry.value || '(none)', services: svc || '(none)'});
       ok.textContent = 'Thank you for reaching out to Raabta. We’ve received your inquiry and look forward to exploring how we can work together.';
       f.reset();
     });
