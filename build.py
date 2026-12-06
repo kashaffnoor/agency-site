@@ -46,7 +46,7 @@ def head(title, desc):
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta property="og:image" content="assets/raabta-app-icon.png">
+<meta property="og:image" content="https://raabtadigital.com/assets/raabta-app-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -846,9 +846,28 @@ p += footer()
 pages["contact.html"] = p
 
 
+DOMAIN = "https://raabtadigital.com"
+
+
+def write_seo_files():
+    import datetime
+    today = datetime.date.today().isoformat()
+    urls = []
+    for name in sorted(pages):
+        path = "" if name == "index.html" else name[:-5]
+        pri = "1.0" if not path else ("0.9" if path in ("services", "industries", "contact", "about") else "0.8")
+        urls.append(f"  <url><loc>{DOMAIN}/{path}</loc><lastmod>{today}</lastmod><priority>{pri}</priority></url>")
+    open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n")
+    open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nDisallow: /landing.html\n\nSitemap: {DOMAIN}/sitemap.xml\n")
+
+
 if __name__ == "__main__":
     import pathlib
     root = pathlib.Path(__file__).parent
     for name, html in pages.items():
+        path = "" if name == "index.html" else name[:-5]
+        html = html.replace("</head>", f'<link rel="canonical" href="{DOMAIN}/{path}">\n<meta property="og:url" content="{DOMAIN}/{path}">\n</head>', 1)
         (root / name).write_text(html, encoding="utf-8")
         print("wrote", name)
+    write_seo_files()
+    print("wrote sitemap.xml, robots.txt")
