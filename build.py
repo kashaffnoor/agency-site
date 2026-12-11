@@ -59,7 +59,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 '''
@@ -100,7 +100,7 @@ def footer(scripts=""):
       <div><a class="logo flogo" href="index.html" aria-label="{SITE} home"><img class="rmark" src="assets/raabta-r-burgundy.png" alt="" width="305" height="223" loading="lazy"><span class="wm">RAABTA</span></a><span class="ftl">Connect. Automate. <i>Grow.</i></span>
         <p class="fp">We connect businesses to what's next through AI, technology and digital growth.</p>
         <p class="ftag">Connection is everything.</p></div>
-      <div><h4>Company</h4><a href="about.html">About</a><a href="industries.html">Industries</a><a href="services.html">Services</a><a href="contact.html">Contact</a></div>
+      <div><h4>Company</h4><a href="about.html">About</a><a href="industries.html">Industries</a><a href="services.html">Services</a><a href="guides.html">Guides</a><a href="contact.html">Contact</a></div>
       <div><h4>Services</h4>{"".join(f'<a href="{s[0]}.html">{s[1]}</a>' for s in SVC[:6])}</div>
       <div><h4>Connect</h4><a href="contact.html">Contact</a><a href="mailto:{EMAIL}">{EMAIL}</a>{social_icons()}
         <h4 class="nlh">Stay connected</h4><p>Occasional ideas on AI, automation and business growth.</p>
@@ -414,7 +414,7 @@ home += f'''<section class="ghero" id="home">
         <p class="hl">We don't just deliver individual services. We build connected solutions around your business goals.</p>
       </div>
     </div>
-    <figure class="introimg rv"><div class="ph"><img src="assets/photos/team.jpg" alt="A team collaborating around a laptop" width="900" height="506" loading="lazy"></div><figcaption><b>Strategy · Creativity · Technology</b>One connected team around your goals.</figcaption></figure>
+    <figure class="introimg rv"><div class="ph"><img src="assets/photos/team.webp" alt="A team collaborating around a laptop" width="900" height="506" loading="lazy"></div><figcaption><b>Strategy · Creativity · Technology</b>One connected team around your goals.</figcaption></figure>
   </div>
 </section>
 
@@ -422,9 +422,9 @@ home += f'''<section class="ghero" id="home">
   <div class="wrap">
     {chead("Our core pillars", "Three ways we move your business forward.")}
     <div class="pillars">
-      <article class="pillar rv"><div class="pimg"><img src="assets/photos/automate.jpg" alt="Robotic automation line" width="900" height="564" loading="lazy"></div><span class="pn">01</span><h3>Automate</h3><p class="ps">Intelligent business systems</p><p class="pb">Give your team more time to focus on what matters.</p><p>We build AI-powered agents, automated workflows and connected business systems that reduce repetitive tasks and improve operational efficiency.</p><a class="more" href="business-automation.html">Explore AI &amp; Automation →</a></article>
-      <article class="pillar rv"><div class="pimg"><img src="assets/photos/grow.jpg" alt="Analytics dashboard on a screen" width="900" height="600" loading="lazy"></div><span class="pn">02</span><h3>Grow</h3><p class="ps">Digital growth systems</p><p class="pb">Turn the right attention into real opportunities.</p><p>We combine digital marketing, lead generation, SEO, paid campaigns and conversion optimization to help businesses attract and convert customers.</p><a class="more" href="digital-marketing.html">Explore Digital Growth →</a></article>
-      <article class="pillar rv"><div class="pimg"><img src="assets/photos/build.jpg" alt="Developer writing code at a laptop" width="900" height="601" loading="lazy"></div><span class="pn">03</span><h3>Build</h3><p class="ps">Digital experiences &amp; technology</p><p class="pb">Build a stronger foundation for your next stage.</p><p>From high-performing websites to custom applications and distinctive brand identities, we create digital experiences that communicate value and support growth.</p><a class="more" href="web-development.html">Explore Development &amp; Branding →</a></article>
+      <article class="pillar rv"><div class="pimg"><img src="assets/photos/automate.webp" alt="Robotic automation line" width="900" height="564" loading="lazy"></div><span class="pn">01</span><h3>Automate</h3><p class="ps">Intelligent business systems</p><p class="pb">Give your team more time to focus on what matters.</p><p>We build AI-powered agents, automated workflows and connected business systems that reduce repetitive tasks and improve operational efficiency.</p><a class="more" href="business-automation.html">Explore AI &amp; Automation →</a></article>
+      <article class="pillar rv"><div class="pimg"><img src="assets/photos/grow.webp" alt="Analytics dashboard on a screen" width="900" height="600" loading="lazy"></div><span class="pn">02</span><h3>Grow</h3><p class="ps">Digital growth systems</p><p class="pb">Turn the right attention into real opportunities.</p><p>We combine digital marketing, lead generation, SEO, paid campaigns and conversion optimization to help businesses attract and convert customers.</p><a class="more" href="digital-marketing.html">Explore Digital Growth →</a></article>
+      <article class="pillar rv"><div class="pimg"><img src="assets/photos/build.webp" alt="Developer writing code at a laptop" width="900" height="601" loading="lazy"></div><span class="pn">03</span><h3>Build</h3><p class="ps">Digital experiences &amp; technology</p><p class="pb">Build a stronger foundation for your next stage.</p><p>From high-performing websites to custom applications and distinctive brand identities, we create digital experiences that communicate value and support growth.</p><a class="more" href="web-development.html">Explore Development &amp; Branding →</a></article>
     </div>
   </div>
 </section>
@@ -455,7 +455,7 @@ home += f'''<section class="ghero" id="home">
       <p class="autonote">Every workflow stays human-reviewed: your recruiters approve the decisions that matter.</p>
       <div class="row"><a class="btn" href="contact.html">Discuss your recruitment workflow <span class="arr">↗</span></a><a class="btn line" href="recruitment-automation.html">See full details</a></div>
     </div>
-    <figure class="recimg rv"><div class="ph"><img src="assets/photos/recruit.jpg" alt="A recruiter interviewing a candidate" width="900" height="600" loading="lazy"></div><figcaption><b>Human-reviewed</b>Your team approves every important step.</figcaption></figure>
+    <figure class="recimg rv"><div class="ph"><img src="assets/photos/recruit.webp" alt="A recruiter interviewing a candidate" width="900" height="600" loading="lazy"></div><figcaption><b>Human-reviewed</b>Your team approves every important step.</figcaption></figure>
   </div>
 </section>
 
@@ -492,10 +492,10 @@ home += f'''<section class="ghero" id="home">
   <div class="wrap">
     {chead("Global reach", "Different markets. One connected approach.", "We collaborate remotely with ambitious businesses across the United States, United Kingdom, United Arab Emirates, Europe and Japan.")}
     <div class="citygrid">
-      <figure class="city rv c1"><img src="assets/photos/nyc.jpg" alt="New York skyline at night" width="700" height="346" loading="lazy"><figcaption><b>United States</b>New York · San Francisco · Chicago</figcaption></figure>
-      <figure class="city rv"><img src="assets/photos/london.jpg" alt="London skyline at night" width="700" height="467" loading="lazy"><figcaption><b>United Kingdom &amp; Europe</b>London · Berlin · Amsterdam</figcaption></figure>
-      <figure class="city rv"><img src="assets/photos/dubai.jpg" alt="Dubai skyline at night" width="700" height="467" loading="lazy"><figcaption><b>United Arab Emirates</b>Dubai · Abu Dhabi</figcaption></figure>
-      <figure class="city rv"><img src="assets/photos/tokyo.jpg" alt="Tokyo skyline at night" width="700" height="933" loading="lazy"><figcaption><b>Japan</b>Tokyo · Nagoya</figcaption></figure>
+      <figure class="city rv c1"><img src="assets/photos/nyc.webp" alt="New York skyline at night" width="700" height="346" loading="lazy"><figcaption><b>United States</b>New York · San Francisco · Chicago</figcaption></figure>
+      <figure class="city rv"><img src="assets/photos/london.webp" alt="London skyline at night" width="700" height="467" loading="lazy"><figcaption><b>United Kingdom &amp; Europe</b>London · Berlin · Amsterdam</figcaption></figure>
+      <figure class="city rv"><img src="assets/photos/dubai.webp" alt="Dubai skyline at night" width="700" height="467" loading="lazy"><figcaption><b>United Arab Emirates</b>Dubai · Abu Dhabi</figcaption></figure>
+      <figure class="city rv"><img src="assets/photos/tokyo.webp" alt="Tokyo skyline at night" width="700" height="933" loading="lazy"><figcaption><b>Japan</b>Tokyo · Nagoya</figcaption></figure>
       <div class="city hq rv"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="11" cy="20" r="7" fill="#65001f" stroke="#e8456f" stroke-width="2"/><circle cx="29" cy="20" r="7" fill="#fff"/><path d="M18 20h4" stroke="#e8456f" stroke-width="3" stroke-linecap="round"/></svg><b>Headquarters</b><p>Islamabad, Pakistan</p><span>Calls scheduled in your time zone</span></div>
     </div>
   </div>
@@ -553,7 +553,7 @@ VALS = [("Connection", "Strong relationships create stronger outcomes.", '<circl
         ("Execution", "Ideas matter, but implementation makes the difference.", '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'),
         ("Growth", "We build long-term value, not short-term noise.", '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>')]
 p += f'''<section class="ahero2">
-  <div class="ahbg" aria-hidden="true"><img src="assets/photos/team.jpg" alt=""></div>
+  <div class="ahbg" aria-hidden="true"><img src="assets/photos/team.webp" alt=""></div>
   <div class="wrap agrid">
     <div>
       <div class="label">About Raabta</div>
@@ -569,8 +569,8 @@ p += f'''<section class="ahero2">
 <section class="band alt">
   <div class="wrap story2">
     <div class="collage rv">
-      <img class="c1" src="assets/photos/office.jpg" alt="A business team meeting around a table" loading="lazy">
-      <img class="c2" src="assets/photos/build.jpg" alt="A developer writing code" loading="lazy">
+      <img class="c1" src="assets/photos/office.webp" alt="A business team meeting around a table" loading="lazy">
+      <img class="c2" src="assets/photos/build.webp" alt="A developer writing code" loading="lazy">
       <span class="ctag">Strategy · Creativity · Technology</span>
     </div>
     <div class="rv">
@@ -611,14 +611,14 @@ p += f'''<section class="ahero2">
   </div>
 </section>
 
-<section class="mv2" style="--bg-img:url(assets/photos/nyc.jpg)">
+<section class="mv2" style="--bg-img:url(assets/photos/nyc.webp)">
   <div class="wrap mvbox rv">
     <span class="mvicon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>
     <div class="label">Our mission</div>
     <p class="mvt">To make AI, automation and effective digital solutions <em>accessible, practical and valuable</em> for businesses worldwide.</p>
   </div>
 </section>
-<section class="mv2 v" style="--bg-img:url(assets/photos/tokyo.jpg)">
+<section class="mv2 v" style="--bg-img:url(assets/photos/tokyo.webp)">
   <div class="wrap mvbox rv">
     <span class="mvicon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
     <div class="label">Our vision</div>
@@ -671,7 +671,7 @@ p += f'''<section class="ahero2">
   </div>
 </section>
 
-<section class="belief" style="--bg-img:url(assets/photos/london.jpg)">
+<section class="belief" style="--bg-img:url(assets/photos/london.webp)">
   <div class="wrap rv">
     <span class="qm" aria-hidden="true">“</span>
     <p class="big-q">Great businesses are built through <em>great connections.</em></p>
@@ -689,13 +689,13 @@ pages["about.html"] = p
 
 def svc_card(s):
     slug, nm, _, img, alt = s[:5]
-    return (f'<a class="icard rv" href="{slug}.html"><div class="icimg"><img src="assets/photos/{img}.jpg" alt="{alt}" loading="lazy"></div>'
+    return (f'<a class="icard rv" href="{slug}.html"><div class="icimg"><img src="assets/photos/{img}.webp" alt="{alt}" loading="lazy"></div>'
             f'<div class="icb"><h3>{nm}</h3><p>{s[5].replace("<em>", "").replace("</em>", "")}</p><span class="more">Learn more →</span></div></a>')
 
 
 def ind_card(i):
     slug, nm, img, alt, hl, intro = i[:6]
-    return (f'<a class="icard rv" href="industry-{slug}.html"><div class="icimg"><img src="assets/photos/{img}.jpg" alt="{alt}" loading="lazy">'
+    return (f'<a class="icard rv" href="industry-{slug}.html"><div class="icimg"><img src="assets/photos/{img}.webp" alt="{alt}" loading="lazy">'
             f'{"<span class=badge2>Featured focus</span>" if i[-1] else ""}</div>'
             f'<div class="icb"><h3>{nm}</h3><p>{hl.replace("<em>", "").replace("</em>", "")}</p><span class="more">Explore →</span></div></a>')
 
@@ -711,7 +711,7 @@ def detail_hero(label, title, img, alt, intro, crumb):
       <div class="plead">{paras}</div>
       <div class="row"><a class="btn" href="contact.html">Book a discovery call <span class="arr">↗</span></a></div>
     </div>
-    <figure class="dimg"><img src="assets/photos/{img}.jpg" alt="{alt}" width="1400" height="933"></figure>
+    <figure class="dimg"><img src="assets/photos/{img}.webp" alt="{alt}" width="1400" height="933"></figure>
   </div>
 </section>
 '''
@@ -885,6 +885,166 @@ p += footer()
 pages["contact.html"] = p
 
 
+# ---------------------------------------------------------------- LOCATIONS + GUIDES (SEO / AEO / GEO)
+from growth_data import LOCATIONS, GUIDES, AUTHOR, PUBLISHED
+LOC_BY = {l["slug"]: l for l in LOCATIONS}
+GUIDE_BY = {g["slug"]: g for g in GUIDES}
+ORG_REF = {"@type": "Organization", "name": "Raabta", "url": "https://raabtadigital.com/",
+           "logo": {"@type": "ImageObject", "url": "https://raabtadigital.com/assets/email/raabta-logo-email.png"}}
+
+
+def link_card(href, title, text, kicker):
+    return (f'<a class="lcard rv" href="{href}"><span class="lk">{kicker}</span><h3>{title}</h3>'
+            f'<p>{text}</p><span class="more">Read more →</span></a>')
+
+
+def guide_card(g):
+    return link_card(f'{g["slug"]}.html', e(g["h1"]), e(g["desc"]), "Guide")
+
+
+def loc_card(l):
+    return link_card(f'{l["slug"]}.html', f'Recruitment automation in the {l["short"]}', e(l["desc"]), l["country"])
+
+
+REC = SVC_BY["recruitment-automation"]
+for l in LOCATIONS:
+    p = head(l["title"], l["desc"])
+    p += header("services.html")
+    p += detail_hero(f'Recruitment automation · {l["country"]}', l["headline"], l["img"], l["alt"], l["intro"],
+                     ("recruitment-automation.html", "Recruitment Automation"))
+    p += f"""<section class="band">
+  <div class="wrap">
+    {chead(f"Why {l['short']} agencies automate", "Where the hours <em>actually go.</em>")}
+    <div class="grid3">{"".join(f'<div class="card rv"><span class="cn">0{i+1}</span><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(l["context"]))}</div>
+  </div>
+</section>
+<section class="band alt">
+  <div class="wrap split">
+    <div class="rv"><div class="label">What we automate</div><h2>From application to <em>interview booked.</em></h2>
+      <p class="lead">{l["hours"]}</p></div>
+    <ol class="autolist rv">{"".join(f'<li><span>{i+1:02d}</span>{x}</li>' for i, x in enumerate(REC[7]))}</ol>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap"><div class="note rv"><div class="label">Data &amp; compliance</div><p>{e(l["compliance"])}</p></div></div>
+</section>
+{faq_html(l["faqs"])}<section class="band">
+  <div class="wrap">
+    {chead("Learn more", "Guides for <em>recruitment teams.</em>")}
+    <div class="lcards">{guide_card(GUIDE_BY["ai-cv-screening-guide"])}{guide_card(GUIDE_BY["recruitment-automation-guide"])}{"".join(loc_card(o) for o in LOCATIONS if o is not l)}</div>
+  </div>
+</section>
+"""
+    p += cta_band(f"Running a recruitment agency in the {l['short']}?",
+                  "Book a free discovery call. We'll look at your current workflow and show you what to automate first, with a custom proposal and no fixed packages.",
+                  ("contact.html", "Book a discovery call"), ("recruitment-automation.html", "Recruitment automation"))
+    svc = {"@context": "https://schema.org", "@type": "Service", "name": f"Recruitment automation for {l['country']} agencies",
+           "serviceType": "Recruitment automation", "description": l["desc"], "url": f"https://raabtadigital.com/{l['slug']}",
+           "provider": ORG_REF, "areaServed": {"@type": "Country", "name": l["country"]},
+           "audience": {"@type": "BusinessAudience", "audienceType": "Recruitment and staffing agencies"}}
+    p += footer(ld_script([svc, faq_ld(l["faqs"]), crumbs_ld([("Home", ""), ("Services", "services"),
+                ("Recruitment Automation", "recruitment-automation"), (f"{l['short']}", l["slug"])])]))
+    pages[f'{l["slug"]}.html'] = p
+
+
+def guide_body(g):
+    out, toc = "", []
+    for i, sec in enumerate(g["sections"]):
+        h, paras = sec[0], sec[1]
+        lst = sec[2] if len(sec) > 2 else []
+        sid = f"s{i+1}"
+        toc.append(f'<li><a href="#{sid}">{e(h)}</a></li>')
+        out += f'<h2 id="{sid}">{e(h)}</h2>' + "".join(f"<p>{e(x)}</p>" for x in paras)
+        if lst:
+            tag = "ol" if "step" in h.lower() else "ul"
+            out += f"<{tag}>" + "".join(f"<li>{e(x)}</li>" for x in lst) + f"</{tag}>"
+    return "<ol>" + "".join(toc) + "</ol>", out
+
+
+for g in GUIDES:
+    toc, body = guide_body(g)
+    p = head(g["title"], g["desc"])
+    p += header("")
+    p += f"""<section class="band gdhero">
+  <div class="wrap gwrap">
+    <p class="crumb"><a href="index.html">Home</a> / <a href="guides.html">Guides</a></p>
+    <h1 class="gh1">{e(g["h1"])}</h1>
+    <p class="gmeta">By <a href="about.html">{AUTHOR["name"]}</a>, {AUTHOR["role"]} · <time datetime="{PUBLISHED}">11 December 2026</time></p>
+    <figure class="gimg"><img src="assets/photos/{g["img"]}.webp" alt="{g["alt"]}" width="1400" height="933"></figure>
+  </div>
+</section>
+<section class="band alt gbody">
+  <div class="wrap gwrap">
+    <div class="tldr" id="answer"><b>Short answer</b><p>{e(g["tldr"])}</p></div>
+    <nav class="toc" aria-label="On this page"><b>On this page</b>{toc}</nav>
+    <article class="prose">{body}</article>
+  </div>
+</section>
+{faq_html(g["faqs"])}<section class="band">
+  <div class="wrap">
+    {chead("Keep reading", "Related <em>pages.</em>")}
+    <div class="lcards">{"".join(guide_card(GUIDE_BY[r]) if r in GUIDE_BY else (loc_card(LOC_BY[r]) if r in LOC_BY else (link_card(f"{r}.html", SVC_BY[r][2], e(SVC_SEO[r]["desc"]), "Service") if r in SVC_BY else link_card(f"{r}.html", IND_BY[r.replace("industry-", "")][1], e(IND_SEO[r.replace("industry-", "")]["desc"]), "Industry"))) for r in g["related"])}</div>
+  </div>
+</section>
+"""
+    p += cta_band("Want this done for your business?", "Book a free discovery call and we'll show you where to start.",
+                  ("contact.html", "Book a discovery call"), ("services.html", "Explore services"))
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": g["h1"], "description": g["desc"],
+           "image": f"https://raabtadigital.com/assets/photos/{g['img']}.jpg", "datePublished": PUBLISHED, "dateModified": PUBLISHED,
+           "author": {"@type": "Person", "name": AUTHOR["name"], "jobTitle": AUTHOR["role"], "url": AUTHOR["url"], "sameAs": AUTHOR["sameAs"]},
+           "publisher": ORG_REF, "mainEntityOfPage": f"https://raabtadigital.com/{g['slug']}"}
+    p += footer(ld_script([art, faq_ld(g["faqs"]), crumbs_ld([("Home", ""), ("Guides", "guides"), (g["h1"], g["slug"])])]))
+    pages[f'{g["slug"]}.html'] = p
+
+# guides hub
+p = head("Guides on AI Automation, Recruitment & AI Search | Raabta",
+         "Practical guides from Raabta on recruitment automation, AI CV screening, AI agents and chatbots, and AEO/GEO for AI search.")
+p += header("")
+p += page_hero("Guides", "Practical answers on <em>AI and automation.</em>", [
+    "Plain-English guides written by the Raabta team, for business owners and recruitment teams deciding what to automate."])
+p += f'<section class="band alt"><div class="wrap"><div class="lcards">{"".join(guide_card(g) for g in GUIDES)}</div></div></section>\n'
+p += f'<section class="band"><div class="wrap">{chead("By region", "Recruitment automation <em>near you.</em>")}<div class="lcards">{"".join(loc_card(l) for l in LOCATIONS)}</div></div></section>\n'
+p += cta_band("Have a question we haven't answered?", "Ask us directly. We reply within one business day.", ("contact.html", "Contact us"))
+hub = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Raabta Guides", "url": "https://raabtadigital.com/guides",
+       "mainEntity": {"@type": "ItemList", "itemListElement": [
+           {"@type": "ListItem", "position": i + 1, "url": f"https://raabtadigital.com/{g['slug']}", "name": g["h1"]} for i, g in enumerate(GUIDES)]}}
+p += footer(ld_script([hub]))
+pages["guides.html"] = p
+
+# link the recruitment service page to its regional pages and guides
+_rec_links = (f'<section class="band"><div class="wrap">{chead("By region", "Recruitment automation in the <em>UK, UAE and USA.</em>")}'
+              f'<div class="lcards">{"".join(loc_card(l) for l in LOCATIONS)}{guide_card(GUIDE_BY["ai-cv-screening-guide"])}{guide_card(GUIDE_BY["recruitment-automation-guide"])}</div></div></section>\n')
+for _k in ("recruitment-automation.html", "industry-recruitment.html"):
+    pages[_k] = pages[_k].replace('<section class="band bur ctab">', _rec_links + '<section class="band bur ctab">', 1)
+_seo_links = (f'<section class="band"><div class="wrap">{chead("Guide", "New to <em>AEO and GEO?</em>")}'
+              f'<div class="lcards">{guide_card(GUIDE_BY["what-is-aeo-geo"])}</div></div></section>\n')
+pages["seo-aeo-geo.html"] = pages["seo-aeo-geo.html"].replace('<section class="band bur ctab">', _seo_links + '<section class="band bur ctab">', 1)
+_ai_links = (f'<section class="band"><div class="wrap">{chead("Guide", "Chatbot or <em>AI agent?</em>")}'
+             f'<div class="lcards">{guide_card(GUIDE_BY["ai-agent-vs-chatbot"])}</div></div></section>\n')
+pages["ai-agents-chatbots.html"] = pages["ai-agents-chatbots.html"].replace('<section class="band bur ctab">', _ai_links + '<section class="band bur ctab">', 1)
+
+# extra structured data for pages that had none
+EXTRA_LD = {
+    "index.html": [{"@context": "https://schema.org", "@type": "WebSite", "name": "Raabta", "alternateName": "Raabta Digital",
+                    "url": "https://raabtadigital.com/", "publisher": ORG_REF}],
+    "about.html": [{"@context": "https://schema.org", "@type": "AboutPage", "url": "https://raabtadigital.com/about",
+                    "mainEntity": dict(ORG_REF, founder=[
+                        {"@type": "Person", "name": "Kashaf Noor", "jobTitle": "Co-founder", "sameAs": AUTHOR["sameAs"]},
+                        {"@type": "Person", "name": "Minahil Noor", "jobTitle": "Co-founder"}])}],
+    "contact.html": [{"@context": "https://schema.org", "@type": "ContactPage", "url": "https://raabtadigital.com/contact",
+                      "mainEntity": dict(ORG_REF, email=EMAIL, contactPoint={"@type": "ContactPoint", "email": EMAIL,
+                                         "contactType": "sales", "areaServed": ["US", "GB", "AE", "EU", "JP"], "availableLanguage": ["English", "Urdu"]})}],
+    "services.html": [{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://raabtadigital.com/services",
+                       "mainEntity": {"@type": "ItemList", "itemListElement": [
+                           {"@type": "ListItem", "position": i + 1, "url": f"https://raabtadigital.com/{s[0]}", "name": s[2].replace("&amp;", "&")} for i, s in enumerate(SVC)]}}],
+    "industries.html": [{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://raabtadigital.com/industries",
+                         "mainEntity": {"@type": "ItemList", "itemListElement": [
+                             {"@type": "ListItem", "position": i + 1, "url": f"https://raabtadigital.com/industry-{x[0]}", "name": x[1].replace("&amp;", "&")} for i, x in enumerate(IND)]}}],
+}
+for _k, _objs in EXTRA_LD.items():
+    pages[_k] = pages[_k].replace("</body>", ld_script(_objs) + "</body>", 1)
+
+
 DOMAIN = "https://raabtadigital.com"
 
 
@@ -894,7 +1054,7 @@ def write_seo_files():
     urls = []
     for name in sorted(pages):
         path = "" if name == "index.html" else name[:-5]
-        pri = "1.0" if not path else ("0.9" if path in ("services", "industries", "contact", "about") else "0.8")
+        pri = "1.0" if not path else ("0.9" if path in ("services", "industries", "contact", "about", "guides") else "0.8")
         urls.append(f"  <url><loc>{DOMAIN}/{path}</loc><lastmod>{today}</lastmod><priority>{pri}</priority></url>")
     open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n")
     llms = ["# Raabta", "",
@@ -905,6 +1065,12 @@ def write_seo_files():
     llms += ["", "## Industries"]
     for ind in IND:
         llms.append(f"- [{ind[1].replace('&amp;', '&')}]({DOMAIN}/industry-{ind[0]}): {IND_SEO[ind[0]]['desc']}")
+    llms += ["", "## Recruitment automation by region"]
+    for l in LOCATIONS:
+        llms.append(f"- [{l['title'].split(' | ')[0]}]({DOMAIN}/{l['slug']}): {l['desc']}")
+    llms += ["", "## Guides"]
+    for g in GUIDES:
+        llms.append(f"- [{g['h1']}]({DOMAIN}/{g['slug']}): {g['tldr']}")
     llms += ["", "## Company", f"- [About Raabta and founders]({DOMAIN}/about)", f"- [Contact / book a discovery call]({DOMAIN}/contact): {EMAIL}",
              f"- LinkedIn: {LINKEDIN}", f"- Instagram: {INSTAGRAM}", f"- Facebook: {FACEBOOK}", f"- X: {X_URL}", ""]
     open("llms.txt", "w").write("\n".join(llms))

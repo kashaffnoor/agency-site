@@ -20,6 +20,17 @@
 - [Real Estate](https://raabtadigital.com/industry-real-estate): Automated lead capture, qualification and follow-up, CRM integrations, property listing workflows and websites for real estate agents and developers.
 - [SaaS & Technology](https://raabtadigital.com/industry-saas-technology): MVP and SaaS development, AI feature integration, product websites, technical consulting and digital acquisition for SaaS and technology companies.
 
+## Recruitment automation by region
+- [Recruitment Automation for UK Agencies](https://raabtadigital.com/recruitment-automation-uk): AI recruitment automation for UK recruitment and staffing agencies: CV screening, CRM updates, interview scheduling and candidate updates, built around UK GDPR.
+- [Recruitment Automation for UAE & Dubai Agencies](https://raabtadigital.com/recruitment-automation-uae): AI recruitment automation for recruitment agencies in Dubai and the UAE: high-volume CV intake, screening support, WhatsApp-friendly candidate updates and CRM workflows.
+- [Recruitment Automation for US Staffing Agencies](https://raabtadigital.com/recruitment-automation-usa): AI recruitment automation for US staffing and recruiting firms: candidate intake, screening support, ATS updates and interview scheduling, with humans making hiring decisions.
+
+## Guides
+- [How recruitment agencies can use AI to screen CVs, without losing control](https://raabtadigital.com/ai-cv-screening-guide): AI CV screening reads each application, pulls out skills, experience and location, compares them with the job requirements and gives recruiters a summarised, ranked list. It saves the hours spent reading every CV. Recruiters should still make the shortlist decision, check edge cases and review the AI's criteria for bias.
+- [What can a recruitment agency automate? A practical checklist](https://raabtadigital.com/recruitment-automation-guide): A recruitment agency can automate most repeatable admin: collecting applications, parsing CVs into the CRM, screening support, interview scheduling, candidate status updates, reference and document requests, timesheet reminders and client reporting. Relationship work, such as client calls, candidate conversations and final hiring decisions, should stay with recruiters.
+- [What are AEO and GEO? How to show up in AI search answers](https://raabtadigital.com/what-is-aeo-geo): AEO (answer engine optimisation) makes your content easy for search features and assistants to quote as a direct answer. GEO (generative engine optimisation) helps AI tools such as ChatGPT, Gemini, Perplexity and Google's AI Overviews understand, trust and cite your business. Both build on good SEO: clear pages, real expertise and structured information.
+- [AI agent vs chatbot: what's the difference, and which do you need?](https://raabtadigital.com/ai-agent-vs-chatbot): A chatbot answers questions in a conversation, using a script or your knowledge base. An AI agent can also take actions in your systems, such as updating a CRM, booking a meeting or sending a follow-up, by deciding which steps to take. Choose a chatbot to answer questions; choose an agent when the work needs doing, not just explaining.
+
 ## Company
 - [About Raabta and founders](https://raabtadigital.com/about)
 - [Contact / book a discovery call](https://raabtadigital.com/contact): info@raabtadigital.com

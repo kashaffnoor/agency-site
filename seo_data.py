@@ -22,7 +22,7 @@ SVC_SEO = {
              "We design each assistant to use only the data it needs, keep sensitive information out of prompts where possible, and add guardrails and human hand-off. We also follow the privacy requirements of your industry and region, such as GDPR in Europe and the UK."),
         ]),
     "business-automation": dict(
-        title="AI Automation Agency | Workflow & Business Process Automation",
+        title="Workflow & Business Process Automation Agency | Raabta",
         desc="Raabta automates repetitive work with AI, n8n, Make, Zapier and custom code: CRM updates, invoices, reports and follow-ups. For teams in the USA, UK, UAE and Europe.",
         service="Business process and workflow automation",
         faqs=[
@@ -125,7 +125,7 @@ SVC_SEO = {
 
 IND_SEO = {
     "recruitment": dict(
-        title="AI & Automation for Recruitment and Staffing Agencies | Raabta",
+        title="AI Automation for Recruitment & Staffing Agencies | Raabta",
         desc="Recruitment automation, CV parsing, AI screening support, ATS integrations and websites for recruitment and staffing agencies in the USA, UK, UAE and Europe.",
         faqs=[
             ("How do staffing agencies use AI?",
@@ -136,7 +136,7 @@ IND_SEO = {
              "Recruitment teams handle a high volume of repetitive admin, which makes the impact of automation easy to see. We have made it our first focus so we can build deep, practical expertise for agencies."),
         ]),
     "healthcare": dict(
-        title="Automation, SEO & Websites for Healthcare and Medical Billing",
+        title="Automation & SEO for Healthcare and Medical Billing | Raabta",
         desc="Administrative automation, patient communication workflows, websites and SEO for clinics, medical practices and US medical billing companies.",
         faqs=[
             ("Can clinics and medical practices automate administrative work?",
@@ -147,7 +147,7 @@ IND_SEO = {
              "An AI assistant can answer general questions about services, hours and booking, and route visitors to the right team. It should not give medical advice, so we design it with clear limits and hand-off to staff."),
         ]),
     "professional-services": dict(
-        title="AI Automation for Law, Accounting & Consulting Firms | Raabta",
+        title="AI Automation for Law, Accounting & Consulting Firms",
         desc="Client onboarding automation, AI knowledge assistants, document workflows and CRM automation for law firms, accounting firms, consultancies and B2B service companies.",
         faqs=[
             ("How can AI help a law or accounting firm?",
@@ -158,7 +158,7 @@ IND_SEO = {
              "Yes. We automate intake forms, document collection, engagement letters, CRM records and welcome emails, so every new client follows the same smooth process."),
         ]),
     "ecommerce-retail": dict(
-        title="E-commerce & Retail Automation, Shopify and Marketing | Raabta",
+        title="E-commerce Automation, Shopify & Marketing | Raabta",
         desc="Shopify development, AI customer support, product content workflows, inventory automation and e-commerce marketing for retail brands.",
         faqs=[
             ("How can AI help an online store?",
@@ -193,9 +193,9 @@ IND_SEO = {
 }
 
 HUB_SEO = {
-    "index": ("AI Automation Agency for Recruitment, Marketing & Growth | Raabta",
+    "index": ("AI Automation Agency for Recruitment & Growth | Raabta",
               "Raabta is an AI-first digital agency: AI chatbots and agents, workflow and recruitment automation, SEO/AEO/GEO, marketing and web development for the USA, UK, UAE, Europe and Japan."),
-    "services": ("AI Automation, Chatbot, SEO & Web Development Services | Raabta",
+    "services": ("AI Automation, SEO & Web Development Services | Raabta",
                  "Explore Raabta's services: AI agents and chatbots, business and recruitment automation, SEO, AEO and GEO, digital marketing, branding, web and SaaS development, and e-commerce."),
     "industries": ("AI Automation & Digital Growth by Industry | Raabta",
                    "AI automation and digital growth for recruitment and staffing, healthcare and medical billing, professional services, e-commerce, real estate and SaaS companies."),
