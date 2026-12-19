@@ -59,7 +59,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 '''
@@ -109,7 +109,7 @@ def footer(scripts=""):
     <div class="copy"><span>© 2026 {SITE}. All rights reserved.</span><span>Connecting businesses worldwide.</span></div>
   </div>
 </footer>
-<script src="script.js"></script>
+<script src="script.js?v=9"></script>
 {scripts}</body>
 </html>
 '''
@@ -862,8 +862,10 @@ p += f'''<section class="band alt">
           <li><b>03 — We propose</b>You receive a clear scope and custom proposal.</li>
         </ol></div>
     </aside>
-    <form id="inquiry" novalidate>
+    <form id="inquiry" action="contact.php" method="post" novalidate>
       <h3>Tell us about your project</h3>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input name="hp_website" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="ts" value="">
       <div class="r2">
         <label>Full name *<input name="name" required autocomplete="name"></label>
         <label>Work email *<input name="email" type="email" required autocomplete="email"></label>
@@ -875,7 +877,7 @@ p += f'''<section class="band alt">
       <fieldset><legend>Services required</legend><div class="checks">{"".join(f'<label><input type="checkbox" name="services" value="{e(x)}"><span>{e(x)}</span></label>' for x in SERVICES)}</div></fieldset>
       <label>Project timeline<select name="timeline">{opts(["As soon as possible", "Within 1 month", "1 – 3 months", "Just exploring"], "Select timeline")}</select></label>
       <label>Tell us about your business or project *<textarea name="msg" required></textarea></label>
-      <button class="btn" type="submit">Send my inquiry <span class="arr">↗</span></button>
+      <button class="btn" id="sendbtn" type="submit">Send my inquiry <span class="arr">↗</span></button>
       <div class="ok" id="ok" role="status"></div>
     </form>
   </div>

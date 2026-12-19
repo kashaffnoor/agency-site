@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <link rel="canonical" href="https://raabtadigital.com/contact">
 <meta property="og:url" content="https://raabtadigital.com/contact">
 </head>
@@ -66,8 +66,10 @@
           <li><b>03 — We propose</b>You receive a clear scope and custom proposal.</li>
         </ol></div>
     </aside>
-    <form id="inquiry" novalidate>
+    <form id="inquiry" action="contact.php" method="post" novalidate>
       <h3>Tell us about your project</h3>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input name="hp_website" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="ts" value="">
       <div class="r2">
         <label>Full name *<input name="name" required autocomplete="name"></label>
         <label>Work email *<input name="email" type="email" required autocomplete="email"></label>
@@ -79,7 +81,7 @@
       <fieldset><legend>Services required</legend><div class="checks"><label><input type="checkbox" name="services" value="AI Agents &amp; Chatbots"><span>AI Agents &amp; Chatbots</span></label><label><input type="checkbox" name="services" value="Workflow &amp; Business Automation"><span>Workflow &amp; Business Automation</span></label><label><input type="checkbox" name="services" value="Recruitment Automation"><span>Recruitment Automation</span></label><label><input type="checkbox" name="services" value="SEO, AEO &amp; GEO"><span>SEO, AEO &amp; GEO</span></label><label><input type="checkbox" name="services" value="Digital Marketing &amp; Social Media"><span>Digital Marketing &amp; Social Media</span></label><label><input type="checkbox" name="services" value="Branding &amp; Creative"><span>Branding &amp; Creative</span></label><label><input type="checkbox" name="services" value="Web, App &amp; SaaS Development"><span>Web, App &amp; SaaS Development</span></label><label><input type="checkbox" name="services" value="E-commerce"><span>E-commerce</span></label><label><input type="checkbox" name="services" value="Ongoing managed services"><span>Ongoing managed services</span></label></div></fieldset>
       <label>Project timeline<select name="timeline"><option value="">Select timeline</option><option>As soon as possible</option><option>Within 1 month</option><option>1 – 3 months</option><option>Just exploring</option></select></label>
       <label>Tell us about your business or project *<textarea name="msg" required></textarea></label>
-      <button class="btn" type="submit">Send my inquiry <span class="arr">↗</span></button>
+      <button class="btn" id="sendbtn" type="submit">Send my inquiry <span class="arr">↗</span></button>
       <div class="ok" id="ok" role="status"></div>
     </form>
   </div>
@@ -100,7 +102,7 @@
     <div class="copy"><span>© 2026 Raabta. All rights reserved.</span><span>Connecting businesses worldwide.</span></div>
   </div>
 </footer>
-<script src="script.js"></script>
+<script src="script.js?v=9"></script>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "ContactPage", "url": "https://raabtadigital.com/contact", "mainEntity": {"@type": "Organization", "name": "Raabta", "url": "https://raabtadigital.com/", "logo": {"@type": "ImageObject", "url": "https://raabtadigital.com/assets/email/raabta-logo-email.png"}, "email": "info@raabtadigital.com", "contactPoint": {"@type": "ContactPoint", "email": "info@raabtadigital.com", "contactType": "sales", "areaServed": ["US", "GB", "AE", "EU", "JP"], "availableLanguage": ["English", "Urdu"]}}}]</script>
 </body>
 </html>

@@ -21,6 +21,7 @@ RewriteRule ^(.+?)/?$ $1.html [L]
   Require all denied
 </FilesMatch>
 RedirectMatch 404 /\.git
+RedirectMatch 404 ^/_leads
 
 # Caching and compression
 <IfModule mod_expires.c>

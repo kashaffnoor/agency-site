@@ -45,19 +45,37 @@
   });
   document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => track('email_copy', {page: location.pathname})));
 
-  // project inquiry form (demo until connected to Formspree or a CRM)
+  // project inquiry form -> contact.php (emails info@raabtadigital.com)
   const f = document.getElementById('inquiry');
   if (f) {
-    const ok = document.getElementById('ok');
-    f.addEventListener('submit', e => {
+    const ok = document.getElementById('ok'), btn = document.getElementById('sendbtn'), btnHtml = btn ? btn.innerHTML : '';
+    const show = (t, good) => { ok.style.display = 'block'; ok.textContent = t; ok.classList.toggle('bad', !good); };
+    if (f.elements.ts) f.elements.ts.value = Date.now();
+    if (/[?&]sent=1/.test(location.search)) show('Thank you for reaching out to Raabta. We\u2019ve received your inquiry and will reply within one business day.', true);
+    if (/[?&]error=1/.test(location.search)) show('Sorry, your message could not be sent. Please email us at info@raabtadigital.com.', false);
+    f.addEventListener('submit', async e => {
       e.preventDefault();
       const n = f.elements.name.value.trim(), em = f.elements.email.value.trim(), msg = f.elements.msg.value.trim();
-      ok.style.display = 'block';
-      if (!n || !validEmail(em) || !msg) { ok.textContent = 'Please add your name, a valid work email and a short note about your project.'; return; }
+      if (!n || !validEmail(em) || !msg) { show('Please add your name, a valid work email and a short note about your project.', false); return; }
+      const data = new FormData(f);
       const svc = [...f.querySelectorAll('input[name=services]:checked')].map(x => x.value).join(', ');
-      track('generate_lead', {form: 'contact_inquiry', country: f.elements.country.value || '(none)', industry: f.elements.industry.value || '(none)', services: svc || '(none)'});
-      ok.textContent = 'Thank you for reaching out to Raabta. We’ve received your inquiry and look forward to exploring how we can work together.';
-      f.reset();
+      data.delete('services'); data.set('services', svc);
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+      try {
+        const r = await fetch(f.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json', 'X-Requested-With': 'fetch' } });
+        const j = await r.json().catch(() => ({ ok: false, message: '' }));
+        if (r.ok && j.ok) {
+          track('generate_lead', {form: 'contact_inquiry', country: f.elements.country.value || '(none)', industry: f.elements.industry.value || '(none)', services: svc || '(none)'});
+          show(j.message || 'Thank you! We\u2019ve received your inquiry.', true);
+          f.reset(); if (f.elements.ts) f.elements.ts.value = Date.now();
+        } else {
+          show(j.message || 'Sorry, your message could not be sent. Please email us at info@raabtadigital.com.', false);
+        }
+      } catch (err) {
+        show('Network problem. Please try again, or email us at info@raabtadigital.com.', false);
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = btnHtml; }
+      }
     });
   }
 
