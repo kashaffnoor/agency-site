@@ -1025,6 +1025,82 @@ _ai_links = (f'<section class="band"><div class="wrap">{chead("Guide", "Chatbot 
              f'<div class="lcards">{guide_card(GUIDE_BY["ai-agent-vs-chatbot"])}</div></div></section>\n')
 pages["ai-agents-chatbots.html"] = pages["ai-agents-chatbots.html"].replace('<section class="band bur ctab">', _ai_links + '<section class="band bur ctab">', 1)
 
+
+# ---------------------------------------------------------------- MARKET PAGES (Pakistan + medical billing)
+from growth_data import MARKETS, PROOF
+MKT_BY = {m["slug"]: m for m in MARKETS}
+
+
+def mkt_card(m):
+    return link_card(f'{m["slug"]}.html', m["label"], e(m["desc"]), "Service")
+
+
+def any_card(r):
+    if r in GUIDE_BY: return guide_card(GUIDE_BY[r])
+    if r in MKT_BY: return mkt_card(MKT_BY[r])
+    if r in LOC_BY: return loc_card(LOC_BY[r])
+    if r in SVC_BY: return link_card(f"{r}.html", SVC_BY[r][2], e(SVC_SEO[r]["desc"]), "Service")
+    k = r.replace("industry-", "")
+    return link_card(f"{r}.html", IND_BY[k][1], e(IND_SEO[k]["desc"]), "Industry")
+
+
+for m in MARKETS:
+    parent = SVC_BY[m["svc"]]
+    p = head(m["title"], m["desc"])
+    p += header("services.html")
+    p += detail_hero(m["label"], m["headline"], m["img"], m["alt"], m["intro"], (f'{m["svc"]}.html', parent[2]))
+    proof = "".join(f'<div class="card rv"><span class="cn">{PROOF[k][1]}</span><h3>{PROOF[k][0]}</h3><p>{PROOF[k][2]}</p></div>' for k in m["proof"])
+    p += f"""<section class="band">
+  <div class="wrap">
+    {chead("Local insight", m["context_title"])}
+    <div class="grid3">{"".join(f'<div class="card rv"><span class="cn">0{i+1}</span><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(m["context"]))}</div>
+  </div>
+</section>
+<section class="band alt">
+  <div class="wrap split">
+    <div class="rv"><div class="label">What we do</div><h2>{parent[2]}, <em>done properly.</em></h2>
+      <p class="lead">{parent[9]}</p></div>
+    <ol class="autolist rv">{"".join(f'<li><span>{i+1:02d}</span>{x}</li>' for i, x in enumerate(parent[7]))}</ol>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap"><div class="note rv"><div class="label">{m["note"][0]}</div><p>{e(m["note"][1])}</p></div></div>
+</section>
+<section class="band alt">
+  <div class="wrap">
+    {chead("Work with us", "Companies we <em>work with.</em>", "Shown with their permission.")}
+    <div class="grid3">{proof}</div>
+  </div>
+</section>
+{faq_html(m["faqs"])}<section class="band">
+  <div class="wrap">
+    {chead("Keep reading", "Related <em>pages.</em>")}
+    <div class="lcards">{"".join(any_card(r) for r in m["related"])}</div>
+  </div>
+</section>
+"""
+    p += cta_band(m["cta"], "Book a free discovery call. We'll review where you stand today and send a custom proposal, with no fixed packages.",
+                  ("contact.html", "Book a discovery call"), (f'{m["svc"]}.html', parent[2]))
+    svc = {"@context": "https://schema.org", "@type": "Service", "name": m["label"], "serviceType": parent[2].replace("&amp;", "&"),
+           "description": m["desc"], "url": f"https://raabtadigital.com/{m['slug']}", "provider": ORG_REF, "areaServed": m["area"]}
+    p += footer(ld_script([svc, faq_ld(m["faqs"]), crumbs_ld([("Home", ""), ("Services", "services"),
+                (parent[2].replace("&amp;", "&"), m["svc"]), (m["label"], m["slug"])])]))
+    pages[f'{m["slug"]}.html'] = p
+
+
+def _add_links(page, title, slugs):
+    sec = (f'<section class="band"><div class="wrap">{chead("Related", title)}'
+           f'<div class="lcards">{"".join(any_card(x) for x in slugs)}</div></div></section>\n')
+    pages[page] = pages[page].replace('<section class="band bur ctab">', sec + '<section class="band bur ctab">', 1)
+
+
+_add_links("branding.html", "Branding <em>in Islamabad.</em>", ["branding-agency-islamabad"])
+_add_links("web-development.html", "Websites <em>in Islamabad.</em>", ["website-development-islamabad"])
+_add_links("seo-aeo-geo.html", "SEO by market <em>and industry.</em>", ["seo-services-pakistan", "seo-for-medical-billing-companies"])
+_add_links("industry-healthcare.html", "SEO for <em>medical billing.</em>", ["seo-for-medical-billing-companies"])
+_hub_mk = f'<section class="band alt"><div class="wrap">{chead("Pakistan &amp; specialist SEO", "Services <em>by market.</em>")}<div class="lcards">{"".join(mkt_card(m) for m in MARKETS)}</div></div></section>\n'
+pages["guides.html"] = pages["guides.html"].replace('<section class="band bur ctab">', _hub_mk + '<section class="band bur ctab">', 1)
+
 # extra structured data for pages that had none
 EXTRA_LD = {
     "index.html": [{"@context": "https://schema.org", "@type": "WebSite", "name": "Raabta", "alternateName": "Raabta Digital",
@@ -1070,6 +1146,9 @@ def write_seo_files():
     llms += ["", "## Recruitment automation by region"]
     for l in LOCATIONS:
         llms.append(f"- [{l['title'].split(' | ')[0]}]({DOMAIN}/{l['slug']}): {l['desc']}")
+    llms += ["", "## Services by market"]
+    for m in MARKETS:
+        llms.append(f"- [{m['label']}]({DOMAIN}/{m['slug']}): {m['desc']}")
     llms += ["", "## Guides"]
     for g in GUIDES:
         llms.append(f"- [{g['h1']}]({DOMAIN}/{g['slug']}): {g['tldr']}")

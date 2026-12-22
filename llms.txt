@@ -25,6 +25,12 @@
 - [Recruitment Automation for UAE & Dubai Agencies](https://raabtadigital.com/recruitment-automation-uae): AI recruitment automation for recruitment agencies in Dubai and the UAE: high-volume CV intake, screening support, WhatsApp-friendly candidate updates and CRM workflows.
 - [Recruitment Automation for US Staffing Agencies](https://raabtadigital.com/recruitment-automation-usa): AI recruitment automation for US staffing and recruiting firms: candidate intake, screening support, ATS updates and interview scheduling, with humans making hiring decisions.
 
+## Services by market
+- [SEO services · Pakistan](https://raabtadigital.com/seo-services-pakistan): SEO services in Pakistan from Raabta Digital, Islamabad: technical SEO, local SEO, Google Business Profile and AI search (AEO/GEO) for Pakistani businesses.
+- [Branding agency · Islamabad](https://raabtadigital.com/branding-agency-islamabad): Branding agency in Islamabad: brand strategy, logo and visual identity, brand guidelines and social media templates for Pakistani businesses and startups.
+- [Website development · Islamabad](https://raabtadigital.com/website-development-islamabad): Website development in Islamabad: fast, mobile-first business websites, redesigns and web apps with SEO built in, for businesses across Pakistan.
+- [SEO for medical billing companies](https://raabtadigital.com/seo-for-medical-billing-companies): SEO for medical billing, RCM and credentialing companies: service and state pages, technical SEO and AI search (AEO/GEO) that bring practice inquiries.
+
 ## Guides
 - [How recruitment agencies can use AI to screen CVs, without losing control](https://raabtadigital.com/ai-cv-screening-guide): AI CV screening reads each application, pulls out skills, experience and location, compares them with the job requirements and gives recruiters a summarised, ranked list. It saves the hours spent reading every CV. Recruiters should still make the shortlist decision, check edge cases and review the AI's criteria for bias.
 - [What can a recruitment agency automate? A practical checklist](https://raabtadigital.com/recruitment-automation-guide): A recruitment agency can automate most repeatable admin: collecting applications, parsing CVs into the CRM, screening support, interview scheduling, candidate status updates, reference and document requests, timesheet reminders and client reporting. Relationship work, such as client calls, candidate conversations and final hiring decisions, should stay with recruiters.
