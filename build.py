@@ -59,7 +59,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 '''
@@ -109,7 +109,9 @@ def footer(scripts=""):
     <div class="copy"><span>© 2026 {SITE}. All rights reserved.</span><span>Connecting businesses worldwide.</span></div>
   </div>
 </footer>
-<script src="script.js?v=9"></script>
+<div class="mcta" aria-label="Quick actions"><a href="index.html#audit">Free SEO audit</a><a class="on" href="contact.html">Book a call</a></div>
+<script src="script.js?v=11"></script>
+<script src="chatbot.js?v=2" defer></script>
 {scripts}</body>
 </html>
 '''
@@ -381,8 +383,8 @@ home += f'''<section class="ghero" id="home">
   <div class="htext">
     <div class="kick">AI-powered growth. Human-centered thinking.</div>
     <h1 class="gh"><span>We connect businesses</span><em>to what's next.</em></h1>
-    <p class="sub">We help ambitious businesses automate operations, accelerate growth and build better digital experiences through AI, intelligent automation, marketing and technology.</p>
-    <div class="hbtns"><a class="btn" href="contact.html">Book a discovery call <span class="arr">↗</span></a><a class="btn line" href="services.html">Explore our solutions</a></div>
+    <p class="sub">We help businesses get found on Google and in AI search, look the part with a brand people trust, and grow with websites and AI automation that bring in real inquiries.</p>
+    <div class="hbtns"><a class="btn" href="contact.html">Book a discovery call <span class="arr">↗</span></a><a class="btn line" href="#audit">Get a free SEO audit</a></div>
   </div>
   <div></div>
   <div class="gfoot"><p class="live"><b>Now connecting</b><span id="route">Islamabad</span></p></div>
@@ -520,6 +522,25 @@ home += f'''<section class="band founders2">
         <p class="fname">Minahil Noor</p><p class="frole">Co-Founder · Branding, Identity &amp; Production</p>
       </div>
     </div>
+  </div>
+</section>
+<section class="band audit" id="audit">
+  <div class="wrap agrid2">
+    <div class="rv">
+      <div class="label">Free website &amp; SEO audit</div>
+      <h2>Find out why customers <em>aren&#39;t finding you.</em></h2>
+      <p class="lead">Send us your website. We&#39;ll check how you show up on Google, Google Maps and in AI answers like ChatGPT, and email you the top fixes we find, free and with no obligation.</p>
+      <ul class="ticks"><li>Speed and mobile check</li><li>Google and Maps visibility</li><li>AI search (ChatGPT) visibility</li><li>Your 3 highest-impact fixes</li></ul>
+    </div>
+    <form class="qform rv" id="auditform" action="contact.php" method="post" novalidate>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input name="hp_website" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="ts" value=""><input type="hidden" name="services" value="Free website &amp; SEO audit">
+      <label>Your website *<input name="website" type="url" required placeholder="https://yourbusiness.com"></label>
+      <label>Your name *<input name="name" required autocomplete="name"></label>
+      <label>Email *<input name="email" type="email" required autocomplete="email"></label>
+      <button class="btn" type="submit">Get my free audit <span class="arr">↗</span></button>
+      <div class="ok" role="status"></div>
+    </form>
   </div>
 </section>
 <section class="band alt" id="faq">

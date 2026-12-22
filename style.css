@@ -859,3 +859,18 @@ h1,h2,h3,h4,.gh,.ph1,.ctat,.gh1{font-family:var(--sora);font-weight:700;letter-s
 .flogo .wmimg{height:34px}
 @media(max-width:700px){.logo .wmimg{height:22px}}
 h1,h2,h3,h4,.gh,.ph1,.ctat,.gh1{letter-spacing:-.025em}
+
+/* v12: free audit section + mobile quick-action bar */
+.agrid2{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:center}
+.audit{background:radial-gradient(ellipse at 20% 0%,rgba(101,0,31,.45),transparent 60%)}
+.ticks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.ticks li{padding-left:28px;position:relative;color:#f5f1f0}
+.ticks li:before{content:"";position:absolute;left:0;top:6px;width:14px;height:8px;border-left:2px solid #E8456F;border-bottom:2px solid #E8456F;transform:rotate(-45deg)}
+.qform{background:#fff;padding:clamp(22px,3vw,36px);display:grid;gap:16px;color:#09090b}
+.qform label{display:grid;gap:6px;font-weight:600;font-size:15px;color:#09090b}
+.qform .btn{width:100%}
+.mcta{display:none}
+@media(max-width:860px){.agrid2{grid-template-columns:1fr}}
+@media(max-width:700px){.mcta{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:9990;background:#09090b;border-top:1px solid #2c282d}
+.mcta a{display:flex;align-items:center;justify-content:center;min-height:58px;color:#fff;font:700 15px Comfortaa,system-ui,sans-serif;text-decoration:none}
+.mcta a.on{background:#65001F}body{padding-bottom:58px}}

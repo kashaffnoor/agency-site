@@ -79,6 +79,28 @@
     });
   }
 
+  // free audit form -> contact.php
+  const af = document.getElementById('auditform');
+  if (af) {
+    const msgEl = af.querySelector('.ok'), b = af.querySelector('button'), bh = b.innerHTML;
+    af.elements.ts.value = Date.now();
+    af.addEventListener('submit', async e => {
+      e.preventDefault();
+      const show = (t, good) => { msgEl.style.display = 'block'; msgEl.textContent = t; msgEl.classList.toggle('bad', !good); };
+      const site = af.elements.website.value.trim(), n = af.elements.name.value.trim(), em = af.elements.email.value.trim();
+      if (!site || !n || !validEmail(em)) { show('Please add your website, name and a valid email.', false); return; }
+      const data = new FormData(af); data.set('msg', 'Free website & SEO audit request for ' + site);
+      b.disabled = true; b.textContent = 'Sending…';
+      try {
+        const r = await fetch(af.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json', 'X-Requested-With': 'fetch' } });
+        const res = await r.json().catch(() => ({ ok: false }));
+        if (r.ok && res.ok) { track('generate_lead', {form: 'free_audit'}); show('Thank you! We\u2019ll review ' + site + ' and email your audit within 2 business days.', true); af.reset(); af.elements.ts.value = Date.now(); }
+        else show(res.message || 'Sorry, that didn\u2019t go through. Please email info@raabtadigital.com.', false);
+      } catch (err) { show('Network problem. Please try again, or email info@raabtadigital.com.', false); }
+      finally { b.disabled = false; b.innerHTML = bh; }
+    });
+  }
+
   // work filters
   const fl = document.querySelector('.filters');
   if (fl) {

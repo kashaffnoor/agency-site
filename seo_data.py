@@ -193,8 +193,8 @@ IND_SEO = {
 }
 
 HUB_SEO = {
-    "index": ("AI Automation Agency for Recruitment & Growth | Raabta",
-              "Raabta is an AI-first digital agency: AI chatbots and agents, workflow and recruitment automation, SEO/AEO/GEO, marketing and web development for the USA, UK, UAE, Europe and Japan."),
+    "index": ("SEO, Branding & AI Automation Agency | Raabta Digital",
+              "Raabta Digital, Islamabad: SEO, AEO/GEO, branding, websites and AI automation that bring real inquiries, for businesses in Pakistan, the USA, UK, UAE and Japan. Free SEO audit."),
     "services": ("AI Automation, SEO & Web Development Services | Raabta",
                  "Explore Raabta's services: AI agents and chatbots, business and recruitment automation, SEO, AEO and GEO, digital marketing, branding, web and SaaS development, and e-commerce."),
     "industries": ("AI Automation & Digital Growth by Industry | Raabta",
