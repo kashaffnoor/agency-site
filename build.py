@@ -59,7 +59,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 '''
@@ -82,7 +82,7 @@ def header(active):
 <header>
   <div class="top"><span>✦ Free discovery consultation</span><span>Working with the USA, UK, UAE, Europe &amp; Japan</span></div>
   <nav class="nav" aria-label="Main">
-    <a class="logo" href="index.html" aria-label="{SITE} home"><img class="rmark" src="assets/raabta-r-burgundy.png" alt="" width="305" height="223"><span class="wm">RAABTA</span></a>
+    <a class="logo" href="index.html" aria-label="{SITE} home"><img class="rmark" src="assets/raabta-r-burgundy.png" alt="" width="305" height="223"><img class="wmimg" src="assets/raabta-wordmark-lower.png" alt="raabta" width="627" height="141"></a>
     <div class="links" id="links">{links}</div>
     <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
     <a class="btn" href="contact.html">Book a discovery call <span class="arr">↗</span></a>
@@ -97,7 +97,7 @@ def footer(scripts=""):
 <footer>
   <div class="wrap">
     <div class="fc">
-      <div><a class="logo flogo" href="index.html" aria-label="{SITE} home"><img class="rmark" src="assets/raabta-r-burgundy.png" alt="" width="305" height="223" loading="lazy"><span class="wm">RAABTA</span></a><span class="ftl">Connect. Automate. <i>Grow.</i></span>
+      <div><a class="logo flogo" href="index.html" aria-label="{SITE} home"><img class="rmark" src="assets/raabta-r-burgundy.png" alt="" width="305" height="223" loading="lazy"><img class="wmimg" src="assets/raabta-wordmark-lower.png" alt="raabta" width="627" height="141" loading="lazy"></a><span class="ftl">Connect. Automate. <i>Grow.</i></span>
         <p class="fp">We connect businesses to what's next through AI, technology and digital growth.</p>
         <p class="ftag">Connection is everything.</p></div>
       <div><h4>Company</h4><a href="about.html">About</a><a href="industries.html">Industries</a><a href="services.html">Services</a><a href="guides.html">Guides</a><a href="contact.html">Contact</a></div>

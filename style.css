@@ -852,3 +852,10 @@ h1,h2,h3,h4,.gh,.ph1,.ctat,.gh1{font-family:var(--sora);font-weight:700;letter-s
 @media(max-width:700px){.logo .wm{font-size:20px}}
 .label,.kick{font-family:var(--sora);font-weight:700;letter-spacing:.12em}
 .btn{font-family:var(--sora);font-weight:700}
+
+/* v11: exact letterhead wordmark as image; headings a touch tighter */
+.logo{display:inline-flex;align-items:center;gap:12px}
+.logo .wmimg{height:26px;width:auto;display:block}
+.flogo .wmimg{height:34px}
+@media(max-width:700px){.logo .wmimg{height:22px}}
+h1,h2,h3,h4,.gh,.ph1,.ctat,.gh1{letter-spacing:-.025em}
