@@ -1,7 +1,11 @@
 <?php
 /*
- * Raabta contact form handler (Hostinger, PHP mail()).
+ * Raabta contact form handler (Hostinger).
  * - Sends each inquiry to info@raabtadigital.com (Reply-To = the visitor)
+ * - Sends through authenticated Hostinger SMTP when raabta_smtp.php exists one folder ABOVE
+ *   public_html (never in the repo), so mail passes SPF/DKIM and stays out of Spam.
+ *   That file returns: ['user' => 'website@raabtadigital.com', 'pass' => '...'].
+ *   Without it, falls back to PHP mail().
  * - Saves a backup copy of every inquiry in _leads/leads.csv (blocked from the web)
  * - Spam protection: hidden honeypot field, minimum fill time, 5 inquiries per hour per IP
  * Answers JSON when called with fetch(); without JavaScript it redirects back to /contact.
@@ -89,7 +93,55 @@ $headers  = 'From: Raabta Website <' . FROM . ">\r\n";
 $headers .= 'Reply-To: ' . $name . ' <' . $email . ">\r\n";
 $headers .= "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nX-Mailer: Raabta-Contact\r\n";
 
-$sent = @mail(TO, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers, '-f' . FROM);
+function smtp_send($cfg, $to, $subject, $body, $replyName, $replyEmail) {
+    $host = $cfg['host'] ?? 'ssl://smtp.hostinger.com';
+    $port = (int) ($cfg['port'] ?? 465);
+    $user = $cfg['user'];
+    $s = @stream_socket_client($host . ':' . $port, $errno, $errstr, 15);
+    if (!$s) return false;
+    stream_set_timeout($s, 15);
+    $read = function () use ($s) {
+        $data = '';
+        while (($line = fgets($s, 515)) !== false) { $data .= $line; if (isset($line[3]) && $line[3] === ' ') break; }
+        return (int) substr($data, 0, 3);
+    };
+    $cmd = function ($c, $ok) use ($s, $read) { fwrite($s, $c . "\r\n"); return in_array($read(), (array) $ok, true); };
+    if ($read() !== 220) { fclose($s); return false; }
+    $host_name = $_SERVER['SERVER_NAME'] ?? 'raabtadigital.com';
+    $okk = $cmd('EHLO ' . $host_name, 250)
+        && $cmd('AUTH LOGIN', 334)
+        && $cmd(base64_encode($user), 334)
+        && $cmd(base64_encode($cfg['pass']), 235)
+        && $cmd('MAIL FROM:<' . $user . '>', 250)
+        && $cmd('RCPT TO:<' . $to . '>', [250, 251])
+        && $cmd('DATA', 354);
+    if ($okk) {
+        $h  = 'Date: ' . date('r') . "\r\n";
+        $h .= 'Message-ID: <' . bin2hex(random_bytes(12)) . '@raabtadigital.com>' . "\r\n";
+        $h .= 'From: Raabta Website <' . $user . ">\r\n";
+        $h .= 'To: <' . $to . ">\r\n";
+        $h .= 'Reply-To: ' . '=?UTF-8?B?' . base64_encode($replyName) . '?= <' . $replyEmail . ">\r\n";
+        $h .= 'Subject: =?UTF-8?B?' . base64_encode($subject) . "?=\r\n";
+        $h .= "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n";
+        $msg = $h . "\r\n" . rtrim(chunk_split(base64_encode($body), 76, "\r\n")) . "\r\n.";
+        $okk = $cmd($msg, 250);
+    }
+    @fwrite($s, "QUIT\r\n");
+    fclose($s);
+    return $okk;
+}
+
+$sent = false;
+$cfgFile = dirname(__DIR__) . '/raabta_smtp.php';
+if (is_file($cfgFile)) {
+    $cfg = include $cfgFile;
+    if (is_array($cfg) && !empty($cfg['user']) && !empty($cfg['pass'])) {
+        $sent = smtp_send($cfg, TO, $subject, $body, $name, $email);
+    }
+}
+if (!$sent) {
+    $sent = @mail(TO, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers, '-f' . FROM);
+}
 
 if ($sent || $fh) {
     finish(true, "Thank you for reaching out to Raabta. We've received your inquiry and will reply within one business day.");
