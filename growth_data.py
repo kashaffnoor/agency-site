@@ -210,7 +210,7 @@ GUIDES = [
                "A chatbot is usually quicker and cheaper to build, because it mostly answers questions. Agents need integrations, permissions and testing, so they take more work, but they can save more time.")],
         related=["ai-agents-chatbots", "business-automation", "what-is-aeo-geo"]),
     dict(
-        slug="b2b-website-seo-checklist", img="seo", alt="Analytics graphs on a laptop screen",
+        slug="b2b-website-seo-checklist", date="2026-12-29", img="seo", alt="Analytics graphs on a laptop screen",
         title="B2B Website SEO Checklist: 10 Quick Checks | Raabta",
         desc="A practical SEO checklist for B2B, engineering, manufacturing and logistics websites: 10 checks that show whether Google, buyers and AI assistants can find and trust you.",
         h1="Is your B2B website invisible on Google? A 10-point SEO checklist",
@@ -245,7 +245,7 @@ GUIDES = [
                "Yes. Most of the 10 checks need only a browser and a few minutes. If you would like a second pair of eyes, Raabta offers a free website audit that lists the fixes that matter most.")],
         related=["seo-aeo-geo", "what-is-aeo-geo", "seo-for-exporters-pakistan"]),
     dict(
-        slug="exporter-website-guide", img="ecom", alt="Products packed and ready to ship",
+        slug="exporter-website-guide", date="2026-12-29", img="ecom", alt="Products packed and ready to ship",
         title="How Pakistani Exporters Can Win Buyers From Google | Raabta",
         desc="A guide for Pakistani exporters and Sialkot manufacturers: how overseas buyers find suppliers online, what your website needs, and how SEO works alongside Alibaba and trade fairs.",
         h1="How Pakistani exporters can win overseas buyers from Google and AI search",

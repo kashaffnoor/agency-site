@@ -1009,7 +1009,7 @@ for g in GUIDES:
   <div class="wrap gwrap">
     <p class="crumb"><a href="index.html">Home</a> / <a href="guides.html">Guides</a></p>
     <h1 class="gh1">{e(g["h1"])}</h1>
-    <p class="gmeta">By <a href="about.html">{AUTHOR["name"]}</a>, {AUTHOR["role"]} · <time datetime="{PUBLISHED}">11 December 2026</time></p>
+    <p class="gmeta">By <a href="about.html">{AUTHOR["name"]}</a>, {AUTHOR["role"]} · <time datetime="{g.get('date', PUBLISHED)}">{__import__("datetime").date.fromisoformat(g.get('date', PUBLISHED)).strftime("%-d %B %Y")}</time></p>
     <figure class="gimg"><img src="assets/photos/{g["img"]}.webp" alt="{g["alt"]}" width="1400" height="933"></figure>
   </div>
 </section>
@@ -1030,7 +1030,7 @@ for g in GUIDES:
     p += cta_band("Want this done for your business?", "Book a free discovery call and we'll show you where to start.",
                   ("contact.html", "Book a discovery call"), ("services.html", "Explore services"))
     art = {"@context": "https://schema.org", "@type": "Article", "headline": g["h1"], "description": g["desc"],
-           "image": f"https://raabtadigital.com/assets/photos/{g['img']}.jpg", "datePublished": PUBLISHED, "dateModified": PUBLISHED,
+           "image": f"https://raabtadigital.com/assets/photos/{g['img']}.jpg", "datePublished": g.get("date", PUBLISHED), "dateModified": g.get("date", PUBLISHED),
            "author": {"@type": "Person", "name": AUTHOR["name"], "jobTitle": AUTHOR["role"], "url": AUTHOR["url"], "sameAs": AUTHOR["sameAs"]},
            "publisher": ORG_REF, "mainEntityOfPage": f"https://raabtadigital.com/{g['slug']}"}
     p += footer(ld_script([art, faq_ld(g["faqs"]), crumbs_ld([("Home", ""), ("Guides", "guides"), (g["h1"], g["slug"])])]))
