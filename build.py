@@ -984,6 +984,23 @@ def guide_body(g):
     return "<ol>" + "".join(toc) + "</ol>", out
 
 
+from growth_data import MARKETS, PROOF
+MKT_BY = {m["slug"]: m for m in MARKETS}
+
+
+def mkt_card(m):
+    return link_card(f'{m["slug"]}.html', m["label"], e(m["desc"]), "Service")
+
+
+def any_card(r):
+    if r in GUIDE_BY: return guide_card(GUIDE_BY[r])
+    if r in MKT_BY: return mkt_card(MKT_BY[r])
+    if r in LOC_BY: return loc_card(LOC_BY[r])
+    if r in SVC_BY: return link_card(f"{r}.html", SVC_BY[r][2], e(SVC_SEO[r]["desc"]), "Service")
+    k = r.replace("industry-", "")
+    return link_card(f"{r}.html", IND_BY[k][1], e(IND_SEO[k]["desc"]), "Industry")
+
+
 for g in GUIDES:
     toc, body = guide_body(g)
     p = head(g["title"], g["desc"])
@@ -1006,7 +1023,7 @@ for g in GUIDES:
 {faq_html(g["faqs"])}<section class="band">
   <div class="wrap">
     {chead("Keep reading", "Related <em>pages.</em>")}
-    <div class="lcards">{"".join(guide_card(GUIDE_BY[r]) if r in GUIDE_BY else (loc_card(LOC_BY[r]) if r in LOC_BY else (link_card(f"{r}.html", SVC_BY[r][2], e(SVC_SEO[r]["desc"]), "Service") if r in SVC_BY else link_card(f"{r}.html", IND_BY[r.replace("industry-", "")][1], e(IND_SEO[r.replace("industry-", "")]["desc"]), "Industry"))) for r in g["related"])}</div>
+    <div class="lcards">{"".join(any_card(r) for r in g["related"])}</div>
   </div>
 </section>
 """
@@ -1049,22 +1066,6 @@ pages["ai-agents-chatbots.html"] = pages["ai-agents-chatbots.html"].replace('<se
 
 # ---------------------------------------------------------------- MARKET PAGES (Pakistan + medical billing)
 from growth_data import MARKETS, PROOF
-MKT_BY = {m["slug"]: m for m in MARKETS}
-
-
-def mkt_card(m):
-    return link_card(f'{m["slug"]}.html', m["label"], e(m["desc"]), "Service")
-
-
-def any_card(r):
-    if r in GUIDE_BY: return guide_card(GUIDE_BY[r])
-    if r in MKT_BY: return mkt_card(MKT_BY[r])
-    if r in LOC_BY: return loc_card(LOC_BY[r])
-    if r in SVC_BY: return link_card(f"{r}.html", SVC_BY[r][2], e(SVC_SEO[r]["desc"]), "Service")
-    k = r.replace("industry-", "")
-    return link_card(f"{r}.html", IND_BY[k][1], e(IND_SEO[k]["desc"]), "Industry")
-
-
 for m in MARKETS:
     parent = SVC_BY[m["svc"]]
     p = head(m["title"], m["desc"])

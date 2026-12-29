@@ -209,6 +209,73 @@ GUIDES = [
               ("Which is cheaper, a chatbot or an AI agent?",
                "A chatbot is usually quicker and cheaper to build, because it mostly answers questions. Agents need integrations, permissions and testing, so they take more work, but they can save more time.")],
         related=["ai-agents-chatbots", "business-automation", "what-is-aeo-geo"]),
+    dict(
+        slug="b2b-website-seo-checklist", img="seo", alt="Analytics graphs on a laptop screen",
+        title="B2B Website SEO Checklist: 10 Quick Checks | Raabta",
+        desc="A practical SEO checklist for B2B, engineering, manufacturing and logistics websites: 10 checks that show whether Google, buyers and AI assistants can find and trust you.",
+        h1="Is your B2B website invisible on Google? A 10-point SEO checklist",
+        tldr="Many B2B websites lose enquiries because of small, fixable problems: a noindex tag left on from the build, template text in the search description, no page per service, or contact details buyers cannot find. Run these 10 checks before paying for any SEO work. Most take a few minutes, and fixing them is often the cheapest win available.",
+        sections=[
+            ("Why small B2B sites fall behind", [
+                "Engineering firms, manufacturers, logistics companies and other B2B businesses usually win work through reputation and repeat customers. The website gets built once, often years ago, and nobody checks it again. Meanwhile buyers increasingly start with a Google search or ask an AI assistant for a shortlist of suppliers.",
+                "The good news is that the most damaging problems are usually simple. You do not need a big budget to find them, only someone to look."], []),
+            ("The 10 checks", [
+                "Work through these in order. The first three can stop Google from showing your site properly at all."], [
+                "Indexing: search Google for site:yourdomain.com. If your main pages do not appear, check the page source for a 'noindex' meta tag. Developers often switch it on during a build and forget to remove it.",
+                "Search description: look at the grey text under your name in Google. If it says something like 'Your website description goes here', 'My Store' or 'Just another WordPress site', it is template text and needs replacing.",
+                "Page titles: each page title should say what the page offers and where, for example 'CNC Turning Services in the West Midlands', not just 'Home'.",
+                "One page per service or product line: buyers search for specific capabilities. A single page listing everything rarely ranks for any of them.",
+                "Contact details on every page: email, phone and location should be easy to find, and the same everywhere online.",
+                "Leftover placeholders: lorem ipsum text, '0+' counters, links that go nowhere ('#') and default blog posts such as 'Hello world' make a site look unfinished to buyers.",
+                "Proof buyers can check: certifications (ISO 9001, AS9100 and others), sectors served, capacity, equipment and named customers where you have permission.",
+                "Mobile and speed: open the site on a phone. If it is slow or hard to read, buyers will leave before they reach your contact page.",
+                "Google Business Profile: claim and complete it, with the right category, address, hours and photos. It also feeds Google Maps.",
+                "Search Console: set up Google Search Console so you can see which searches show your site, which pages are indexed and any errors Google finds."]),
+            ("What to fix first", [
+                "Fix anything that blocks indexing first, then the search description and titles of your main pages, then remove placeholders. These changes are quick and affect every visitor. Service pages, proof and content come next, because they take longer but are what help you rank for new enquiries."], []),
+            ("How this helps with AI search", [
+                "AI assistants such as ChatGPT, Gemini and Perplexity build their answers from content they can read and trust. Clear service pages, consistent company facts and visible proof make it easier for them to describe your business accurately and include it in supplier recommendations. See our guide to AEO and GEO for more."], [])],
+        faqs=[("How do I know if my website is indexed by Google?",
+               "Search Google for site: followed by your domain, for example site:example.com. The results show the pages Google has indexed. Google Search Console gives a fuller report, including pages that were excluded and why."),
+              ("What is a noindex tag?",
+               "It is an instruction in a page's code that tells search engines not to show that page in results. It is useful for private or duplicate pages, but if it is left on your homepage or service pages, Google will not show them."),
+              ("What is a meta description?",
+               "It is a short summary of a page, written in the page's code, that Google often shows under the page title in search results. A clear, specific description helps buyers decide to click."),
+              ("Can I do these checks myself?",
+               "Yes. Most of the 10 checks need only a browser and a few minutes. If you would like a second pair of eyes, Raabta offers a free website audit that lists the fixes that matter most.")],
+        related=["seo-aeo-geo", "what-is-aeo-geo", "seo-for-exporters-pakistan"]),
+    dict(
+        slug="exporter-website-guide", img="ecom", alt="Products packed and ready to ship",
+        title="How Pakistani Exporters Can Win Buyers From Google | Raabta",
+        desc="A guide for Pakistani exporters and Sialkot manufacturers: how overseas buyers find suppliers online, what your website needs, and how SEO works alongside Alibaba and trade fairs.",
+        h1="How Pakistani exporters can win overseas buyers from Google and AI search",
+        tldr="Overseas buyers often search Google, or now ask AI assistants, for a manufacturer before they contact anyone. To win those enquiries, a Pakistani exporter needs a website with a page per product line, clear OEM and private label details, visible certifications and an easy inquiry form, plus the basic SEO that lets Google show it. This works alongside Alibaba and trade fairs, not instead of them.",
+        sections=[
+            ("How overseas buyers look for suppliers", [
+                "An importer or brand owner in the US, UK, Europe or the Gulf usually starts with a specific search: the product, the material, sometimes the country or city, and a word like manufacturer, OEM or private label. More buyers now also ask AI assistants for a shortlist of suppliers.",
+                "They then visit a few websites and decide in seconds whether a supplier looks established and easy to work with. Your website is often your first impression, before any email or sample."], []),
+            ("What your export website needs", [], [
+                "A page for each main product line, with specifications, materials, sizes, customisation options and clear photos.",
+                "An OEM and private label page explaining MOQ, branding options, sampling, lead times and packaging.",
+                "A factory and quality page: certifications such as ISO 9001, CE marking or FDA registration where they apply to your products, plus capacity and equipment.",
+                "Company facts: year founded, location, markets you export to and the languages you work in.",
+                "An inquiry form that asks for what you need to quote: product, quantity, customisation and destination country.",
+                "Contact details buyers trust: a company email address on your own domain, not only a Gmail or WhatsApp number."]),
+            ("The SEO basics exporters often miss", [
+                "Many exporter websites are built from templates and never finished. Common problems include template text in the search description that Google shows under your name, placeholder text on product pages, empty product categories and links that go nowhere. Each one makes a buyer less likely to send an inquiry, and some stop Google showing your pages properly.",
+                "Fix those first. Then make sure each product page has a clear title that matches how buyers search, such as 'Leather Motorcycle Gloves Manufacturer Pakistan', and that your site is set up in Google Search Console."], []),
+            ("Alibaba, trade fairs and your own website", [
+                "Marketplaces and trade fairs are still valuable for many Pakistani exporters. The difference is that on a marketplace your listing sits next to many competing suppliers, and buyers compare on price first. A buyer who finds your own website from a search is looking at you alone, which usually makes for a better conversation.",
+                "The strongest approach is to use all three: marketplace listings and fairs for reach, and a website that converts buyers who want to check you properly."], [])],
+        faqs=[("Do Pakistani exporters need a website if they sell on Alibaba?",
+               "It helps. Many buyers check a supplier's own website before placing an order, and a good site can bring direct enquiries from Google that you do not share with other suppliers on a marketplace page."),
+              ("What should a Sialkot manufacturer's website include?",
+               "A page per product line, OEM and private label details, certifications and factory information, company facts such as markets served, and a simple inquiry form."),
+              ("How long does it take for an export website to get enquiries from Google?",
+               "Basic fixes can help within weeks. New product pages usually take one to three months to start ranking, depending on how competitive the product is."),
+              ("Can Raabta review my export website?",
+               "Yes. Raabta Digital is based in Islamabad and offers a free website audit for exporters, listing the fixes that matter most for overseas buyers.")],
+        related=["seo-for-exporters-pakistan", "seo-services-pakistan", "branding-agency-islamabad"]),
 ]
 
 # ------------------------------------------------------------------ MARKET PAGES (Pakistan + US medical billing)
@@ -345,7 +412,7 @@ MARKETS = [
                "Fixing titles, descriptions and technical problems helps within weeks. New product pages usually take one to three months to rank, depending on how competitive the product is."),
               ("Do you offer a free website audit?",
                "Yes. We can review your site and send the fixes that matter most for overseas buyers, with no obligation.")],
-        related=["seo-services-pakistan", "branding-agency-islamabad", "what-is-aeo-geo"],
+        related=["exporter-website-guide", "b2b-website-seo-checklist", "seo-services-pakistan"],
         cta="Export from Pakistan and want buyers to find you?"),
     dict(
         slug="white-label-seo-for-agencies", svc="seo-aeo-geo", img="team", alt="A small team working together at a table",
